@@ -12,9 +12,9 @@ import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_parameters_a
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post_body_body_model.dart'
     as _i14;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model.dart'
-    as _i19;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model2.dart'
     as _i21;
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model2.dart'
+    as _i19;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model3.dart'
     as _i16;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_put_body_body_model.dart'
@@ -346,7 +346,7 @@ class ZoneRrSetsApi {
     required _i18.ZonesIdOrNameRrsetsRrNameRrTypePutBodyBodyModel body,
     required _i7.String idOrName,
     required _i7.String rrName,
-    required _i19.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel rrType,
+    required _i19.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel2 rrType,
     _i8.TonikCancellation? cancellation,
   }) async => this._updateZoneRrset(
     body: body,
@@ -422,7 +422,7 @@ class ZoneRrSetsApi {
   deleteZoneRrset({
     required _i7.String idOrName,
     required _i7.String rrName,
-    required _i21.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel2 rrType,
+    required _i21.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel rrType,
     _i8.TonikCancellation? cancellation,
   }) async => this._deleteZoneRrset(
     idOrName: idOrName,

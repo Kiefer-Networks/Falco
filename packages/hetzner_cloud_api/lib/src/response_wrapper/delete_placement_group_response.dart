@@ -4,9 +4,9 @@
 
 import 'dart:core' as _i2;
 
-import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete4_xx_body_model.dart'
     as _i3;
-import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete5_xx_body_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i1;
 
@@ -32,7 +32,7 @@ class DeletePlacementGroupResponse204 extends DeletePlacementGroupResponse {
 class DeletePlacementGroupResponse4XX extends DeletePlacementGroupResponse {
   const DeletePlacementGroupResponse4XX({required this.body});
 
-  final _i3.PlacementGroupsIdDelete4xxBodyModel body;
+  final _i3.PlacementGroupsIdDelete4XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {
@@ -48,7 +48,7 @@ class DeletePlacementGroupResponse4XX extends DeletePlacementGroupResponse {
 class DeletePlacementGroupResponse5XX extends DeletePlacementGroupResponse {
   const DeletePlacementGroupResponse5XX({required this.body});
 
-  final _i4.PlacementGroupsIdDelete5xxBodyModel body;
+  final _i4.PlacementGroupsIdDelete5XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {

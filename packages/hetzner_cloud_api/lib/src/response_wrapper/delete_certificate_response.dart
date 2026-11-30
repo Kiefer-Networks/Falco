@@ -4,9 +4,9 @@
 
 import 'dart:core' as _i2;
 
-import 'package:hetzner_cloud_api/src/model/certificates_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_id_delete4_xx_body_model.dart'
     as _i3;
-import 'package:hetzner_cloud_api/src/model/certificates_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_id_delete5_xx_body_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i1;
 
@@ -32,7 +32,7 @@ class DeleteCertificateResponse204 extends DeleteCertificateResponse {
 class DeleteCertificateResponse4XX extends DeleteCertificateResponse {
   const DeleteCertificateResponse4XX({required this.body});
 
-  final _i3.CertificatesIdDelete4xxBodyModel body;
+  final _i3.CertificatesIdDelete4XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {
@@ -48,7 +48,7 @@ class DeleteCertificateResponse4XX extends DeleteCertificateResponse {
 class DeleteCertificateResponse5XX extends DeleteCertificateResponse {
   const DeleteCertificateResponse5XX({required this.body});
 
-  final _i4.CertificatesIdDelete5xxBodyModel body;
+  final _i4.CertificatesIdDelete5XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {

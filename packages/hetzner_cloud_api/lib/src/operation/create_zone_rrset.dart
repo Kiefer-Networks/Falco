@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_post_body_body_model.dart'
     as _i6;
@@ -89,7 +89,7 @@ final class CreateZoneRrset
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.ZonesIdOrNameRrsetsPost4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.ZonesIdOrNameRrsetsPost4XxBodyModel.fromJson(_$json);
         return _i2.CreateZoneRrsetResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -103,7 +103,7 @@ final class CreateZoneRrset
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.ZonesIdOrNameRrsetsPost5xxBodyModel.fromJson(
+        final _$body = _i10.ZonesIdOrNameRrsetsPost5XxBodyModel.fromJson(
           _$json,
         );
         return _i2.CreateZoneRrsetResponse5XX(body: _$body);

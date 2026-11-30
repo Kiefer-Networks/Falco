@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_get200_body_load_balancer_targets_array_one_of_all_of_health_status_array_detail_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_get200_body_load_balancer_targets_array_one_of_all_of_health_status_array_status_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_get200_body_load_balancer_targets_array_one_of_all_of_health_status_array_status_model2.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -42,7 +42,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
         context: r'LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2.listen_port',
       ),
       status:
-          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel.fromSimple(
+          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2.fromSimple(
             _$values[r'status'],
             explode: explode,
           ),
@@ -69,7 +69,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
         context: r'LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2.listen_port',
       ),
       status:
-          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel.fromJson(
+          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2.fromJson(
             _$map[r'status'],
           ),
       detail: _$map[r'detail'] == null
@@ -99,7 +99,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
         context: r'LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2.listen_port',
       ),
       status:
-          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel.fromForm(
+          _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2.fromForm(
             _$values[r'status'],
             explode: explode,
           ),
@@ -125,7 +125,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
   /// ```
   /// healthy
   /// ```
-  final _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel
+  final _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2
   status;
 
   /// Additional details about why the health check failed. Only present when `status` is `unhealthy`.
@@ -156,7 +156,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
   LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2
   Function({
     _i3.int? listenPort,
-    _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel?
+    _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2?
     status,
     _i5.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel?
     detail,
@@ -166,7 +166,7 @@ class LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArr
     const _i3.Object _sentinel = _i3.Object();
     return ({
       _i3.int? listenPort,
-      _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel?
+      _i4.LoadBalancersIdGet200BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel2?
       status,
       _i3.Object? detail = _sentinel,
       _i3.Object? httpStatusCode = _sentinel,

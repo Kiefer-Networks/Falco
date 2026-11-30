@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/placement_groups_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/placement_groups_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/placement_groups_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class CreatePlacementGroupResponse201 extends CreatePlacementGroupResponse {
 class CreatePlacementGroupResponse4XX extends CreatePlacementGroupResponse {
   const CreatePlacementGroupResponse4XX({required this.body});
 
-  final _i4.PlacementGroupsPost4xxBodyModel body;
+  final _i4.PlacementGroupsPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class CreatePlacementGroupResponse4XX extends CreatePlacementGroupResponse {
 class CreatePlacementGroupResponse5XX extends CreatePlacementGroupResponse {
   const CreatePlacementGroupResponse5XX({required this.body});
 
-  final _i5.PlacementGroupsPost5xxBodyModel body;
+  final _i5.PlacementGroupsPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

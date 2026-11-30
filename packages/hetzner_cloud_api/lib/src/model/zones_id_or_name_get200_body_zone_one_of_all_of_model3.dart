@@ -14,7 +14,7 @@ import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_on
     as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_registrar_model2.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_status_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_status_model.dart'
     as _i6;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -88,7 +88,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
               context: r'ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.ttl',
             )
           : ttlDefault,
-      status: _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2.fromJson(
+      status: _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel.fromJson(
         _$map[r'status'],
       ),
       recordCount: _$map[r'record_count'].decodeJsonInt(
@@ -205,7 +205,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
 
   /// Status of the [Zone](#tag/zones).
   ///
-  final _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2 status;
+  final _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel status;
 
   /// Number of resource records (RR) within the [Zone](#tag/zones).
   final _i3.int recordCount;
@@ -245,7 +245,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
     _i3.Map<_i3.String, _i3.String>? labels,
     _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2? protection,
     _i3.int? ttl,
-    _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2? status,
+    _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel? status,
     _i3.int? recordCount,
     _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
     authoritativeNameservers,
@@ -261,7 +261,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
       _i3.Map<_i3.String, _i3.String>? labels,
       _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2? protection,
       _i3.int? ttl,
-      _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2? status,
+      _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel? status,
       _i3.int? recordCount,
       _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
       authoritativeNameservers,

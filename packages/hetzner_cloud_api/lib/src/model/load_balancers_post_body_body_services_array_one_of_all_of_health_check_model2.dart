@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_health_check_http_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_health_check_protocol_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_health_check_protocol_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -45,7 +45,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2
     );
     return LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2(
       protocol:
-          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel2.fromJson(
+          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel.fromJson(
             _$map[r'protocol'],
           ),
       port: _$map[r'port'].decodeJsonInt(
@@ -83,7 +83,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2
   /// ```
   /// http
   /// ```
-  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel2
+  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel
   protocol;
 
   /// Port the health check will be performed on.
@@ -133,7 +133,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2
   };
 
   LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2 Function({
-    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel2?
+    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel?
     protocol,
     _i3.int? port,
     _i3.int? interval,
@@ -145,7 +145,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckModel2
   get copyWith {
     const _i3.Object _sentinel = _i3.Object();
     return ({
-      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel2?
+      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfHealthCheckProtocolModel?
       protocol,
       _i3.int? port,
       _i3.int? interval,

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_update_access_settings_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_update_access_settings_post4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_update_access_settings_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_update_access_settings_post5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_update_access_settings_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -44,7 +44,7 @@ class UpdateStorageBoxSubaccountAccessSettingsResponse4XX
     required this.body,
   });
 
-  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsUpdateAccessSettingsPost4xxBodyModel
+  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsUpdateAccessSettingsPost4XxBodyModel
   body;
 
   @_i3.override
@@ -65,7 +65,7 @@ class UpdateStorageBoxSubaccountAccessSettingsResponse5XX
     required this.body,
   });
 
-  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsUpdateAccessSettingsPost5xxBodyModel
+  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsUpdateAccessSettingsPost5XxBodyModel
   body;
 
   @_i3.override

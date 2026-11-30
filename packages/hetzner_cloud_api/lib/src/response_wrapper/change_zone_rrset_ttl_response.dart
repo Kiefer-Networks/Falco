@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_change_ttl_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_change_ttl_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_change_ttl_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_change_ttl_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_change_ttl_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -37,7 +37,7 @@ class ChangeZoneRrsetTtlResponse201 extends ChangeZoneRrsetTtlResponse {
 class ChangeZoneRrsetTtlResponse4XX extends ChangeZoneRrsetTtlResponse {
   const ChangeZoneRrsetTtlResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeActionsChangeTtlPost4xxBodyModel
+  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeActionsChangeTtlPost4XxBodyModel
   body;
 
   @_i3.override
@@ -54,7 +54,7 @@ class ChangeZoneRrsetTtlResponse4XX extends ChangeZoneRrsetTtlResponse {
 class ChangeZoneRrsetTtlResponse5XX extends ChangeZoneRrsetTtlResponse {
   const ChangeZoneRrsetTtlResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeActionsChangeTtlPost5xxBodyModel
+  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeActionsChangeTtlPost5XxBodyModel
   body;
 
   @_i3.override

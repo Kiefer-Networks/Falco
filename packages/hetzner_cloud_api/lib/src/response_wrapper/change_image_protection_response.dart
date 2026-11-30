@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/images_id_actions_change_protection_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/images_id_actions_change_protection_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_id_actions_change_protection_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/images_id_actions_change_protection_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_id_actions_change_protection_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ChangeImageProtectionResponse201 extends ChangeImageProtectionResponse {
 class ChangeImageProtectionResponse4XX extends ChangeImageProtectionResponse {
   const ChangeImageProtectionResponse4XX({required this.body});
 
-  final _i4.ImagesIdActionsChangeProtectionPost4xxBodyModel body;
+  final _i4.ImagesIdActionsChangeProtectionPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ChangeImageProtectionResponse4XX extends ChangeImageProtectionResponse {
 class ChangeImageProtectionResponse5XX extends ChangeImageProtectionResponse {
   const ChangeImageProtectionResponse5XX({required this.body});
 
-  final _i5.ImagesIdActionsChangeProtectionPost5xxBodyModel body;
+  final _i5.ImagesIdActionsChangeProtectionPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
