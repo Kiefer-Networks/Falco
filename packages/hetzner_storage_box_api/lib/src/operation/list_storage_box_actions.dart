@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_get200_body_model.dart'
     as _i9;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_get4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_get4_xx_body_model.dart'
     as _i10;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_get5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_get5_xx_body_model.dart'
     as _i11;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_parameters_array_model.dart'
     as _i6;
@@ -171,7 +171,7 @@ final class ListStorageBoxActions
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.StorageBoxesIdActionsGet4xxBodyModel.fromJson(
+        final _$body = _i10.StorageBoxesIdActionsGet4XxBodyModel.fromJson(
           _$json,
         );
         return _i2.ListStorageBoxActionsResponse4XX(body: _$body);
@@ -187,7 +187,7 @@ final class ListStorageBoxActions
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i11.StorageBoxesIdActionsGet5xxBodyModel.fromJson(
+        final _$body = _i11.StorageBoxesIdActionsGet5XxBodyModel.fromJson(
           _$json,
         );
         return _i2.ListStorageBoxActionsResponse5XX(body: _$body);

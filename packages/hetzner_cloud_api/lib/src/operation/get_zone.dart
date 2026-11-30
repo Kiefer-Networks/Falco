@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_zone_response.dart'
@@ -72,7 +72,7 @@ final class GetZone extends _i1.DioOperation<_i2.GetZoneResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.ZonesIdOrNameGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i7.ZonesIdOrNameGet4XxBodyModel.fromJson(_$json);
         return _i2.GetZoneResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -86,7 +86,7 @@ final class GetZone extends _i1.DioOperation<_i2.GetZoneResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.ZonesIdOrNameGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i8.ZonesIdOrNameGet5XxBodyModel.fromJson(_$json);
         return _i2.GetZoneResponse5XX(body: _$body);
       default:
         final _$content =

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_reset_subaccount_password_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_reset_subaccount_password_post4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_reset_subaccount_password_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_reset_subaccount_password_post5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_reset_subaccount_password_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -40,7 +40,7 @@ class ResetStorageBoxSubaccountPasswordResponse4XX
     extends ResetStorageBoxSubaccountPasswordResponse {
   const ResetStorageBoxSubaccountPasswordResponse4XX({required this.body});
 
-  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsResetSubaccountPasswordPost4xxBodyModel
+  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsResetSubaccountPasswordPost4XxBodyModel
   body;
 
   @_i3.override
@@ -59,7 +59,7 @@ class ResetStorageBoxSubaccountPasswordResponse5XX
     extends ResetStorageBoxSubaccountPasswordResponse {
   const ResetStorageBoxSubaccountPasswordResponse5XX({required this.body});
 
-  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsResetSubaccountPasswordPost5xxBodyModel
+  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsResetSubaccountPasswordPost5XxBodyModel
   body;
 
   @_i3.override

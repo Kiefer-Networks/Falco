@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_change_home_directory_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_change_home_directory_post4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_change_home_directory_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_change_home_directory_post5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_actions_change_home_directory_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -44,7 +44,7 @@ class ChangeStorageBoxSubaccountHomeDirectoryResponse4XX
     required this.body,
   });
 
-  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsChangeHomeDirectoryPost4xxBodyModel
+  final _i4.StorageBoxesIdSubaccountsSubaccountIdActionsChangeHomeDirectoryPost4XxBodyModel
   body;
 
   @_i3.override
@@ -65,7 +65,7 @@ class ChangeStorageBoxSubaccountHomeDirectoryResponse5XX
     required this.body,
   });
 
-  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsChangeHomeDirectoryPost5xxBodyModel
+  final _i5.StorageBoxesIdSubaccountsSubaccountIdActionsChangeHomeDirectoryPost5XxBodyModel
   body;
 
   @_i3.override

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/certificates_id_actions_retry_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/certificates_id_actions_retry_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_id_actions_retry_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/certificates_id_actions_retry_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_id_actions_retry_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class RetryCertificateResponse201 extends RetryCertificateResponse {
 class RetryCertificateResponse4XX extends RetryCertificateResponse {
   const RetryCertificateResponse4XX({required this.body});
 
-  final _i4.CertificatesIdActionsRetryPost4xxBodyModel body;
+  final _i4.CertificatesIdActionsRetryPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class RetryCertificateResponse4XX extends RetryCertificateResponse {
 class RetryCertificateResponse5XX extends RetryCertificateResponse {
   const RetryCertificateResponse5XX({required this.body});
 
-  final _i5.CertificatesIdActionsRetryPost5xxBodyModel body;
+  final _i5.CertificatesIdActionsRetryPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

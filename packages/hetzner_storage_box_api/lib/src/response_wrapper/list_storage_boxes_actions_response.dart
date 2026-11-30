@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_actions_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_actions_get4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_actions_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_actions_get5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_actions_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class ListStorageBoxesActionsResponse4XX
     extends ListStorageBoxesActionsResponse {
   const ListStorageBoxesActionsResponse4XX({required this.body});
 
-  final _i4.StorageBoxesActionsGet4xxBodyModel body;
+  final _i4.StorageBoxesActionsGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class ListStorageBoxesActionsResponse5XX
     extends ListStorageBoxesActionsResponse {
   const ListStorageBoxesActionsResponse5XX({required this.body});
 
-  final _i5.StorageBoxesActionsGet5xxBodyModel body;
+  final _i5.StorageBoxesActionsGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
