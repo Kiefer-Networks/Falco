@@ -10,7 +10,7 @@ environment:
   sdk: ^3.14.0
   # Exact Flutter SDK for local builds and CI (read by subosito/flutter-action).
   # Kept current by .github/workflows/flutter-sdk.yml.
-  flutter: 3.50.1
+  flutter: 3.50.2
 
 dependencies:
   # The Android side of file_picker, for picks lost to a process end.
