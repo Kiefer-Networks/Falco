@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_ip_range_post_body_body_model.dart'
     as _i6;
@@ -94,7 +94,7 @@ final class ChangeNetworkIpRange
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i9.NetworksIdActionsChangeIpRangePost4xxBodyModel.fromJson(_$json);
+            _i9.NetworksIdActionsChangeIpRangePost4XxBodyModel.fromJson(_$json);
         return _i2.ChangeNetworkIpRangeResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -109,7 +109,7 @@ final class ChangeNetworkIpRange
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i10
-            .NetworksIdActionsChangeIpRangePost5xxBodyModel.fromJson(_$json);
+            .NetworksIdActionsChangeIpRangePost5XxBodyModel.fromJson(_$json);
         return _i2.ChangeNetworkIpRangeResponse5XX(body: _$body);
       default:
         final _$content =

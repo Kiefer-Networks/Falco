@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_rebuild_post_body_body_model.dart'
     as _i6;
@@ -93,7 +93,7 @@ final class RebuildServer extends _i1.DioOperation<_i2.RebuildServerResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.ServersIdActionsRebuildPost4xxBodyModel.fromJson(
+        final _$body = _i9.ServersIdActionsRebuildPost4XxBodyModel.fromJson(
           _$json,
         );
         return _i2.RebuildServerResponse4XX(body: _$body);
@@ -109,7 +109,7 @@ final class RebuildServer extends _i1.DioOperation<_i2.RebuildServerResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.ServersIdActionsRebuildPost5xxBodyModel.fromJson(
+        final _$body = _i10.ServersIdActionsRebuildPost5XxBodyModel.fromJson(
           _$json,
         );
         return _i2.RebuildServerResponse5XX(body: _$body);

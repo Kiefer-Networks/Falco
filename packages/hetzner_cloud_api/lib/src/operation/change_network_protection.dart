@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_change_protection_post_body_body_model.dart'
     as _i6;
@@ -97,7 +97,7 @@ final class ChangeNetworkProtection
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i9
-            .NetworksIdActionsChangeProtectionPost4xxBodyModel.fromJson(_$json);
+            .NetworksIdActionsChangeProtectionPost4XxBodyModel.fromJson(_$json);
         return _i2.ChangeNetworkProtectionResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -112,7 +112,7 @@ final class ChangeNetworkProtection
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i10
-            .NetworksIdActionsChangeProtectionPost5xxBodyModel.fromJson(_$json);
+            .NetworksIdActionsChangeProtectionPost5XxBodyModel.fromJson(_$json);
         return _i2.ChangeNetworkProtectionResponse5XX(body: _$body);
       default:
         final _$content =

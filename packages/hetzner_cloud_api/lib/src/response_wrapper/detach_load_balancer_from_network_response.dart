@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_detach_from_network_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_detach_from_network_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_detach_from_network_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_detach_from_network_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_detach_from_network_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class DetachLoadBalancerFromNetworkResponse4XX
     extends DetachLoadBalancerFromNetworkResponse {
   const DetachLoadBalancerFromNetworkResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsDetachFromNetworkPost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsDetachFromNetworkPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class DetachLoadBalancerFromNetworkResponse5XX
     extends DetachLoadBalancerFromNetworkResponse {
   const DetachLoadBalancerFromNetworkResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsDetachFromNetworkPost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsDetachFromNetworkPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_model4.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_model5.dart'
     as _i4;
 import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_model9.dart'
     as _i5;
@@ -16,7 +16,7 @@ import 'package:tonik_util/tonik_util.dart' as _i1;
 class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
     implements _i1.ParameterEncodable, _i1.UriEncodable {
   const LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3({
-    required this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4,
+    required this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5,
     required this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9,
   });
 
@@ -26,8 +26,8 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
     _i3.bool isHeader = false,
   }) {
     return LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3(
-      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4.fromSimple(
+      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5:
+          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5.fromSimple(
             value,
             explode: explode,
             isHeader: isHeader,
@@ -46,8 +46,8 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
     required _i3.bool explode,
   }) {
     return LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3(
-      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4.fromForm(
+      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5:
+          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5.fromForm(
             value,
             explode: explode,
           ),
@@ -63,8 +63,8 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
     _i3.Object? json,
   ) {
     return LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3(
-      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4.fromJson(
+      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5:
+          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5.fromJson(
             json,
           ),
       loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9:
@@ -74,8 +74,8 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
     );
   }
 
-  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4
-  loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4;
+  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
+  loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5;
 
   final _i5.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9
   loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9;
@@ -85,18 +85,18 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.Object? toJson() {
     final _$map = <_i3.String, _i3.Object?>{};
-    final _$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4Json = this
-        .loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4
+    final _$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5Json = this
+        .loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
         .toJson();
-    if (_$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4Json
+    if (_$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5Json
         is! _i3.Map<_i3.String, _i3.Object?>) {
       throw _i1.EncodingException(
-        'Expected loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4.toJson() to return Map<String, Object?>, got ${_$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4Json.runtimeType}',
+        'Expected loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5.toJson() to return Map<String, Object?>, got ${_$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5Json.runtimeType}',
       );
     }
     _i1.mergeJsonObject(
       _$map,
-      _$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4Json,
+      _$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5Json,
     );
     final _$loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9Json = this
         .loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9
@@ -119,7 +119,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
   }) {
     final _$mergedProperties = <_i3.String, _i1.PropertyValue>{};
     _$mergedProperties.addAll(
-      this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4
+      this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
           .parameterProperties(allowEmpty: allowEmpty),
     );
     _$mergedProperties.addAll(
@@ -236,8 +236,8 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
   _i3.bool operator ==(_i3.Object other) {
     if (_i3.identical(this, other)) return true;
     return other is LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3 &&
-        other.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4 ==
-            this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4 &&
+        other.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5 ==
+            this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5 &&
         other.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9 ==
             this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9;
   }
@@ -245,27 +245,27 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.int get hashCode {
     return _i3.Object.hashAll([
-      this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4,
+      this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5,
       this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9,
     ]);
   }
 
   LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3 Function({
-    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4?
-    loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4,
+    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5?
+    loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5,
     _i5.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9?
     loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9,
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4?
-      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4,
+      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5?
+      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5,
       _i5.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9?
       loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9,
     }) => LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel3(
-      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4:
-          loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4 ??
-          this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel4,
+      loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5:
+          loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5 ??
+          this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5,
       loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9:
           loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9 ??
           this.loadBalancersPostBodyBodyServicesArrayOneOfAllOfModel9,

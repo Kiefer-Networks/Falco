@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/actions_get200_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/actions_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/actions_get4_xx_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/actions_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/actions_get5_xx_body_model.dart'
     as _i9;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_actions_response.dart'
@@ -97,7 +97,7 @@ final class GetActions extends _i1.DioOperation<_i2.GetActionsResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.ActionsGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i8.ActionsGet4XxBodyModel.fromJson(_$json);
         return _i2.GetActionsResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -111,7 +111,7 @@ final class GetActions extends _i1.DioOperation<_i2.GetActionsResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.ActionsGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i9.ActionsGet5XxBodyModel.fromJson(_$json);
         return _i2.GetActionsResponse5XX(body: _$body);
       default:
         final _$content =

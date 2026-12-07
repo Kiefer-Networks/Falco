@@ -2,16 +2,18 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:convert' as _i6;
+import 'dart:convert' as _i7;
 import 'dart:core' as _i3;
 
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/server_types_get200_body_model.dart'
-    as _i7;
-import 'package:hetzner_cloud_api/src/model/server_types_get4xx_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/server_types_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/server_types_get4_xx_body_model.dart'
     as _i9;
+import 'package:hetzner_cloud_api/src/model/server_types_get5_xx_body_model.dart'
+    as _i10;
+import 'package:hetzner_cloud_api/src/model/server_types_parameters_array_model.dart'
+    as _i6;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/list_server_types_response.dart'
     as _i2;
@@ -32,13 +34,19 @@ final class ListServerTypes
     _i3.String? name,
     _i3.int page = pageDefault,
     _i3.int perPage = perPageDefault,
+    _i3.List<_i6.ServerTypesParametersArrayModel>? sort,
     _i4.TonikCancellation? cancellation,
   }) {
     return this.execute(
       cancellation: cancellation,
       prepare: () => _i1.DioOperationRequest(
         path: _path(),
-        query: _queryParameters(name: name, page: page, perPage: perPage),
+        query: _queryParameters(
+          name: name,
+          page: page,
+          perPage: perPage,
+          sort: sort,
+        ),
         data: _data(),
         options: _options(),
       ),
@@ -58,6 +66,7 @@ final class ListServerTypes
     _i3.String? name,
     _i3.int? page,
     _i3.int? perPage,
+    _i3.List<_i6.ServerTypesParametersArrayModel>? sort,
   }) {
     final _$entries = <_i4.ParameterEntry>[];
     if (name != null) {
@@ -66,7 +75,7 @@ final class ListServerTypes
           r'name',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
       );
     }
@@ -76,7 +85,7 @@ final class ListServerTypes
           r'page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
       );
     }
@@ -86,8 +95,22 @@ final class ListServerTypes
           r'per_page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
+      );
+    }
+    if (sort != null) {
+      _$entries.addAll(
+        sort
+            .map((e) => e.uriEncode(allowEmpty: false, textEncoding: _i7.utf8))
+            .toList()
+            .toForm(
+              r'sort',
+              explode: true,
+              allowEmpty: false,
+              textEncoding: _i7.utf8,
+              alreadyEncoded: true,
+            ),
       );
     }
     if (_$entries.isEmpty) {
@@ -118,7 +141,7 @@ final class ListServerTypes
     switch ((response.statusCode, _$mediaType)) {
       case (200, r'application/json'):
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.ServerTypesGet200BodyModel.fromJson(_$json);
+        final _$body = _i8.ServerTypesGet200BodyModel.fromJson(_$json);
         return _i2.ListServerTypesResponse200(body: _$body);
       case (200, _):
         final _$content =
@@ -131,7 +154,7 @@ final class ListServerTypes
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.ServerTypesGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.ServerTypesGet4XxBodyModel.fromJson(_$json);
         return _i2.ListServerTypesResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -145,7 +168,7 @@ final class ListServerTypes
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.ServerTypesGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.ServerTypesGet5XxBodyModel.fromJson(_$json);
         return _i2.ListServerTypesResponse5XX(body: _$body);
       default:
         final _$content =

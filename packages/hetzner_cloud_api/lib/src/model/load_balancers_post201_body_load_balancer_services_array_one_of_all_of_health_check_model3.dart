@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_health_check_http_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_health_check_protocol_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_health_check_protocol_model2.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -44,7 +44,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMode
     );
     return LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3(
       protocol:
-          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel.fromJson(
+          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel2.fromJson(
             _$map[r'protocol'],
           ),
       port: _$map[r'port'].decodeJsonInt(
@@ -82,7 +82,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMode
   /// ```
   /// http
   /// ```
-  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel
+  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel2
   protocol;
 
   /// Port the health check will be performed on.
@@ -133,7 +133,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMode
 
   LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3
   Function({
-    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel?
+    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel2?
     protocol,
     _i3.int? port,
     _i3.int? interval,
@@ -145,7 +145,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMode
   get copyWith {
     const _i3.Object _sentinel = _i3.Object();
     return ({
-      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel?
+      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel2?
       protocol,
       _i3.int? port,
       _i3.int? interval,

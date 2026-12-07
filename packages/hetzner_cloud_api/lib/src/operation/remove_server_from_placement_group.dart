@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_remove_from_placement_group_post201_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_remove_from_placement_group_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_remove_from_placement_group_post4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_remove_from_placement_group_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_remove_from_placement_group_post5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/remove_server_from_placement_group_response.dart'
@@ -89,7 +89,7 @@ final class RemoveServerFromPlacementGroup
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i7.ServersIdActionsRemoveFromPlacementGroupPost4xxBodyModel.fromJson(
+            _i7.ServersIdActionsRemoveFromPlacementGroupPost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RemoveServerFromPlacementGroupResponse4XX(body: _$body);
@@ -106,7 +106,7 @@ final class RemoveServerFromPlacementGroup
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i8.ServersIdActionsRemoveFromPlacementGroupPost5xxBodyModel.fromJson(
+            _i8.ServersIdActionsRemoveFromPlacementGroupPost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RemoveServerFromPlacementGroupResponse5XX(body: _$body);
