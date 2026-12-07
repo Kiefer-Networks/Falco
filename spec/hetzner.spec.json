@@ -18,6 +18,18 @@
  ],
  "tags": [
   {
+   "name": "Inference Models",
+   "description": "Inference Models are the models available through the Hetzner inference API. Use the `name` of an Inference Model as the model in an inference request.\n"
+  },
+  {
+   "name": "Inference Token Types",
+   "description": "Inference Token Types are the kinds of [Inference Token](#tag/inference-tokens) you can create. Use the `id` or `name` of an Inference Token Type as the `inference_token_type` when creating an Inference Token.\n\nTypes of kind `usage_based` have no fee of their own: their usage is billed per [Inference Model](#tag/inference-models). Types of kind `subscription` have a fee of their own, listed in `prices`. How each kind is billed is described in the [Hetzner Docs](https://docs.hetzner.com/ai/inference-api/overview).\n\nA type can be temporarily unavailable, for example while capacity is short: it is still listed with `available` set to `false`, but no new Inference Tokens can be created from it.\n\nAll prices are displayed in the currency of the project owner's account.\n"
+  },
+  {
+   "name": "Inference Tokens",
+   "description": "Inference Tokens authenticate requests to the Hetzner Inference API. To get started with the Inference API, see the [Hetzner Docs](https://docs.hetzner.com/ai/inference-api/overview).\n\nThe key is not part of the [Inference Token](#tag/inference-tokens) object. It is only returned once, when the [Inference Token](#tag/inference-tokens) is created, and cannot be retrieved again.\n"
+  },
+  {
    "name": "Storage Boxes",
    "description": "Storage Boxes offer storage capacity for both small and large amounts of data. Any data you save in your Storage Box is saved on several disks configured in a RAID array, increasing redundancy and fault tolerance.\n\nPlease see [Hetzner Docs](https://docs.hetzner.com/storage/storage-box) for more details about Storage Boxes.\n\n<h3 id=\"tag/storage-boxes/password-policy\">Password policy</h3>\n\nThis policy applies to both Storage Boxes and Storage Box Subaccounts.\n\n- The password must be between 12 and 128 characters long\n- The password can only contain these characters: `a-z A-Z Ä Ö Ü ä ö ü ß 0-9 ^ ° ! § $ % / ( ) = ? + # - . , ; : ~ * @ { } _ &`\n- The password must contain at least one upper case letter, one lower case letter, one number, and a special character\n- The password must not have appeared in any known data breach\n"
   },
@@ -40,6 +52,4874 @@
   }
  ],
  "paths": {
+  "/inference_models": {
+   "get": {
+    "operationId": "list_inference_models",
+    "summary": "List Inference Models",
+    "description": "Returns a paginated list of [Inference Models](#tag/inference-models) with their prices without and with VAT, in the currency of the account.\n\nUse `name` to find an [Inference Model](#tag/inference-models) by the name used in inference requests.\n",
+    "tags": [
+     "Inference Models"
+    ],
+    "parameters": [
+     {
+      "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Page number to return. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 1,
+       "minimum": 1,
+       "example": 1
+      }
+     },
+     {
+      "description": "Maximum number of entries returned per page. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 25,
+       "minimum": 1,
+       "maximum": 50,
+       "example": 25
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceModelListResponse",
+         "type": "object",
+         "properties": {
+          "inference_models": {
+           "type": "array",
+           "items": {
+            "title": "InferenceModel",
+            "allOf": [
+             {
+              "title": "InferenceModelBase",
+              "type": "object",
+              "properties": {
+               "name": {
+                "description": "Name of the [Inference Model](#tag/inference-models). Use it verbatim as the model in an inference request.",
+                "type": "string",
+                "example": "Qwen/Qwen3.8-27B"
+               },
+               "description": {
+                "description": "Name of the [Inference Model](#tag/inference-models) for display. Use `name` in an inference request.",
+                "type": "string",
+                "example": "Qwen3.8 27B"
+               },
+               "category": {
+                "description": "Category of the [Inference Model](#tag/inference-models).",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "public"
+               },
+               "quantization": {
+                "description": "Quantization of the [Inference Model](#tag/inference-models). `null` if not known.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "BF16"
+               },
+               "parameter_size": {
+                "description": "Parameter size of the [Inference Model](#tag/inference-models), as a label. `null` if not known.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "27B"
+               },
+               "context_size": {
+                "description": "Context window of the [Inference Model](#tag/inference-models) in tokens. `null` if not known.",
+                "type": [
+                 "integer",
+                 "null"
+                ],
+                "example": 32768
+               },
+               "tasks": {
+                "description": "Tasks of the [Inference Model](#tag/inference-models). `null` if not known.",
+                "type": [
+                 "array",
+                 "null"
+                ],
+                "items": {
+                 "type": "string"
+                },
+                "example": [
+                 "chat",
+                 "code",
+                 "tool_calling"
+                ]
+               },
+               "icon": {
+                "description": "Icon of the [Inference Model](#tag/inference-models) as a base64 encoded SVG image. `null` if there is no icon.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": null
+               },
+               "deprecation": {
+                "title": "DeprecationInfo",
+                "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "properties": {
+                 "unavailable_after": {
+                  "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-09-01T00:00:00Z"
+                 },
+                 "announced": {
+                  "description": "Date of the deprecation announcement.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-06-01T00:00:00Z"
+                 }
+                },
+                "required": [
+                 "unavailable_after",
+                 "announced"
+                ]
+               }
+              },
+              "required": [
+               "id",
+               "name",
+               "description",
+               "category",
+               "quantization",
+               "parameter_size",
+               "context_size",
+               "tasks",
+               "icon",
+               "deprecation"
+              ]
+             },
+             {
+              "type": "object",
+              "properties": {
+               "prices": {
+                "title": "InferenceModelPrices",
+                "description": "Prices of the [Inference Model](#tag/inference-models) for unbatched and for batched requests.\n",
+                "type": "object",
+                "properties": {
+                 "unbatched": {
+                  "description": "Prices for unbatched requests.",
+                  "title": "InferenceModelUnitPrices",
+                  "type": "object",
+                  "properties": {
+                   "input": {
+                    "description": "Price per 1,000,000 prompt tokens not served from cache, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "cached": {
+                    "description": "Price per 1,000,000 prompt tokens served from cache, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "output": {
+                    "description": "Price per 1,000,000 completion tokens, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "hours": {
+                    "description": "Price per hour of audio, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "input",
+                   "cached",
+                   "output",
+                   "hours"
+                  ],
+                  "example": {
+                   "input": {
+                    "net": "0.2500",
+                    "gross": "0.2975"
+                   },
+                   "cached": {
+                    "net": "0.0500",
+                    "gross": "0.0595"
+                   },
+                   "output": {
+                    "net": "0.6000",
+                    "gross": "0.7140"
+                   },
+                   "hours": null
+                  }
+                 },
+                 "batched": {
+                  "description": "Prices for batched requests. Every price is `null` if the [Inference Model](#tag/inference-models) has no batched prices.",
+                  "title": "InferenceModelUnitPrices",
+                  "type": "object",
+                  "properties": {
+                   "input": {
+                    "description": "Price per 1,000,000 prompt tokens not served from cache, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "cached": {
+                    "description": "Price per 1,000,000 prompt tokens served from cache, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "output": {
+                    "description": "Price per 1,000,000 completion tokens, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   },
+                   "hours": {
+                    "description": "Price per hour of audio, without and with VAT.",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "net": {
+                      "description": "Price without VAT.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.0000"
+                     },
+                     "gross": {
+                      "description": "Price with VAT added.",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "1.1900"
+                     }
+                    },
+                    "required": [
+                     "net",
+                     "gross"
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "input",
+                   "cached",
+                   "output",
+                   "hours"
+                  ],
+                  "example": {
+                   "input": {
+                    "net": "0.2500",
+                    "gross": "0.2975"
+                   },
+                   "cached": {
+                    "net": "0.0500",
+                    "gross": "0.0595"
+                   },
+                   "output": {
+                    "net": "0.6000",
+                    "gross": "0.7140"
+                   },
+                   "hours": null
+                  }
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "unbatched",
+                 "batched"
+                ],
+                "example": {
+                 "unbatched": {
+                  "input": {
+                   "net": "0.2500",
+                   "gross": "0.2975"
+                  },
+                  "cached": {
+                   "net": "0.0500",
+                   "gross": "0.0595"
+                  },
+                  "output": {
+                   "net": "0.6000",
+                   "gross": "0.7140"
+                  },
+                  "hours": null
+                 },
+                 "batched": {
+                  "input": null,
+                  "cached": null,
+                  "output": null,
+                  "hours": null
+                 }
+                }
+               }
+              },
+              "required": [
+               "prices"
+              ]
+             }
+            ]
+           }
+          },
+          "meta": {
+           "title": "ListMeta",
+           "type": "object",
+           "properties": {
+            "pagination": {
+             "description": "See \"[Pagination](#description/pagination)\" for more information.",
+             "type": "object",
+             "properties": {
+              "page": {
+               "description": "Current page number.",
+               "type": "integer",
+               "format": "int64",
+               "default": 1,
+               "minimum": 1,
+               "example": 3
+              },
+              "per_page": {
+               "description": "Maximum number of entries returned per page.",
+               "type": "integer",
+               "format": "int64",
+               "default": 25,
+               "minimum": 1,
+               "maximum": 50,
+               "example": 25
+              },
+              "previous_page": {
+               "description": "Page number of the previous page. Can be null if the current page is the first one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 2
+              },
+              "next_page": {
+               "description": "Page number of the next page. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "last_page": {
+               "description": "Page number of the last page available. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "total_entries": {
+               "description": "Total number of entries that exist for this query. Can be null if unknown.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 100
+              }
+             },
+             "required": [
+              "page",
+              "per_page",
+              "previous_page",
+              "next_page",
+              "last_page",
+              "total_entries"
+             ]
+            }
+           },
+           "required": [
+            "pagination"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_models",
+          "meta"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_models": [
+            {
+             "id": 7,
+             "name": "Qwen/Qwen3.8-27B",
+             "description": "Qwen3.8 27B",
+             "category": "public",
+             "quantization": "BF16",
+             "parameter_size": "27B",
+             "context_size": 32768,
+             "tasks": [
+              "chat",
+              "code",
+              "tool_calling"
+             ],
+             "icon": null,
+             "deprecation": null,
+             "prices": {
+              "unbatched": {
+               "input": {
+                "net": "0.2500",
+                "gross": "0.2975"
+               },
+               "cached": {
+                "net": "0.0500",
+                "gross": "0.0595"
+               },
+               "output": {
+                "net": "0.6000",
+                "gross": "0.7140"
+               },
+               "hours": null
+              },
+              "batched": {
+               "input": null,
+               "cached": null,
+               "output": null,
+               "hours": null
+              }
+             }
+            },
+            {
+             "id": 9,
+             "name": "openai/whisper-1",
+             "description": "Whisper 1",
+             "category": "public",
+             "quantization": "FP16",
+             "parameter_size": "1.5B",
+             "context_size": 448,
+             "tasks": [
+              "transcription"
+             ],
+             "icon": null,
+             "deprecation": {
+              "unavailable_after": "2027-02-01T00:00:00Z",
+              "announced": "2026-08-01T00:00:00Z"
+             },
+             "prices": {
+              "unbatched": {
+               "input": null,
+               "cached": null,
+               "output": null,
+               "hours": {
+                "net": "0.3600",
+                "gross": "0.4284"
+               }
+              },
+              "batched": {
+               "input": null,
+               "cached": null,
+               "output": null,
+               "hours": null
+              }
+             }
+            }
+           ],
+           "meta": {
+            "pagination": {
+             "page": 1,
+             "per_page": 25,
+             "previous_page": null,
+             "next_page": null,
+             "last_page": 1,
+             "total_entries": 2
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceModels, err := client.InferenceModel.All(ctx)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_models = client.inference_models.get_all()"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference model list"
+     }
+    ]
+   }
+  },
+  "/inference_models/{id}": {
+   "get": {
+    "operationId": "get_inference_model",
+    "summary": "Get an Inference Model",
+    "description": "Returns a specific [Inference Model](#tag/inference-models) with its prices without and with VAT, in the currency of the account.\n",
+    "tags": [
+     "Inference Models"
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceModelResponse",
+         "type": "object",
+         "properties": {
+          "inference_model": {
+           "title": "InferenceModel",
+           "allOf": [
+            {
+             "title": "InferenceModelBase",
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "Name of the [Inference Model](#tag/inference-models). Use it verbatim as the model in an inference request.",
+               "type": "string",
+               "example": "Qwen/Qwen3.8-27B"
+              },
+              "description": {
+               "description": "Name of the [Inference Model](#tag/inference-models) for display. Use `name` in an inference request.",
+               "type": "string",
+               "example": "Qwen3.8 27B"
+              },
+              "category": {
+               "description": "Category of the [Inference Model](#tag/inference-models).",
+               "type": [
+                "string",
+                "null"
+               ],
+               "example": "public"
+              },
+              "quantization": {
+               "description": "Quantization of the [Inference Model](#tag/inference-models). `null` if not known.",
+               "type": [
+                "string",
+                "null"
+               ],
+               "example": "BF16"
+              },
+              "parameter_size": {
+               "description": "Parameter size of the [Inference Model](#tag/inference-models), as a label. `null` if not known.",
+               "type": [
+                "string",
+                "null"
+               ],
+               "example": "27B"
+              },
+              "context_size": {
+               "description": "Context window of the [Inference Model](#tag/inference-models) in tokens. `null` if not known.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "example": 32768
+              },
+              "tasks": {
+               "description": "Tasks of the [Inference Model](#tag/inference-models). `null` if not known.",
+               "type": [
+                "array",
+                "null"
+               ],
+               "items": {
+                "type": "string"
+               },
+               "example": [
+                "chat",
+                "code",
+                "tool_calling"
+               ]
+              },
+              "icon": {
+               "description": "Icon of the [Inference Model](#tag/inference-models) as a base64 encoded SVG image. `null` if there is no icon.",
+               "type": [
+                "string",
+                "null"
+               ],
+               "example": null
+              },
+              "deprecation": {
+               "title": "DeprecationInfo",
+               "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "unavailable_after": {
+                 "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-09-01T00:00:00Z"
+                },
+                "announced": {
+                 "description": "Date of the deprecation announcement.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-06-01T00:00:00Z"
+                }
+               },
+               "required": [
+                "unavailable_after",
+                "announced"
+               ]
+              }
+             },
+             "required": [
+              "id",
+              "name",
+              "description",
+              "category",
+              "quantization",
+              "parameter_size",
+              "context_size",
+              "tasks",
+              "icon",
+              "deprecation"
+             ]
+            },
+            {
+             "type": "object",
+             "properties": {
+              "prices": {
+               "title": "InferenceModelPrices",
+               "description": "Prices of the [Inference Model](#tag/inference-models) for unbatched and for batched requests.\n",
+               "type": "object",
+               "properties": {
+                "unbatched": {
+                 "description": "Prices for unbatched requests.",
+                 "title": "InferenceModelUnitPrices",
+                 "type": "object",
+                 "properties": {
+                  "input": {
+                   "description": "Price per 1,000,000 prompt tokens not served from cache, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "cached": {
+                   "description": "Price per 1,000,000 prompt tokens served from cache, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "output": {
+                   "description": "Price per 1,000,000 completion tokens, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "hours": {
+                   "description": "Price per hour of audio, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  }
+                 },
+                 "additionalProperties": false,
+                 "required": [
+                  "input",
+                  "cached",
+                  "output",
+                  "hours"
+                 ],
+                 "example": {
+                  "input": {
+                   "net": "0.2500",
+                   "gross": "0.2975"
+                  },
+                  "cached": {
+                   "net": "0.0500",
+                   "gross": "0.0595"
+                  },
+                  "output": {
+                   "net": "0.6000",
+                   "gross": "0.7140"
+                  },
+                  "hours": null
+                 }
+                },
+                "batched": {
+                 "description": "Prices for batched requests. Every price is `null` if the [Inference Model](#tag/inference-models) has no batched prices.",
+                 "title": "InferenceModelUnitPrices",
+                 "type": "object",
+                 "properties": {
+                  "input": {
+                   "description": "Price per 1,000,000 prompt tokens not served from cache, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "cached": {
+                   "description": "Price per 1,000,000 prompt tokens served from cache, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "output": {
+                   "description": "Price per 1,000,000 completion tokens, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  },
+                  "hours": {
+                   "description": "Price per hour of audio, without and with VAT.",
+                   "type": [
+                    "object",
+                    "null"
+                   ],
+                   "properties": {
+                    "net": {
+                     "description": "Price without VAT.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.0000"
+                    },
+                    "gross": {
+                     "description": "Price with VAT added.",
+                     "type": "string",
+                     "format": "decimal",
+                     "example": "1.1900"
+                    }
+                   },
+                   "required": [
+                    "net",
+                    "gross"
+                   ]
+                  }
+                 },
+                 "additionalProperties": false,
+                 "required": [
+                  "input",
+                  "cached",
+                  "output",
+                  "hours"
+                 ],
+                 "example": {
+                  "input": {
+                   "net": "0.2500",
+                   "gross": "0.2975"
+                  },
+                  "cached": {
+                   "net": "0.0500",
+                   "gross": "0.0595"
+                  },
+                  "output": {
+                   "net": "0.6000",
+                   "gross": "0.7140"
+                  },
+                  "hours": null
+                 }
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "unbatched",
+                "batched"
+               ],
+               "example": {
+                "unbatched": {
+                 "input": {
+                  "net": "0.2500",
+                  "gross": "0.2975"
+                 },
+                 "cached": {
+                  "net": "0.0500",
+                  "gross": "0.0595"
+                 },
+                 "output": {
+                  "net": "0.6000",
+                  "gross": "0.7140"
+                 },
+                 "hours": null
+                },
+                "batched": {
+                 "input": null,
+                 "cached": null,
+                 "output": null,
+                 "hours": null
+                }
+               }
+              }
+             },
+             "required": [
+              "prices"
+             ]
+            }
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_model"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_model": {
+            "id": 7,
+            "name": "Qwen/Qwen3.8-27B",
+            "description": "Qwen3.8 27B",
+            "category": "public",
+            "quantization": "BF16",
+            "parameter_size": "27B",
+            "context_size": 32768,
+            "tasks": [
+             "chat",
+             "code",
+             "tool_calling"
+            ],
+            "icon": null,
+            "deprecation": null,
+            "prices": {
+             "unbatched": {
+              "input": {
+               "net": "0.2500",
+               "gross": "0.2975"
+              },
+              "cached": {
+               "net": "0.0500",
+               "gross": "0.0595"
+              },
+              "output": {
+               "net": "0.6000",
+               "gross": "0.7140"
+              },
+              "hours": null
+             },
+             "batched": {
+              "input": null,
+              "cached": null,
+              "output": null,
+              "hours": null
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceModel, _, err := client.InferenceModel.GetByID(ctx, 123)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_model = client.inference_models.get_by_id(123)"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference model describe $INFERENCE_MODEL"
+     }
+    ]
+   }
+  },
+  "/inference_token_types": {
+   "get": {
+    "operationId": "list_inference_token_types",
+    "summary": "List Inference Token Types",
+    "description": "Returns a paginated list of [Inference Token Types](#tag/inference-token-types) with their hourly and estimated monthly prices without and with VAT, in the currency of the account.\n\nTemporarily unavailable types are included with `available` set to `false`.\n",
+    "tags": [
+     "Inference Token Types"
+    ],
+    "parameters": [
+     {
+      "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Page number to return. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 1,
+       "minimum": 1,
+       "example": 1
+      }
+     },
+     {
+      "description": "Maximum number of entries returned per page. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 25,
+       "minimum": 1,
+       "maximum": 50,
+       "example": 25
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenTypeListResponse",
+         "type": "object",
+         "properties": {
+          "inference_token_types": {
+           "type": "array",
+           "items": {
+            "title": "InferenceTokenType",
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+              "type": "string",
+              "example": "usgb"
+             },
+             "kind": {
+              "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+              "type": "string",
+              "enum": [
+               "usage_based",
+               "subscription"
+              ],
+              "example": "usage_based"
+             },
+             "description": {
+              "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+              "type": "string",
+              "example": "Usage-based"
+             },
+             "available": {
+              "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+              "type": "boolean",
+              "example": true
+             },
+             "deprecation": {
+              "title": "DeprecationInfo",
+              "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "unavailable_after": {
+                "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                "type": "string",
+                "format": "date-time",
+                "example": "2023-09-01T00:00:00Z"
+               },
+               "announced": {
+                "description": "Date of the deprecation announcement.\n",
+                "type": "string",
+                "format": "date-time",
+                "example": "2023-06-01T00:00:00Z"
+               }
+              },
+              "required": [
+               "unavailable_after",
+               "announced"
+              ]
+             },
+             "prices": {
+              "title": "InferenceTokenTypePrices",
+              "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "hourly": {
+                "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+                "type": "object",
+                "properties": {
+                 "net": {
+                  "description": "Price without VAT.",
+                  "type": "string",
+                  "format": "decimal",
+                  "example": "1.0000"
+                 },
+                 "gross": {
+                  "description": "Price with VAT added.",
+                  "type": "string",
+                  "format": "decimal",
+                  "example": "1.1900"
+                 }
+                },
+                "required": [
+                 "net",
+                 "gross"
+                ]
+               },
+               "monthly": {
+                "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+                "type": "object",
+                "properties": {
+                 "net": {
+                  "description": "Price without VAT.",
+                  "type": "string",
+                  "format": "decimal",
+                  "example": "1.0000"
+                 },
+                 "gross": {
+                  "description": "Price with VAT added.",
+                  "type": "string",
+                  "format": "decimal",
+                  "example": "1.1900"
+                 }
+                },
+                "required": [
+                 "net",
+                 "gross"
+                ]
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "hourly",
+               "monthly"
+              ]
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "kind",
+             "description",
+             "available",
+             "deprecation",
+             "prices"
+            ]
+           }
+          },
+          "meta": {
+           "title": "ListMeta",
+           "type": "object",
+           "properties": {
+            "pagination": {
+             "description": "See \"[Pagination](#description/pagination)\" for more information.",
+             "type": "object",
+             "properties": {
+              "page": {
+               "description": "Current page number.",
+               "type": "integer",
+               "format": "int64",
+               "default": 1,
+               "minimum": 1,
+               "example": 3
+              },
+              "per_page": {
+               "description": "Maximum number of entries returned per page.",
+               "type": "integer",
+               "format": "int64",
+               "default": 25,
+               "minimum": 1,
+               "maximum": 50,
+               "example": 25
+              },
+              "previous_page": {
+               "description": "Page number of the previous page. Can be null if the current page is the first one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 2
+              },
+              "next_page": {
+               "description": "Page number of the next page. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "last_page": {
+               "description": "Page number of the last page available. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "total_entries": {
+               "description": "Total number of entries that exist for this query. Can be null if unknown.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 100
+              }
+             },
+             "required": [
+              "page",
+              "per_page",
+              "previous_page",
+              "next_page",
+              "last_page",
+              "total_entries"
+             ]
+            }
+           },
+           "required": [
+            "pagination"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_token_types",
+          "meta"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_token_types": [
+            {
+             "id": 1,
+             "name": "usgb",
+             "kind": "usage_based",
+             "description": "Usage-based",
+             "available": true,
+             "deprecation": null,
+             "prices": {
+              "hourly": {
+               "net": "0.0000",
+               "gross": "0.0000"
+              },
+              "monthly": {
+               "net": "0.0000",
+               "gross": "0.0000"
+              }
+             }
+            }
+           ],
+           "meta": {
+            "pagination": {
+             "page": 1,
+             "per_page": 25,
+             "previous_page": null,
+             "next_page": null,
+             "last_page": 1,
+             "total_entries": 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokenTypes, err := client.InferenceTokenType.All(ctx)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token_types = client.inference_token_types.get_all()"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token-type list"
+     }
+    ]
+   }
+  },
+  "/inference_token_types/{id}": {
+   "get": {
+    "operationId": "get_inference_token_type",
+    "summary": "Get an Inference Token Type",
+    "description": "Returns a specific [Inference Token Type](#tag/inference-token-types) with its hourly and estimated monthly prices without and with VAT, in the currency of the account.\n",
+    "tags": [
+     "Inference Token Types"
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenTypeResponse",
+         "type": "object",
+         "properties": {
+          "inference_token_type": {
+           "title": "InferenceTokenType",
+           "type": "object",
+           "properties": {
+            "name": {
+             "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+             "type": "string",
+             "example": "usgb"
+            },
+            "kind": {
+             "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+             "type": "string",
+             "enum": [
+              "usage_based",
+              "subscription"
+             ],
+             "example": "usage_based"
+            },
+            "description": {
+             "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+             "type": "string",
+             "example": "Usage-based"
+            },
+            "available": {
+             "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+             "type": "boolean",
+             "example": true
+            },
+            "deprecation": {
+             "title": "DeprecationInfo",
+             "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "unavailable_after": {
+               "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+               "type": "string",
+               "format": "date-time",
+               "example": "2023-09-01T00:00:00Z"
+              },
+              "announced": {
+               "description": "Date of the deprecation announcement.\n",
+               "type": "string",
+               "format": "date-time",
+               "example": "2023-06-01T00:00:00Z"
+              }
+             },
+             "required": [
+              "unavailable_after",
+              "announced"
+             ]
+            },
+            "prices": {
+             "title": "InferenceTokenTypePrices",
+             "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "hourly": {
+               "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+               "type": "object",
+               "properties": {
+                "net": {
+                 "description": "Price without VAT.",
+                 "type": "string",
+                 "format": "decimal",
+                 "example": "1.0000"
+                },
+                "gross": {
+                 "description": "Price with VAT added.",
+                 "type": "string",
+                 "format": "decimal",
+                 "example": "1.1900"
+                }
+               },
+               "required": [
+                "net",
+                "gross"
+               ]
+              },
+              "monthly": {
+               "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+               "type": "object",
+               "properties": {
+                "net": {
+                 "description": "Price without VAT.",
+                 "type": "string",
+                 "format": "decimal",
+                 "example": "1.0000"
+                },
+                "gross": {
+                 "description": "Price with VAT added.",
+                 "type": "string",
+                 "format": "decimal",
+                 "example": "1.1900"
+                }
+               },
+               "required": [
+                "net",
+                "gross"
+               ]
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "hourly",
+              "monthly"
+             ]
+            }
+           },
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "name",
+            "kind",
+            "description",
+            "available",
+            "deprecation",
+            "prices"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_token_type"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_token_type": {
+            "id": 1,
+            "name": "usgb",
+            "kind": "usage_based",
+            "description": "Usage-based",
+            "available": true,
+            "deprecation": null,
+            "prices": {
+             "hourly": {
+              "net": "0.0000",
+              "gross": "0.0000"
+             },
+             "monthly": {
+              "net": "0.0000",
+              "gross": "0.0000"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokenType, _, err := client.InferenceTokenType.GetByID(ctx, 123)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token_type = client.inference_token_types.get_by_id(123)"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token-type describe $INFERENCE_TOKEN_TYPE"
+     }
+    ]
+   }
+  },
+  "/inference_tokens": {
+   "get": {
+    "operationId": "list_inference_tokens",
+    "summary": "List Inference Tokens",
+    "description": "Returns a paginated list of [Inference Tokens](#tag/inference-tokens).\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "parameters": [
+     {
+      "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
+      "name": "name",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter resources by labels.\n\nThe response will only contain resources matching the label selector.\nFor more information, see \"[Label Selector](#description/label-selector)\".\n",
+      "name": "label_selector",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "description": "Filter by the ID or name of an [Inference Token Type](#tag/inference-token-types).\n\nThe response will only contain [Inference Tokens](#tag/inference-tokens) of that type.\n",
+      "name": "inference_token_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "example": "usgb"
+      }
+     },
+     {
+      "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"[Sorting](#description/sorting)\".\n",
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "id",
+         "id:asc",
+         "id:desc",
+         "name",
+         "name:asc",
+         "name:desc",
+         "created",
+         "created:asc",
+         "created:desc"
+        ]
+       }
+      }
+     },
+     {
+      "description": "Page number to return. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 1,
+       "minimum": 1,
+       "example": 1
+      }
+     },
+     {
+      "description": "Maximum number of entries returned per page. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 25,
+       "minimum": 1,
+       "maximum": 50,
+       "example": 25
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenListResponse",
+         "type": "object",
+         "properties": {
+          "inference_tokens": {
+           "type": "array",
+           "items": {
+            "title": "InferenceToken",
+            "type": "object",
+            "properties": {
+             "name": {
+              "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192,
+              "pattern": "^[a-z0-9._-]+$",
+              "example": "prod-chatbot"
+             },
+             "labels": {
+              "description": "User-defined labels (`key/value` pairs) for the Resource.\nFor more information, see \"[Labels](#description/labels)\".\n",
+              "type": "object",
+              "additionalProperties": {
+               "type": "string"
+              },
+              "example": {
+               "environment": "prod",
+               "example.com/my": "label",
+               "just-a-key": ""
+              }
+             },
+             "inference_token_type": {
+              "description": "[Inference Token Type](#tag/inference-token-types) of the [Inference Token](#tag/inference-tokens), priced in the currency of the account. Cannot be changed after creation.\n",
+              "title": "InferenceTokenType",
+              "type": "object",
+              "properties": {
+               "name": {
+                "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+                "type": "string",
+                "example": "usgb"
+               },
+               "kind": {
+                "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+                "type": "string",
+                "enum": [
+                 "usage_based",
+                 "subscription"
+                ],
+                "example": "usage_based"
+               },
+               "description": {
+                "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+                "type": "string",
+                "example": "Usage-based"
+               },
+               "available": {
+                "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+                "type": "boolean",
+                "example": true
+               },
+               "deprecation": {
+                "title": "DeprecationInfo",
+                "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "properties": {
+                 "unavailable_after": {
+                  "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-09-01T00:00:00Z"
+                 },
+                 "announced": {
+                  "description": "Date of the deprecation announcement.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-06-01T00:00:00Z"
+                 }
+                },
+                "required": [
+                 "unavailable_after",
+                 "announced"
+                ]
+               },
+               "prices": {
+                "title": "InferenceTokenTypePrices",
+                "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "properties": {
+                 "hourly": {
+                  "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+                  "type": "object",
+                  "properties": {
+                   "net": {
+                    "description": "Price without VAT.",
+                    "type": "string",
+                    "format": "decimal",
+                    "example": "1.0000"
+                   },
+                   "gross": {
+                    "description": "Price with VAT added.",
+                    "type": "string",
+                    "format": "decimal",
+                    "example": "1.1900"
+                   }
+                  },
+                  "required": [
+                   "net",
+                   "gross"
+                  ]
+                 },
+                 "monthly": {
+                  "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+                  "type": "object",
+                  "properties": {
+                   "net": {
+                    "description": "Price without VAT.",
+                    "type": "string",
+                    "format": "decimal",
+                    "example": "1.0000"
+                   },
+                   "gross": {
+                    "description": "Price with VAT added.",
+                    "type": "string",
+                    "format": "decimal",
+                    "example": "1.1900"
+                   }
+                  },
+                  "required": [
+                   "net",
+                   "gross"
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "hourly",
+                 "monthly"
+                ]
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "id",
+               "name",
+               "kind",
+               "description",
+               "available",
+               "deprecation",
+               "prices"
+              ]
+             },
+             "key_prefix": {
+              "description": "Start of the key: `hit_` followed by the next 8 characters. Near-unique, but not guaranteed to be unique.\n",
+              "type": "string",
+              "example": "hit_a1b2c3d4"
+             },
+             "cost_cap": {
+              "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens) without VAT. `null` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n\nThe cap applies to the cost without VAT. It is not a hard limit: requests that started below the cap complete, and usage is recorded with a delay, so `usage` can exceed `cost_cap`.\n",
+              "type": [
+               "object",
+               "null"
+              ],
+              "properties": {
+               "net": {
+                "description": "Amount without VAT.",
+                "type": "string",
+                "format": "decimal",
+                "example": "100.00"
+               }
+              },
+              "additionalProperties": false,
+              "required": [
+               "net"
+              ]
+             },
+             "usage": {
+              "description": "Cost of the usage of the [Inference Token](#tag/inference-tokens) in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`, which is billed at the fee of its type instead.\n",
+              "type": "object",
+              "properties": {
+               "net": {
+                "description": "Price without VAT.",
+                "type": "string",
+                "format": "decimal",
+                "example": "1.0000"
+               },
+               "gross": {
+                "description": "Price with VAT added.",
+                "type": "string",
+                "format": "decimal",
+                "example": "1.1900"
+               }
+              },
+              "required": [
+               "net",
+               "gross"
+              ]
+             },
+             "created": {
+              "description": "Point in time when the Resource was created (in [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) format).",
+              "type": "string",
+              "format": "date-time",
+              "example": "2016-01-30T23:55:00Z"
+             }
+            },
+            "additionalProperties": false,
+            "required": [
+             "id",
+             "name",
+             "labels",
+             "inference_token_type",
+             "key_prefix",
+             "cost_cap",
+             "usage",
+             "created"
+            ]
+           }
+          },
+          "meta": {
+           "title": "ListMeta",
+           "type": "object",
+           "properties": {
+            "pagination": {
+             "description": "See \"[Pagination](#description/pagination)\" for more information.",
+             "type": "object",
+             "properties": {
+              "page": {
+               "description": "Current page number.",
+               "type": "integer",
+               "format": "int64",
+               "default": 1,
+               "minimum": 1,
+               "example": 3
+              },
+              "per_page": {
+               "description": "Maximum number of entries returned per page.",
+               "type": "integer",
+               "format": "int64",
+               "default": 25,
+               "minimum": 1,
+               "maximum": 50,
+               "example": 25
+              },
+              "previous_page": {
+               "description": "Page number of the previous page. Can be null if the current page is the first one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 2
+              },
+              "next_page": {
+               "description": "Page number of the next page. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "last_page": {
+               "description": "Page number of the last page available. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "total_entries": {
+               "description": "Total number of entries that exist for this query. Can be null if unknown.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 100
+              }
+             },
+             "required": [
+              "page",
+              "per_page",
+              "previous_page",
+              "next_page",
+              "last_page",
+              "total_entries"
+             ]
+            }
+           },
+           "required": [
+            "pagination"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_tokens",
+          "meta"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_tokens": [
+            {
+             "id": 658676205486081,
+             "name": "prod-chatbot",
+             "labels": {
+              "env": "production"
+             },
+             "inference_token_type": {
+              "id": 1,
+              "name": "usgb",
+              "kind": "usage_based",
+              "description": "Usage-based",
+              "available": true,
+              "deprecation": null,
+              "prices": {
+               "hourly": {
+                "net": "0.0000",
+                "gross": "0.0000"
+               },
+               "monthly": {
+                "net": "0.0000",
+                "gross": "0.0000"
+               }
+              }
+             },
+             "key_prefix": "hit_a1b2c3d4",
+             "cost_cap": {
+              "net": "100.00"
+             },
+             "usage": {
+              "net": "5.5026",
+              "gross": "6.5481"
+             },
+             "created": "2026-09-14T08:12:33Z"
+            }
+           ],
+           "meta": {
+            "pagination": {
+             "page": 1,
+             "per_page": 25,
+             "previous_page": null,
+             "next_page": null,
+             "last_page": 1,
+             "total_entries": 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceTokens, err := client.InferenceToken.All(ctx)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_tokens = client.inference_tokens.get_all()"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token list"
+     }
+    ]
+   },
+   "post": {
+    "operationId": "create_inference_token",
+    "summary": "Create an Inference Token",
+    "description": "Creates an [Inference Token](#tag/inference-tokens).\n\nThe response contains the key of the [Inference Token](#tag/inference-tokens). It is only returned once and cannot be retrieved again.\n\n#### Operation specific errors\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `403` | `resource_limit_exceeded` | The account has reached the maximum number of [Inference Tokens](#tag/inference-tokens), the requested `cost_cap` is too high for the account, or the [Inference Token](#tag/inference-tokens) exceeds the account's limit. |\n| `412` | `resource_unavailable` | The [Inference Token Type](#tag/inference-token-types) named as `inference_token_type` is temporarily unavailable or no longer available. |\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "title": "InferenceTokenCreateRequest",
+        "type": "object",
+        "properties": {
+         "name": {
+          "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[a-z0-9._-]+$",
+          "example": "prod-chatbot"
+         },
+         "labels": {
+          "description": "User-defined labels (`key/value` pairs) for the Resource.\nFor more information, see \"[Labels](#description/labels)\".\n",
+          "type": "object",
+          "additionalProperties": {
+           "type": "string"
+          },
+          "example": {
+           "environment": "prod",
+           "example.com/my": "label",
+           "just-a-key": ""
+          }
+         },
+         "inference_token_type": {
+          "description": "ID or name of the [Inference Token Type](#tag/inference-token-types) of the [Inference Token](#tag/inference-tokens). Cannot be changed after creation.\n",
+          "type": "string",
+          "example": "usgb"
+         },
+         "cost_cap": {
+          "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens). For an [Inference Token Type](#tag/inference-token-types) of kind `usage_based`, a cap of `10.00` is applied if omitted.\n",
+          "title": "InferenceTokenCostCapRequest",
+          "type": "object",
+          "properties": {
+           "net": {
+            "description": "Amount without VAT.",
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$",
+            "example": "100.00"
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "net"
+          ]
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "name",
+         "inference_token_type"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "name": "prod-chatbot",
+          "labels": {
+           "env": "production"
+          },
+          "inference_token_type": "usgb",
+          "cost_cap": {
+           "net": "100.00"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenCreateResponse",
+         "type": "object",
+         "properties": {
+          "inference_token": {
+           "title": "InferenceToken",
+           "type": "object",
+           "properties": {
+            "name": {
+             "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 192,
+             "pattern": "^[a-z0-9._-]+$",
+             "example": "prod-chatbot"
+            },
+            "labels": {
+             "description": "User-defined labels (`key/value` pairs) for the Resource.\nFor more information, see \"[Labels](#description/labels)\".\n",
+             "type": "object",
+             "additionalProperties": {
+              "type": "string"
+             },
+             "example": {
+              "environment": "prod",
+              "example.com/my": "label",
+              "just-a-key": ""
+             }
+            },
+            "inference_token_type": {
+             "description": "[Inference Token Type](#tag/inference-token-types) of the [Inference Token](#tag/inference-tokens), priced in the currency of the account. Cannot be changed after creation.\n",
+             "title": "InferenceTokenType",
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "usgb"
+              },
+              "kind": {
+               "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+               "type": "string",
+               "enum": [
+                "usage_based",
+                "subscription"
+               ],
+               "example": "usage_based"
+              },
+              "description": {
+               "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "Usage-based"
+              },
+              "available": {
+               "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+               "type": "boolean",
+               "example": true
+              },
+              "deprecation": {
+               "title": "DeprecationInfo",
+               "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "unavailable_after": {
+                 "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-09-01T00:00:00Z"
+                },
+                "announced": {
+                 "description": "Date of the deprecation announcement.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-06-01T00:00:00Z"
+                }
+               },
+               "required": [
+                "unavailable_after",
+                "announced"
+               ]
+              },
+              "prices": {
+               "title": "InferenceTokenTypePrices",
+               "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "hourly": {
+                 "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                },
+                "monthly": {
+                 "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "hourly",
+                "monthly"
+               ]
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "name",
+              "kind",
+              "description",
+              "available",
+              "deprecation",
+              "prices"
+             ]
+            },
+            "key_prefix": {
+             "description": "Start of the key: `hit_` followed by the next 8 characters. Near-unique, but not guaranteed to be unique.\n",
+             "type": "string",
+             "example": "hit_a1b2c3d4"
+            },
+            "cost_cap": {
+             "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens) without VAT. `null` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n\nThe cap applies to the cost without VAT. It is not a hard limit: requests that started below the cap complete, and usage is recorded with a delay, so `usage` can exceed `cost_cap`.\n",
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "net": {
+               "description": "Amount without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "100.00"
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "net"
+             ]
+            },
+            "usage": {
+             "description": "Cost of the usage of the [Inference Token](#tag/inference-tokens) in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`, which is billed at the fee of its type instead.\n",
+             "type": "object",
+             "properties": {
+              "net": {
+               "description": "Price without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.0000"
+              },
+              "gross": {
+               "description": "Price with VAT added.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.1900"
+              }
+             },
+             "required": [
+              "net",
+              "gross"
+             ]
+            },
+            "created": {
+             "description": "Point in time when the Resource was created (in [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) format).",
+             "type": "string",
+             "format": "date-time",
+             "example": "2016-01-30T23:55:00Z"
+            }
+           },
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "name",
+            "labels",
+            "inference_token_type",
+            "key_prefix",
+            "cost_cap",
+            "usage",
+            "created"
+           ]
+          },
+          "key": {
+           "description": "Key of the [Inference Token](#tag/inference-tokens).\n\nOnly returned in this response. Store it securely, it cannot be retrieved again.\n",
+           "type": "string",
+           "example": "hit_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4"
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_token",
+          "key"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "inference_token": {
+            "id": 658676205486081,
+            "name": "prod-chatbot",
+            "labels": {
+             "env": "production"
+            },
+            "inference_token_type": {
+             "id": 1,
+             "name": "usgb",
+             "kind": "usage_based",
+             "description": "Usage-based",
+             "available": true,
+             "deprecation": null,
+             "prices": {
+              "hourly": {
+               "net": "0.0000",
+               "gross": "0.0000"
+              },
+              "monthly": {
+               "net": "0.0000",
+               "gross": "0.0000"
+              }
+             }
+            },
+            "key_prefix": "hit_a1b2c3d4",
+            "cost_cap": {
+             "net": "100.00"
+            },
+            "usage": {
+             "net": "0.0000",
+             "gross": "0.0000"
+            },
+            "created": "2026-09-14T08:12:33Z"
+           },
+           "key": "hit_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4"
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tresult, _, err := client.InferenceToken.Create(ctx, hcloud.InferenceTokenCreateOpts{\n\t\tName:               \"prod-chatbot\",\n\t\tInferenceTokenType: &hcloud.InferenceTokenType{Name: \"usgb\"},\n\t\tCostCap:            &hcloud.InferenceTokenOptsCostCap{Net: \"100.00\"},\n\t\tLabels: map[string]string{\n\t\t\t\"environment\":    \"prod\",\n\t\t\t\"example.com/my\": \"label\",\n\t\t\t\"just-a-key\":     \"\",\n\t\t},\n\t})\n\n\tinferenceToken := result.InferenceToken\n\tkey := result.Key\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_token_types import InferenceTokenType\nfrom hcloud.inference_tokens import InferenceTokenCostCap\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nresponse = client.inference_tokens.create(\n    name=\"prod-chatbot\",\n    inference_token_type=InferenceTokenType(name=\"usgb\"),\n    cost_cap=InferenceTokenCostCap(net=\"100.00\"),\n    labels={\n        \"environment\": \"prod\",\n        \"example.com/my\": \"label\",\n        \"just-a-key\": \"\",\n    },\n)\n\ninference_token = response.inference_token\nkey = response.key"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token create \\\n    --name \"prod-chatbot\" \\\n    --type \"usgb\" \\\n    --cost-cap \"100.00\" \\\n    --label \"environment=prod\" \\\n    --label \"example.com/my=label\" \\\n    --label \"just-a-key=\""
+     }
+    ]
+   }
+  },
+  "/inference_tokens/{id}": {
+   "get": {
+    "operationId": "get_inference_token",
+    "summary": "Get an Inference Token",
+    "description": "Returns a single [Inference Token](#tag/inference-tokens).\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenResponse",
+         "type": "object",
+         "properties": {
+          "inference_token": {
+           "title": "InferenceToken",
+           "type": "object",
+           "properties": {
+            "name": {
+             "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 192,
+             "pattern": "^[a-z0-9._-]+$",
+             "example": "prod-chatbot"
+            },
+            "labels": {
+             "description": "User-defined labels (`key/value` pairs) for the Resource.\nFor more information, see \"[Labels](#description/labels)\".\n",
+             "type": "object",
+             "additionalProperties": {
+              "type": "string"
+             },
+             "example": {
+              "environment": "prod",
+              "example.com/my": "label",
+              "just-a-key": ""
+             }
+            },
+            "inference_token_type": {
+             "description": "[Inference Token Type](#tag/inference-token-types) of the [Inference Token](#tag/inference-tokens), priced in the currency of the account. Cannot be changed after creation.\n",
+             "title": "InferenceTokenType",
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "usgb"
+              },
+              "kind": {
+               "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+               "type": "string",
+               "enum": [
+                "usage_based",
+                "subscription"
+               ],
+               "example": "usage_based"
+              },
+              "description": {
+               "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "Usage-based"
+              },
+              "available": {
+               "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+               "type": "boolean",
+               "example": true
+              },
+              "deprecation": {
+               "title": "DeprecationInfo",
+               "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "unavailable_after": {
+                 "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-09-01T00:00:00Z"
+                },
+                "announced": {
+                 "description": "Date of the deprecation announcement.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-06-01T00:00:00Z"
+                }
+               },
+               "required": [
+                "unavailable_after",
+                "announced"
+               ]
+              },
+              "prices": {
+               "title": "InferenceTokenTypePrices",
+               "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "hourly": {
+                 "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                },
+                "monthly": {
+                 "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "hourly",
+                "monthly"
+               ]
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "name",
+              "kind",
+              "description",
+              "available",
+              "deprecation",
+              "prices"
+             ]
+            },
+            "key_prefix": {
+             "description": "Start of the key: `hit_` followed by the next 8 characters. Near-unique, but not guaranteed to be unique.\n",
+             "type": "string",
+             "example": "hit_a1b2c3d4"
+            },
+            "cost_cap": {
+             "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens) without VAT. `null` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n\nThe cap applies to the cost without VAT. It is not a hard limit: requests that started below the cap complete, and usage is recorded with a delay, so `usage` can exceed `cost_cap`.\n",
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "net": {
+               "description": "Amount without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "100.00"
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "net"
+             ]
+            },
+            "usage": {
+             "description": "Cost of the usage of the [Inference Token](#tag/inference-tokens) in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`, which is billed at the fee of its type instead.\n",
+             "type": "object",
+             "properties": {
+              "net": {
+               "description": "Price without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.0000"
+              },
+              "gross": {
+               "description": "Price with VAT added.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.1900"
+              }
+             },
+             "required": [
+              "net",
+              "gross"
+             ]
+            },
+            "created": {
+             "description": "Point in time when the Resource was created (in [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) format).",
+             "type": "string",
+             "format": "date-time",
+             "example": "2016-01-30T23:55:00Z"
+            }
+           },
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "name",
+            "labels",
+            "inference_token_type",
+            "key_prefix",
+            "cost_cap",
+            "usage",
+            "created"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_token"
+         ]
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceToken, _, err := client.InferenceToken.GetByID(ctx, 123)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token = client.inference_tokens.get_by_id(123)"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token describe $INFERENCE_TOKEN"
+     }
+    ]
+   },
+   "put": {
+    "operationId": "update_inference_token",
+    "summary": "Update an Inference Token",
+    "description": "Updates an [Inference Token](#tag/inference-tokens).\n\n#### Operation specific errors\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `403` | `resource_limit_exceeded` | The requested `cost_cap` is too high for the account. |\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "title": "InferenceTokenUpdateRequest",
+        "type": "object",
+        "properties": {
+         "name": {
+          "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 192,
+          "pattern": "^[a-z0-9._-]+$",
+          "example": "prod-chatbot"
+         },
+         "labels": {
+          "description": "User-defined labels (`key/value` pairs) for the Resource.\n\nNote that the set of [Labels](#description/labels) provided in the request will overwrite the\nexisting one.\n\nFor more information, see \"[Labels](#description/labels)\".\n",
+          "type": "object",
+          "additionalProperties": {
+           "type": "string"
+          },
+          "example": {
+           "environment": "prod",
+           "example.com/my": "label",
+           "just-a-key": ""
+          }
+         },
+         "cost_cap": {
+          "title": "InferenceTokenCostCapRequest",
+          "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens) without VAT, in the currency of the account.\n\n- Must not be set for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n- Must be between `1.00` and `20000.00`, with exactly two decimal places.\n- Must not be lower than `usage`.\n",
+          "type": "object",
+          "properties": {
+           "net": {
+            "description": "Amount without VAT.",
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$",
+            "example": "100.00"
+           }
+          },
+          "additionalProperties": false,
+          "required": [
+           "net"
+          ]
+         }
+        },
+        "additionalProperties": false
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "name": "prod-chatbot-eu",
+          "cost_cap": {
+           "net": "250.00"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenResponse",
+         "type": "object",
+         "properties": {
+          "inference_token": {
+           "title": "InferenceToken",
+           "type": "object",
+           "properties": {
+            "name": {
+             "description": "Name of the [Inference Token](#tag/inference-tokens).\n\n- Must be unique per Project.\n- Must be 1-192 characters long.\n- Must only contain lower case characters, numbers, and the characters `-`, `_` and `.`.\n- Must not consist of numbers only.\n- Must not start with `hetzner.cloud`, `hetzner.de` or `hetzner.com`.\n",
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 192,
+             "pattern": "^[a-z0-9._-]+$",
+             "example": "prod-chatbot"
+            },
+            "labels": {
+             "description": "User-defined labels (`key/value` pairs) for the Resource.\nFor more information, see \"[Labels](#description/labels)\".\n",
+             "type": "object",
+             "additionalProperties": {
+              "type": "string"
+             },
+             "example": {
+              "environment": "prod",
+              "example.com/my": "label",
+              "just-a-key": ""
+             }
+            },
+            "inference_token_type": {
+             "description": "[Inference Token Type](#tag/inference-token-types) of the [Inference Token](#tag/inference-tokens), priced in the currency of the account. Cannot be changed after creation.\n",
+             "title": "InferenceTokenType",
+             "type": "object",
+             "properties": {
+              "name": {
+               "description": "Name of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "usgb"
+              },
+              "kind": {
+               "description": "How an [Inference Token](#tag/inference-tokens) of this type is billed. `usage_based` tokens are billed per use of an [Inference Model](#tag/inference-models) and take a `cost_cap`. `subscription` tokens are billed at the fee in `prices` and take no `cost_cap`.\n",
+               "type": "string",
+               "enum": [
+                "usage_based",
+                "subscription"
+               ],
+               "example": "usage_based"
+              },
+              "description": {
+               "description": "Description of the [Inference Token Type](#tag/inference-token-types).",
+               "type": "string",
+               "example": "Usage-based"
+              },
+              "available": {
+               "description": "Whether [Inference Tokens](#tag/inference-tokens) of this type can currently be created. `false` while the type is temporarily unavailable; existing [Inference Tokens](#tag/inference-tokens) of this type are not affected.\n",
+               "type": "boolean",
+               "example": true
+              },
+              "deprecation": {
+               "title": "DeprecationInfo",
+               "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "unavailable_after": {
+                 "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-09-01T00:00:00Z"
+                },
+                "announced": {
+                 "description": "Date of the deprecation announcement.\n",
+                 "type": "string",
+                 "format": "date-time",
+                 "example": "2023-06-01T00:00:00Z"
+                }
+               },
+               "required": [
+                "unavailable_after",
+                "announced"
+               ]
+              },
+              "prices": {
+               "title": "InferenceTokenTypePrices",
+               "description": "Prices of an [Inference Token](#tag/inference-tokens) of this type. `null` if there is no price in the currency of the account.\n",
+               "type": [
+                "object",
+                "null"
+               ],
+               "properties": {
+                "hourly": {
+                 "description": "Hourly fee of an [Inference Token](#tag/inference-tokens) of this type, without and with VAT. `0` for kind `usage_based`, whose usage is billed per [Inference Model](#tag/inference-models).\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                },
+                "monthly": {
+                 "description": "Estimated monthly fee without and with VAT. `0` for kind `usage_based`.\n",
+                 "type": "object",
+                 "properties": {
+                  "net": {
+                   "description": "Price without VAT.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.0000"
+                  },
+                  "gross": {
+                   "description": "Price with VAT added.",
+                   "type": "string",
+                   "format": "decimal",
+                   "example": "1.1900"
+                  }
+                 },
+                 "required": [
+                  "net",
+                  "gross"
+                 ]
+                }
+               },
+               "additionalProperties": false,
+               "required": [
+                "hourly",
+                "monthly"
+               ]
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "id",
+              "name",
+              "kind",
+              "description",
+              "available",
+              "deprecation",
+              "prices"
+             ]
+            },
+            "key_prefix": {
+             "description": "Start of the key: `hit_` followed by the next 8 characters. Near-unique, but not guaranteed to be unique.\n",
+             "type": "string",
+             "example": "hit_a1b2c3d4"
+            },
+            "cost_cap": {
+             "description": "Monthly cost cap of the [Inference Token](#tag/inference-tokens) without VAT. `null` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n\nThe cap applies to the cost without VAT. It is not a hard limit: requests that started below the cap complete, and usage is recorded with a delay, so `usage` can exceed `cost_cap`.\n",
+             "type": [
+              "object",
+              "null"
+             ],
+             "properties": {
+              "net": {
+               "description": "Amount without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "100.00"
+              }
+             },
+             "additionalProperties": false,
+             "required": [
+              "net"
+             ]
+            },
+            "usage": {
+             "description": "Cost of the usage of the [Inference Token](#tag/inference-tokens) in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`, which is billed at the fee of its type instead.\n",
+             "type": "object",
+             "properties": {
+              "net": {
+               "description": "Price without VAT.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.0000"
+              },
+              "gross": {
+               "description": "Price with VAT added.",
+               "type": "string",
+               "format": "decimal",
+               "example": "1.1900"
+              }
+             },
+             "required": [
+              "net",
+              "gross"
+             ]
+            },
+            "created": {
+             "description": "Point in time when the Resource was created (in [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) format).",
+             "type": "string",
+             "format": "date-time",
+             "example": "2016-01-30T23:55:00Z"
+            }
+           },
+           "additionalProperties": false,
+           "required": [
+            "id",
+            "name",
+            "labels",
+            "inference_token_type",
+            "key_prefix",
+            "cost_cap",
+            "usage",
+            "created"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "inference_token"
+         ]
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tinferenceToken, _, err := client.InferenceToken.Update(ctx, &hcloud.InferenceToken{ID: 123}, hcloud.InferenceTokenUpdateOpts{\n\t\tName:    \"prod-chatbot\",\n\t\tCostCap: &hcloud.InferenceTokenOptsCostCap{Net: \"100.00\"},\n\t\tLabels: map[string]string{\n\t\t\t\"environment\":    \"prod\",\n\t\t\t\"example.com/my\": \"label\",\n\t\t\t\"just-a-key\":     \"\",\n\t\t},\n\t})\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken, InferenceTokenCostCap\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\ninference_token = client.inference_tokens.update(\n    inference_token=InferenceToken(id=123),\n    name=\"prod-chatbot\",\n    cost_cap=InferenceTokenCostCap(net=\"100.00\"),\n    labels={\n        \"environment\": \"prod\",\n        \"example.com/my\": \"label\",\n        \"just-a-key\": \"\",\n    },\n)"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token update $INFERENCE_TOKEN --name \"prod-chatbot\" --cost-cap \"100.00\"\nhcloud inference token add-label --overwrite $INFERENCE_TOKEN \\\n    \"environment=prod\" \"example.com/my=label\" \"just-a-key=\"\nhcloud inference token remove-label $INFERENCE_TOKEN \\\n    \"environment\" \"example.com\" \"just-a-key\""
+     }
+    ]
+   },
+   "delete": {
+    "operationId": "delete_inference_token",
+    "summary": "Delete an Inference Token",
+    "description": "Deletes an [Inference Token](#tag/inference-tokens).\n\nRequests that are already in progress still complete and are billed.\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "responses": {
+     "204": {
+      "description": "Request succeeded."
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\t_, err := client.InferenceToken.Delete(ctx, &hcloud.InferenceToken{ID: 123})\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nclient.inference_tokens.delete(inference_token=InferenceToken(id=123))"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token delete $INFERENCE_TOKEN"
+     }
+    ]
+   }
+  },
+  "/inference_tokens/{id}/models": {
+   "get": {
+    "operationId": "list_inference_token_models",
+    "summary": "List the Inference Models of an Inference Token",
+    "description": "Returns a paginated list of [Inference Models](#tag/inference-models) the [Inference Token](#tag/inference-tokens) may call, with its usage in the current UTC month.\n",
+    "tags": [
+     "Inference Tokens"
+    ],
+    "parameters": [
+     {
+      "description": "Page number to return. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 1,
+       "minimum": 1,
+       "example": 1
+      }
+     },
+     {
+      "description": "Maximum number of entries returned per page. For more information, see \"[Pagination](#description/pagination)\".",
+      "name": "per_page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "default": 25,
+       "minimum": 1,
+       "maximum": 50,
+       "example": 25
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Request succeeded.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "title": "InferenceTokenModelListResponse",
+         "type": "object",
+         "properties": {
+          "models": {
+           "type": "array",
+           "items": {
+            "title": "InferenceTokenModel",
+            "description": "An [Inference Model](#tag/inference-models) the [Inference Token](#tag/inference-tokens) may call, with its usage in the current UTC month.\n",
+            "allOf": [
+             {
+              "title": "InferenceModelBase",
+              "type": "object",
+              "properties": {
+               "name": {
+                "description": "Name of the [Inference Model](#tag/inference-models). Use it verbatim as the model in an inference request.",
+                "type": "string",
+                "example": "Qwen/Qwen3.8-27B"
+               },
+               "description": {
+                "description": "Name of the [Inference Model](#tag/inference-models) for display. Use `name` in an inference request.",
+                "type": "string",
+                "example": "Qwen3.8 27B"
+               },
+               "category": {
+                "description": "Category of the [Inference Model](#tag/inference-models).",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "public"
+               },
+               "quantization": {
+                "description": "Quantization of the [Inference Model](#tag/inference-models). `null` if not known.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "BF16"
+               },
+               "parameter_size": {
+                "description": "Parameter size of the [Inference Model](#tag/inference-models), as a label. `null` if not known.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": "27B"
+               },
+               "context_size": {
+                "description": "Context window of the [Inference Model](#tag/inference-models) in tokens. `null` if not known.",
+                "type": [
+                 "integer",
+                 "null"
+                ],
+                "example": 32768
+               },
+               "tasks": {
+                "description": "Tasks of the [Inference Model](#tag/inference-models). `null` if not known.",
+                "type": [
+                 "array",
+                 "null"
+                ],
+                "items": {
+                 "type": "string"
+                },
+                "example": [
+                 "chat",
+                 "code",
+                 "tool_calling"
+                ]
+               },
+               "icon": {
+                "description": "Icon of the [Inference Model](#tag/inference-models) as a base64 encoded SVG image. `null` if there is no icon.",
+                "type": [
+                 "string",
+                 "null"
+                ],
+                "example": null
+               },
+               "deprecation": {
+                "title": "DeprecationInfo",
+                "description": "Describes if, when and how the resource is deprecated. If this field is\nset to `null` the resource is not deprecated. If a value is set, it is\nconsidered deprecated.\n",
+                "type": [
+                 "object",
+                 "null"
+                ],
+                "properties": {
+                 "unavailable_after": {
+                  "description": "Date of the deprecated resource removal.\n\nOnce this date is reached, the resource will not be returned\nby resource type \"list\" endpoint, and the resource can not be\nused to create new resources. For example, if this is an\nimage, you can not create new servers with this image after\nthe mentioned date.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-09-01T00:00:00Z"
+                 },
+                 "announced": {
+                  "description": "Date of the deprecation announcement.\n",
+                  "type": "string",
+                  "format": "date-time",
+                  "example": "2023-06-01T00:00:00Z"
+                 }
+                },
+                "required": [
+                 "unavailable_after",
+                 "announced"
+                ]
+               }
+              },
+              "required": [
+               "id",
+               "name",
+               "description",
+               "category",
+               "quantization",
+               "parameter_size",
+               "context_size",
+               "tasks",
+               "icon",
+               "deprecation"
+              ]
+             },
+             {
+              "type": "object",
+              "properties": {
+               "request_limit": {
+                "description": "Requests per minute the [Inference Token](#tag/inference-tokens) may send to this [Inference Model](#tag/inference-models). The limit applies to the [Inference Token](#tag/inference-tokens) as a whole: requests to all models count against it.\n",
+                "type": "integer",
+                "example": 100
+               },
+               "usages": {
+                "description": "Usage per billed unit, including unused ones, for unbatched and for batched requests.",
+                "type": "object",
+                "properties": {
+                 "unbatched": {
+                  "description": "Usage of unbatched requests.",
+                  "title": "InferenceTokenModelUsages",
+                  "type": "object",
+                  "properties": {
+                   "input": {
+                    "description": "Usage of prompt tokens not served from cache.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "cached": {
+                    "description": "Usage of prompt tokens served from cache.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "output": {
+                    "description": "Usage of completion tokens.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "hours": {
+                    "description": "Usage of audio.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "input",
+                   "cached",
+                   "output",
+                   "hours"
+                  ]
+                 },
+                 "batched": {
+                  "description": "Usage of batched requests. Every billed unit is `null` if the [Inference Model](#tag/inference-models) has no batched prices.",
+                  "title": "InferenceTokenModelUsages",
+                  "type": "object",
+                  "properties": {
+                   "input": {
+                    "description": "Usage of prompt tokens not served from cache.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "cached": {
+                    "description": "Usage of prompt tokens served from cache.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "output": {
+                    "description": "Usage of completion tokens.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   },
+                   "hours": {
+                    "description": "Usage of audio.",
+                    "title": "InferenceTokenModelUsageNullable",
+                    "type": [
+                     "object",
+                     "null"
+                    ],
+                    "properties": {
+                     "amount": {
+                      "description": "Measured usage as a decimal string: tokens for `input`, `cached` and `output`, hours for `hours`.\n",
+                      "type": "string",
+                      "format": "decimal",
+                      "example": "12400000"
+                     },
+                     "usage": {
+                      "description": "Cost of the billed unit in the current UTC month, without and with VAT. `0` for an [Inference Token Type](#tag/inference-token-types) of kind `subscription`.\n",
+                      "type": "object",
+                      "properties": {
+                       "net": {
+                        "description": "Price without VAT.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.0000"
+                       },
+                       "gross": {
+                        "description": "Price with VAT added.",
+                        "type": "string",
+                        "format": "decimal",
+                        "example": "1.1900"
+                       }
+                      },
+                      "required": [
+                       "net",
+                       "gross"
+                      ]
+                     }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                     "amount",
+                     "usage"
+                    ]
+                   }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                   "input",
+                   "cached",
+                   "output",
+                   "hours"
+                  ]
+                 }
+                },
+                "additionalProperties": false,
+                "required": [
+                 "unbatched",
+                 "batched"
+                ]
+               }
+              },
+              "required": [
+               "inference_token",
+               "request_limit",
+               "usages"
+              ]
+             }
+            ]
+           }
+          },
+          "meta": {
+           "title": "ListMeta",
+           "type": "object",
+           "properties": {
+            "pagination": {
+             "description": "See \"[Pagination](#description/pagination)\" for more information.",
+             "type": "object",
+             "properties": {
+              "page": {
+               "description": "Current page number.",
+               "type": "integer",
+               "format": "int64",
+               "default": 1,
+               "minimum": 1,
+               "example": 3
+              },
+              "per_page": {
+               "description": "Maximum number of entries returned per page.",
+               "type": "integer",
+               "format": "int64",
+               "default": 25,
+               "minimum": 1,
+               "maximum": 50,
+               "example": 25
+              },
+              "previous_page": {
+               "description": "Page number of the previous page. Can be null if the current page is the first one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 2
+              },
+              "next_page": {
+               "description": "Page number of the next page. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "last_page": {
+               "description": "Page number of the last page available. Can be null if the current page is the last one.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 4
+              },
+              "total_entries": {
+               "description": "Total number of entries that exist for this query. Can be null if unknown.",
+               "type": [
+                "integer",
+                "null"
+               ],
+               "format": "int64",
+               "example": 100
+              }
+             },
+             "required": [
+              "page",
+              "per_page",
+              "previous_page",
+              "next_page",
+              "last_page",
+              "total_entries"
+             ]
+            }
+           },
+           "required": [
+            "pagination"
+           ]
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "models",
+          "meta"
+         ]
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "models": [
+            {
+             "id": 7,
+             "name": "Qwen/Qwen3.8-27B",
+             "description": "Qwen3.8 27B",
+             "category": "public",
+             "quantization": "BF16",
+             "parameter_size": "27B",
+             "context_size": 32768,
+             "tasks": [
+              "chat",
+              "code",
+              "tool_calling"
+             ],
+             "icon": null,
+             "deprecation": null,
+             "inference_token": 658676205486081,
+             "request_limit": 100,
+             "usages": {
+              "unbatched": {
+               "input": {
+                "amount": "12400000",
+                "usage": {
+                 "net": "3.1000",
+                 "gross": "3.6890"
+                }
+               },
+               "cached": {
+                "amount": "800000",
+                "usage": {
+                 "net": "0.0400",
+                 "gross": "0.0476"
+                }
+               },
+               "output": {
+                "amount": "3100000",
+                "usage": {
+                 "net": "1.8600",
+                 "gross": "2.2134"
+                }
+               },
+               "hours": null
+              },
+              "batched": {
+               "input": null,
+               "cached": null,
+               "output": null,
+               "hours": null
+              }
+             }
+            }
+           ],
+           "meta": {
+            "pagination": {
+             "page": 1,
+             "per_page": 25,
+             "previous_page": null,
+             "next_page": null,
+             "last_page": 1,
+             "total_entries": 1
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "4XX": {
+      "description": "Request failed with a user error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "unauthorized",
+           "message": "unable to authenticate",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "5XX": {
+      "description": "Request failed with a server error.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "error": {
+           "type": "object",
+           "properties": {
+            "code": {
+             "description": "Error code for machines.",
+             "type": "string"
+            },
+            "message": {
+             "description": "Error message for humans.",
+             "type": "string"
+            },
+            "details": {
+             "description": "Details about the error.",
+             "type": [
+              "object",
+              "null"
+             ]
+            }
+           },
+           "required": [
+            "code",
+            "message"
+           ]
+          }
+         },
+         "required": [
+          "error"
+         ],
+         "example": {
+          "error": {
+           "code": "timeout",
+           "message": "request timeout",
+           "details": null
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tmodels, err := client.InferenceToken.AllModels(ctx, &hcloud.InferenceToken{ID: 123})\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.inference_tokens import InferenceToken\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nmodels = client.inference_tokens.get_model_all(inference_token=InferenceToken(id=123))"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud inference token list-models $INFERENCE_TOKEN"
+     }
+    ]
+   }
+  },
   "/storage_boxes": {
    "get": {
     "operationId": "list_storage_boxes",
@@ -672,7 +5552,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -718,7 +5598,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -1544,7 +6424,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -1590,7 +6470,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -2153,7 +7033,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -2199,7 +7079,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -2788,7 +7668,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -2834,7 +7714,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3074,7 +7954,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3120,7 +8000,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3259,7 +8139,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3305,7 +8185,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3682,7 +8562,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3728,7 +8608,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3943,7 +8823,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3989,7 +8869,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -4358,7 +9238,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4404,7 +9284,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -4622,7 +9502,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4668,7 +9548,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -4912,7 +9792,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4958,7 +9838,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -5224,7 +10104,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -5270,7 +10150,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -5535,7 +10415,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -5581,7 +10461,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -5859,7 +10739,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -5905,7 +10785,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6175,7 +11055,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6221,7 +11101,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6467,7 +11347,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6513,7 +11393,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6818,7 +11698,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6864,7 +11744,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7170,7 +12050,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7216,7 +12096,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7570,7 +12450,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7616,7 +12496,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7856,7 +12736,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7902,7 +12782,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -8177,7 +13057,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -8223,7 +13103,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -8484,7 +13364,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -8530,7 +13410,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -8814,7 +13694,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -8860,7 +13740,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9143,7 +14023,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9189,7 +14069,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9485,7 +14365,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9531,7 +14411,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9822,7 +14702,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9868,7 +14748,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -10175,7 +15055,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -10221,7 +15101,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -10431,7 +15311,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -10477,7 +15357,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -10716,7 +15596,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -10762,7 +15642,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11023,7 +15903,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11069,7 +15949,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11455,7 +16335,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11501,7 +16381,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11785,7 +16665,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11831,7 +16711,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11912,6 +16792,14 @@
   }
  },
  "x-tagGroups": [
+  {
+   "name": "Inference",
+   "tags": [
+    "Inference Tokens",
+    "Inference Token Types",
+    "Inference Models"
+   ]
+  },
   {
    "name": "Storage Boxes",
    "tags": [

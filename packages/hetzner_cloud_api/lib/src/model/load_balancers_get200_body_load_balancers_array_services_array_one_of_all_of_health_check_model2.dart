@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_http_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_http_model3.dart'
     as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_protocol_model2.dart'
     as _i4;
@@ -61,7 +61,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthChec
       ),
       http: _$map[r'http'] == null
           ? null
-          : _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel2.fromJson(
+          : _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel3.fromJson(
               _$map[r'http'],
             ),
     );
@@ -118,7 +118,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthChec
   final _i3.int retries;
 
   /// Additional configuration for protocol http.
-  final _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel2?
+  final _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel3?
   http;
 
   @_i3.override
@@ -139,7 +139,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthChec
     _i3.int? interval,
     _i3.int? timeout,
     _i3.int? retries,
-    _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel2?
+    _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel3?
     http,
   })
   get copyWith {
@@ -161,7 +161,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthChec
       http: _i3.identical(http, _sentinel)
           ? this.http
           : (http
-                as _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel2?),
+                as _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckHttpModel3?),
     );
   }
 

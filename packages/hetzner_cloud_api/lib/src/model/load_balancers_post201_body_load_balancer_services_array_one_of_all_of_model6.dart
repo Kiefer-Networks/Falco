@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_health_check_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_protocol_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_protocol_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -43,7 +43,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
     );
     return LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6(
       protocol:
-          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2.fromJson(
+          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel.fromJson(
             _$map[r'protocol'],
           ),
       listenPort: _$map[r'listen_port'].decodeJsonInt(
@@ -72,7 +72,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
   }
 
   /// Protocol of the Load Balancer.
-  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2
+  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel
   protocol;
 
   /// Port the Load Balancer listens on.
@@ -113,7 +113,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
   };
 
   LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6 Function({
-    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2?
+    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel?
     protocol,
     _i3.int? listenPort,
     _i3.int? destinationPort,
@@ -123,7 +123,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2?
+      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel?
       protocol,
       _i3.int? listenPort,
       _i3.int? destinationPort,

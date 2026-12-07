@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ListZoneRrsetsResponse200 extends ListZoneRrsetsResponse {
 class ListZoneRrsetsResponse4XX extends ListZoneRrsetsResponse {
   const ListZoneRrsetsResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameRrsetsGet4xxBodyModel body;
+  final _i4.ZonesIdOrNameRrsetsGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ListZoneRrsetsResponse4XX extends ListZoneRrsetsResponse {
 class ListZoneRrsetsResponse5XX extends ListZoneRrsetsResponse {
   const ListZoneRrsetsResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameRrsetsGet5xxBodyModel body;
+  final _i5.ZonesIdOrNameRrsetsGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

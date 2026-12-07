@@ -6,11 +6,11 @@ import 'dart:convert' as _i10;
 import 'dart:core' as _i3;
 
 import 'package:collection/collection.dart' as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_authoritative_nameservers_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_authoritative_nameservers_model2.dart'
     as _i7;
 import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_primary_nameservers_array_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_protection_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_protection_model2.dart'
     as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_registrar_model.dart'
     as _i8;
@@ -77,7 +77,7 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
         ),
         context: r'ZonesPost201BodyZoneOneOfAllOfModel4.labels',
       ),
-      protection: _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel.fromJson(
+      protection: _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel2.fromJson(
         _$map[r'protection'],
       ),
       ttl: _$map.containsKey(r'ttl')
@@ -92,7 +92,7 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
         context: r'ZonesPost201BodyZoneOneOfAllOfModel4.record_count',
       ),
       authoritativeNameservers:
-          _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel.fromJson(
+          _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel2.fromJson(
             _$map[r'authoritative_nameservers'],
           ),
       registrar: _i8.ZonesPost201BodyZoneOneOfAllOfRegistrarModel.fromJson(
@@ -184,7 +184,7 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
   final _i3.Map<_i3.String, _i3.String> labels;
 
   /// Protection configuration for the Resource.
-  final _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel protection;
+  final _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel2 protection;
 
   /// Default Time To Live (TTL) of the [Zone](#tag/zones).
   ///
@@ -206,7 +206,7 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
   /// Number of resource records (RR) within the [Zone](#tag/zones).
   final _i3.int recordCount;
 
-  final _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
+  final _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel2
   authoritativeNameservers;
 
   /// Registrar of the domain.
@@ -237,11 +237,11 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
     _i3.List<_i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel>?
     primaryNameservers,
     _i3.Map<_i3.String, _i3.String>? labels,
-    _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel? protection,
+    _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel2? protection,
     _i3.int? ttl,
     _i6.ZonesPost201BodyZoneOneOfAllOfStatusModel2? status,
     _i3.int? recordCount,
-    _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel?
+    _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
     authoritativeNameservers,
     _i8.ZonesPost201BodyZoneOneOfAllOfRegistrarModel? registrar,
   })
@@ -253,11 +253,11 @@ class ZonesPost201BodyZoneOneOfAllOfModel4 extends _i1.ObjectParameterEncodable
       _i3.DateTime? created,
       _i3.Object? primaryNameservers = _sentinel,
       _i3.Map<_i3.String, _i3.String>? labels,
-      _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel? protection,
+      _i5.ZonesPost201BodyZoneOneOfAllOfProtectionModel2? protection,
       _i3.int? ttl,
       _i6.ZonesPost201BodyZoneOneOfAllOfStatusModel2? status,
       _i3.int? recordCount,
-      _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel?
+      _i7.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
       authoritativeNameservers,
       _i8.ZonesPost201BodyZoneOneOfAllOfRegistrarModel? registrar,
     }) => ZonesPost201BodyZoneOneOfAllOfModel4(

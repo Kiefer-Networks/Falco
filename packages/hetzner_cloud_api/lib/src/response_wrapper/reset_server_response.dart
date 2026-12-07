@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_reset_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_reset_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_reset_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_reset_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_reset_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ResetServerResponse201 extends ResetServerResponse {
 class ResetServerResponse4XX extends ResetServerResponse {
   const ResetServerResponse4XX({required this.body});
 
-  final _i4.ServersIdActionsResetPost4xxBodyModel body;
+  final _i4.ServersIdActionsResetPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ResetServerResponse4XX extends ResetServerResponse {
 class ResetServerResponse5XX extends ResetServerResponse {
   const ResetServerResponse5XX({required this.body});
 
-  final _i5.ServersIdActionsResetPost5xxBodyModel body;
+  final _i5.ServersIdActionsResetPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

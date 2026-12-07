@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/certificates_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/certificates_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/certificates_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ListCertificatesResponse200 extends ListCertificatesResponse {
 class ListCertificatesResponse4XX extends ListCertificatesResponse {
   const ListCertificatesResponse4XX({required this.body});
 
-  final _i4.CertificatesGet4xxBodyModel body;
+  final _i4.CertificatesGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ListCertificatesResponse4XX extends ListCertificatesResponse {
 class ListCertificatesResponse5XX extends ListCertificatesResponse {
   const ListCertificatesResponse5XX({required this.body});
 
-  final _i5.CertificatesGet5xxBodyModel body;
+  final _i5.CertificatesGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

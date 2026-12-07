@@ -5,9 +5,9 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_protocol_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_protocol_model3.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -43,7 +43,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4
     );
     return LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4(
       protocol:
-          _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2.fromJson(
+          _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel3.fromJson(
             _$map[r'protocol'],
           ),
       listenPort: _$map[r'listen_port'].decodeJsonInt(
@@ -56,7 +56,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4
         context: r'LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4.proxyprotocol',
       ),
       healthCheck:
-          _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel2.fromJson(
+          _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel.fromJson(
             _$map[r'health_check'],
           ),
     );
@@ -72,7 +72,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4
   }
 
   /// Protocol of the Load Balancer.
-  final _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2
+  final _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel3
   protocol;
 
   /// Port the Load Balancer listens on.
@@ -100,7 +100,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4
   final _i3.bool proxyprotocol;
 
   /// Service health check.
-  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel2
+  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel
   healthCheck;
 
   @_i3.override
@@ -113,22 +113,22 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4
   };
 
   LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4 Function({
-    _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2?
+    _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel3?
     protocol,
     _i3.int? listenPort,
     _i3.int? destinationPort,
     _i3.bool? proxyprotocol,
-    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel2?
+    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel?
     healthCheck,
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel2?
+      _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfProtocolModel3?
       protocol,
       _i3.int? listenPort,
       _i3.int? destinationPort,
       _i3.bool? proxyprotocol,
-      _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel2?
+      _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel?
       healthCheck,
     }) => LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel4(
       protocol: protocol ?? this.protocol,
