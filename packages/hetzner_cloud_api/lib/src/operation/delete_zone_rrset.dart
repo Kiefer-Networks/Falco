@@ -7,11 +7,11 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete201_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete4_xx_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete5_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_parameters_model.dart'
     as _i6;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/delete_zone_rrset_response.dart'
@@ -28,7 +28,7 @@ final class DeleteZoneRrset
   call({
     required _i3.String idOrName,
     required _i3.String rrName,
-    required _i6.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel2 rrType,
+    required _i6.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel rrType,
     _i4.TonikCancellation? cancellation,
   }) {
     return this.execute(
@@ -46,7 +46,7 @@ final class DeleteZoneRrset
   _i3.List<_i3.String> _path({
     required _i3.String idOrName,
     required _i3.String rrName,
-    required _i6.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel2 rrType,
+    required _i6.ZonesIdOrNameRrsetsRrNameRrTypeParametersModel rrType,
   }) {
     return [
       r'zones',
@@ -96,7 +96,7 @@ final class DeleteZoneRrset
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i8
-            .ZonesIdOrNameRrsetsRrNameRrTypeDelete4xxBodyModel.fromJson(_$json);
+            .ZonesIdOrNameRrsetsRrNameRrTypeDelete4XxBodyModel.fromJson(_$json);
         return _i2.DeleteZoneRrsetResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -111,7 +111,7 @@ final class DeleteZoneRrset
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i9
-            .ZonesIdOrNameRrsetsRrNameRrTypeDelete5xxBodyModel.fromJson(_$json);
+            .ZonesIdOrNameRrsetsRrNameRrTypeDelete5XxBodyModel.fromJson(_$json);
         return _i2.DeleteZoneRrsetResponse5XX(body: _$body);
       default:
         final _$content =

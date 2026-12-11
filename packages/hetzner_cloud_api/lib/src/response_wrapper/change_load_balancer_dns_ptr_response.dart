@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_dns_ptr_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_dns_ptr_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_dns_ptr_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_dns_ptr_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_dns_ptr_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class ChangeLoadBalancerDnsPtrResponse4XX
     extends ChangeLoadBalancerDnsPtrResponse {
   const ChangeLoadBalancerDnsPtrResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsChangeDnsPtrPost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsChangeDnsPtrPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class ChangeLoadBalancerDnsPtrResponse5XX
     extends ChangeLoadBalancerDnsPtrResponse {
   const ChangeLoadBalancerDnsPtrResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsChangeDnsPtrPost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsChangeDnsPtrPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
