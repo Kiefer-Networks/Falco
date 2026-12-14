@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ImportZoneZonefileResponse201 extends ImportZoneZonefileResponse {
 class ImportZoneZonefileResponse4XX extends ImportZoneZonefileResponse {
   const ImportZoneZonefileResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameActionsImportZonefilePost4xxBodyModel body;
+  final _i4.ZonesIdOrNameActionsImportZonefilePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ImportZoneZonefileResponse4XX extends ImportZoneZonefileResponse {
 class ImportZoneZonefileResponse5XX extends ImportZoneZonefileResponse {
   const ImportZoneZonefileResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameActionsImportZonefilePost5xxBodyModel body;
+  final _i5.ZonesIdOrNameActionsImportZonefilePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

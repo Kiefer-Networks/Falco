@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/volumes_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/volumes_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/volumes_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class CreateVolumeResponse201 extends CreateVolumeResponse {
 class CreateVolumeResponse4XX extends CreateVolumeResponse {
   const CreateVolumeResponse4XX({required this.body});
 
-  final _i4.VolumesPost4xxBodyModel body;
+  final _i4.VolumesPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class CreateVolumeResponse4XX extends CreateVolumeResponse {
 class CreateVolumeResponse5XX extends CreateVolumeResponse {
   const CreateVolumeResponse5XX({required this.body});
 
-  final _i5.VolumesPost5xxBodyModel body;
+  final _i5.VolumesPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

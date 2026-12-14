@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_health_status_array_detail_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_health_status_array_detail_model2.dart'
     as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_health_status_array_status_model.dart'
     as _i4;
@@ -48,7 +48,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
           ),
       detail: _$values[r'detail'] == null
           ? null
-          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel.fromSimple(
+          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2.fromSimple(
               _$values[r'detail'],
               explode: explode,
             ),
@@ -74,7 +74,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
           ),
       detail: _$map[r'detail'] == null
           ? null
-          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel.fromJson(
+          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2.fromJson(
               _$map[r'detail'],
             ),
       httpStatusCode: _$map[r'http_status_code'].decodeJsonNullableInt(
@@ -105,7 +105,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
           ),
       detail: _$values[r'detail'] == null
           ? null
-          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel.fromForm(
+          : _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2.fromForm(
               _$values[r'detail'],
               explode: explode,
             ),
@@ -134,7 +134,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
   /// ```
   /// unexpected_http_status
   /// ```
-  final _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel?
+  final _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2?
   detail;
 
   /// HTTP status code returned by the target during the last health check. Only present when `status` is `unhealthy` and `detail` is `unexpected_http_status`.
@@ -158,7 +158,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
     _i3.int? listenPort,
     _i4.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayStatusModel?
     status,
-    _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel?
+    _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2?
     detail,
     _i3.int? httpStatusCode,
   })
@@ -176,7 +176,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArra
       detail: _i3.identical(detail, _sentinel)
           ? this.detail
           : (detail
-                as _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel?),
+                as _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayDetailModel2?),
       httpStatusCode: _i3.identical(httpStatusCode, _sentinel)
           ? this.httpStatusCode
           : (httpStatusCode as _i3.int?),

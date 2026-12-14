@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_poweroff_post201_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_poweroff_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_poweroff_post4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_poweroff_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_poweroff_post5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/poweroff_server_response.dart'
@@ -84,7 +84,7 @@ final class PoweroffServer
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.ServersIdActionsPoweroffPost4xxBodyModel.fromJson(
+        final _$body = _i7.ServersIdActionsPoweroffPost4XxBodyModel.fromJson(
           _$json,
         );
         return _i2.PoweroffServerResponse4XX(body: _$body);
@@ -100,7 +100,7 @@ final class PoweroffServer
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.ServersIdActionsPoweroffPost5xxBodyModel.fromJson(
+        final _$body = _i8.ServersIdActionsPoweroffPost5XxBodyModel.fromJson(
           _$json,
         );
         return _i2.PoweroffServerResponse5XX(body: _$body);

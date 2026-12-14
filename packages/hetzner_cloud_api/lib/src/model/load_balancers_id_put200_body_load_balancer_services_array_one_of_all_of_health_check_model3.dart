@@ -5,9 +5,9 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_http_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_http_model2.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_protocol_model3.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_protocol_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -44,7 +44,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
     );
     return LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3(
       protocol:
-          _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel3.fromJson(
+          _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel.fromJson(
             _$map[r'protocol'],
           ),
       port: _$map[r'port'].decodeJsonInt(
@@ -61,7 +61,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
       ),
       http: _$map[r'http'] == null
           ? null
-          : _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel.fromJson(
+          : _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel2.fromJson(
               _$map[r'http'],
             ),
     );
@@ -82,7 +82,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
   /// ```
   /// http
   /// ```
-  final _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel3
+  final _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel
   protocol;
 
   /// Port the health check will be performed on.
@@ -118,7 +118,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
   final _i3.int retries;
 
   /// Additional configuration for protocol http.
-  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel?
+  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel2?
   http;
 
   @_i3.override
@@ -133,19 +133,19 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
 
   LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3
   Function({
-    _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel3?
+    _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel?
     protocol,
     _i3.int? port,
     _i3.int? interval,
     _i3.int? timeout,
     _i3.int? retries,
-    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel?
+    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel2?
     http,
   })
   get copyWith {
     const _i3.Object _sentinel = _i3.Object();
     return ({
-      _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel3?
+      _i4.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckProtocolModel?
       protocol,
       _i3.int? port,
       _i3.int? interval,
@@ -161,7 +161,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckMod
       http: _i3.identical(http, _sentinel)
           ? this.http
           : (http
-                as _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel?),
+                as _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckHttpModel2?),
     );
   }
 

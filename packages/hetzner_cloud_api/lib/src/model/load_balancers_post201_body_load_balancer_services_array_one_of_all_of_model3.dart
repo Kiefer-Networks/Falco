@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_model4.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_model6.dart'
     as _i4;
 import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_services_array_one_of_all_of_model9.dart'
     as _i5;
@@ -16,7 +16,7 @@ import 'package:tonik_util/tonik_util.dart' as _i1;
 class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     implements _i1.ParameterEncodable, _i1.UriEncodable {
   const LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3({
-    required this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4,
+    required this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6,
     required this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9,
   });
 
@@ -26,8 +26,8 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     _i3.bool isHeader = false,
   }) {
     return LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3(
-      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4.fromSimple(
+      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6.fromSimple(
             value,
             explode: explode,
             isHeader: isHeader,
@@ -46,8 +46,8 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     required _i3.bool explode,
   }) {
     return LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3(
-      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4.fromForm(
+      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6.fromForm(
             value,
             explode: explode,
           ),
@@ -63,8 +63,8 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     _i3.Object? json,
   ) {
     return LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3(
-      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4:
-          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4.fromJson(
+      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6.fromJson(
             json,
           ),
       loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9:
@@ -74,8 +74,8 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     );
   }
 
-  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4
-  loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4;
+  final _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
+  loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6;
 
   final _i5.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9
   loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9;
@@ -85,18 +85,18 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.Object? toJson() {
     final _$map = <_i3.String, _i3.Object?>{};
-    final _$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4Json =
-        this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4
+    final _$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6Json =
+        this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
             .toJson();
-    if (_$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4Json
+    if (_$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6Json
         is! _i3.Map<_i3.String, _i3.Object?>) {
       throw _i1.EncodingException(
-        'Expected loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4.toJson() to return Map<String, Object?>, got ${_$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4Json.runtimeType}',
+        'Expected loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6.toJson() to return Map<String, Object?>, got ${_$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6Json.runtimeType}',
       );
     }
     _i1.mergeJsonObject(
       _$map,
-      _$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4Json,
+      _$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6Json,
     );
     final _$loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9Json =
         this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9
@@ -119,7 +119,7 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
   }) {
     final _$mergedProperties = <_i3.String, _i1.PropertyValue>{};
     _$mergedProperties.addAll(
-      this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4
+      this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6
           .parameterProperties(allowEmpty: allowEmpty),
     );
     _$mergedProperties.addAll(
@@ -237,8 +237,8 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
     if (_i3.identical(this, other)) return true;
     return other
             is LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3 &&
-        other.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4 ==
-            this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4 &&
+        other.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6 ==
+            this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6 &&
         other.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9 ==
             this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9;
   }
@@ -246,27 +246,27 @@ class LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.int get hashCode {
     return _i3.Object.hashAll([
-      this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4,
+      this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6,
       this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9,
     ]);
   }
 
   LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3 Function({
-    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4?
-    loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4,
+    _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6?
+    loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6,
     _i5.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9?
     loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9,
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4?
-      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4,
+      _i4.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6?
+      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6,
       _i5.LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9?
       loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9,
     }) => LoadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel3(
-      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4:
-          loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4 ??
-          this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel4,
+      loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6:
+          loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6 ??
+          this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel6,
       loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9:
           loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9 ??
           this.loadBalancersPost201BodyLoadBalancerServicesArrayOneOfAllOfModel9,
