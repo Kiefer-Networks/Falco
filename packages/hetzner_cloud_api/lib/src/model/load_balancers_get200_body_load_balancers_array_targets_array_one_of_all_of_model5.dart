@@ -5,7 +5,7 @@
 import 'dart:convert' as _i5;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_targets_array_one_of_all_of_type_model3.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_targets_array_one_of_all_of_type_model2.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -34,7 +34,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
     );
     return LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5(
       $type:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3.fromSimple(
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2.fromSimple(
             _$values[r'type'],
             explode: explode,
           ),
@@ -49,7 +49,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
     );
     return LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5(
       $type:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3.fromJson(
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2.fromJson(
             _$map[r'type'],
           ),
     );
@@ -68,7 +68,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
     );
     return LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5(
       $type:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3.fromForm(
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2.fromForm(
             _$values[r'type'],
             explode: explode,
           ),
@@ -76,7 +76,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
   }
 
   /// Type of the resource.
-  final _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3
+  final _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2
   $type;
 
   @_i3.override
@@ -84,12 +84,12 @@ class LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
 
   LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5
   Function({
-    _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3?
+    _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2?
     $type,
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel3?
+      _i4.LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfTypeModel2?
       $type,
     }) => LoadBalancersGet200BodyLoadBalancersArrayTargetsArrayOneOfAllOfModel5(
       $type: $type ?? this.$type,

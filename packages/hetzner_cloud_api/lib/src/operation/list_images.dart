@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/images_get200_body_model.dart'
     as _i11;
-import 'package:hetzner_cloud_api/src/model/images_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_get4_xx_body_model.dart'
     as _i12;
-import 'package:hetzner_cloud_api/src/model/images_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_get5_xx_body_model.dart'
     as _i13;
 import 'package:hetzner_cloud_api/src/model/images_parameters_array_model.dart'
     as _i7;
@@ -243,7 +243,7 @@ final class ListImages extends _i1.DioOperation<_i2.ListImagesResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i12.ImagesGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i12.ImagesGet4XxBodyModel.fromJson(_$json);
         return _i2.ListImagesResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -257,7 +257,7 @@ final class ListImages extends _i1.DioOperation<_i2.ListImagesResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i13.ImagesGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i13.ImagesGet5XxBodyModel.fromJson(_$json);
         return _i2.ListImagesResponse5XX(body: _$body);
       default:
         final _$content =

@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_import_zonefile_post_body_body_model.dart'
     as _i6;
@@ -96,7 +96,7 @@ final class ImportZoneZonefile
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i9.ZonesIdOrNameActionsImportZonefilePost4xxBodyModel.fromJson(
+            _i9.ZonesIdOrNameActionsImportZonefilePost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.ImportZoneZonefileResponse4XX(body: _$body);
@@ -113,7 +113,7 @@ final class ImportZoneZonefile
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i10.ZonesIdOrNameActionsImportZonefilePost5xxBodyModel.fromJson(
+            _i10.ZonesIdOrNameActionsImportZonefilePost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.ImportZoneZonefileResponse5XX(body: _$body);

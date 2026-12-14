@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_actions_id_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_actions_id_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_actions_id_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_actions_id_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_actions_id_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -37,7 +37,7 @@ class GetLoadBalancersActionResponse200 extends GetLoadBalancersActionResponse {
 class GetLoadBalancersActionResponse4XX extends GetLoadBalancersActionResponse {
   const GetLoadBalancersActionResponse4XX({required this.body});
 
-  final _i4.LoadBalancersActionsIdGet4xxBodyModel body;
+  final _i4.LoadBalancersActionsIdGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -54,7 +54,7 @@ class GetLoadBalancersActionResponse4XX extends GetLoadBalancersActionResponse {
 class GetLoadBalancersActionResponse5XX extends GetLoadBalancersActionResponse {
   const GetLoadBalancersActionResponse5XX({required this.body});
 
-  final _i5.LoadBalancersActionsIdGet5xxBodyModel body;
+  final _i5.LoadBalancersActionsIdGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

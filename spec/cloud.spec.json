@@ -4,7 +4,7 @@
   "title": "Hetzner Cloud API",
   "version": "1.0.0",
   "x-summary": "Manage Hetzner Cloud services and resources linked to them, such as Floating IPs, Volumes and Load Balancers.\n",
-  "description": "# Overview\n\nThis is the official documentation for the Hetzner Cloud API.\n\n## Introduction\n\nThe Hetzner Cloud API operates over HTTPS and uses JSON as its data format. The API is a RESTful API and utilizes HTTP methods and HTTP status codes to specify requests and responses.\n\nAs an alternative to working directly with our API you may also consider to use:\n\n- Our CLI program [hcloud](https://github.com/hetznercloud/cli)\n- Our [library for Go](https://github.com/hetznercloud/hcloud-go)\n- Our [library for Python](https://github.com/hetznercloud/hcloud-python)\n\nYou can find even more libraries, tools and integrations on our [Awesome List on GitHub](https://github.com/hetznercloud/awesome-hcloud).\n\n## Getting Started\n\nTo get started using the API you first need an API token. Sign in into the [Hetzner Console](https://console.hetzner.com/) choose a Project, go to `Security` → `API Tokens`, and generate a new token. Make sure to copy the token because it won’t be shown to you again. A token is bound to a Project, to interact with the API of another Project you have to create a new token inside the Project. Let’s say your new token is `LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj`.\n\nYou’re now ready to do your first request against the API. To get a list of all Servers in your Project, issue the example request on the right side using [curl](https://curl.se/).\n\nMake sure to replace the token in the example command with the token you have just created. Since your Project probably does not contain any Servers yet, the example response will look like the response on the right side. We will almost always provide a resource root like `servers` inside the example response. A response can also contain a `meta` object with information like [Pagination](#description/pagination).\n\n**Example Request**\n\n```shell\ncurl -H \"Authorization: Bearer LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj\" \\\n  https://api.hetzner.cloud/v1/servers\n```\n\n**Example Response**\n\n```json\n{\n  \"servers\": [],\n  \"meta\": {\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 25,\n      \"previous_page\": null,\n      \"next_page\": null,\n      \"last_page\": 1,\n      \"total_entries\": 0\n    }\n  }\n}\n```\n\n## Authentication\n\nAll requests to the Hetzner Cloud API must be authenticated via a API token. Include your secret API token in every request you send to the API with the `Authorization` HTTP header.\n\nTo create a new API token for your Project, switch into the [Hetzner Console](https://console.hetzner.com/) choose a Project, go to `Security` → `API Tokens`, and generate a new token.\n\n**Example Authorization header**\n\n```http\nAuthorization: Bearer LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj\n```\n\n## Query Parameters\n\nThe API makes use of query parameters to sort and filter responses. The parameter names and values must be URI encoded according to [RFC2396](https://datatracker.ietf.org/doc/html/rfc2396). Query parameters of type `array` can be used multiple times:\n\n**Example query parameters for pagination**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?page=1&page_size=12\n```\n\n**Example use of multiple values for a parameter**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?type=uploaded&type=managed\n```\n\n**Example use of an encoded parameter**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?label_selector=key%3Dvalue\n```\n\n## Errors\n\nErrors are indicated by HTTP status codes. Further, the response of the request which generated the error contains an error code, an error message, and, optionally, error details. The schema of the error details object depends on the error code.\n\nThe error response contains the following keys:\n\n| Keys      | Meaning                                                               |\n| --------- | --------------------------------------------------------------------- |\n| `code`    | Short string indicating the type of error (machine-parsable)          |\n| `message` | Textual description on what has gone wrong                            |\n| `details` | An object providing for details on the error (schema depends on code) |\n\n**Example response**\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"invalid input in field 'broken_field': is too long\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"broken_field\",\n          \"messages\": [\"is too long\"]\n        }\n      ]\n    }\n  }\n}\n```\n\n### Error Codes\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `400` | `json_error` | Invalid JSON input in your request. |\n| `401` | `unauthorized` | Request was made with an invalid or unknown token. |\n| `403` | `forbidden` | Insufficient permissions for this request. |\n| `403` | `maintenance` | Cannot perform operation due to maintenance. |\n| `403` | `resource_limit_exceeded` | Error when exceeding the maximum quantity of a resource for an account. |\n| `404` | `not_found` | Entity not found. |\n| `405` | `method_not_allowed` | The request method is not allowed |\n| `409` | `uniqueness_error` | One or more of the objects fields must be unique. |\n| `409` | `conflict` | The resource has changed during the request, please retry. |\n| `410` | `deprecated_api_endpoint` | The API endpoint functionality was removed. |\n| `412` | `resource_unavailable` | The requested resource is currently unavailable (e.g. not available for order). |\n| `422` | `invalid_input` | Error while parsing or processing the input. |\n| `422` | `service_error` | Error within a service. |\n| `422` | `unsupported_error` | The corresponding resource does not support the Action. |\n| `423` | `locked` | The item you are trying to access is locked (there is already an Action running). |\n| `423` | `protected` | The Action you are trying to start is protected for this resource. |\n| `429` | `rate_limit_exceeded` | Error when sending too many requests. |\n| `500` | `server_error` | Error within the API backend. |\n| `502` | `bad_gateway` | The request could not be answered by the API backend, please retry. |\n| `503` | `unavailable` | A service or product is currently not available. |\n| `504` | `timeout` | The request could not be answered in time, please retry. |\n\n**invalid_input**\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"invalid input in field 'broken_field': is too long\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"broken_field\",\n          \"messages\": [\"is too long\"]\n        }\n      ]\n    }\n  }\n}\n```\n\n**uniqueness_error**\n\n```json\n{\n  \"error\": {\n    \"code\": \"uniqueness_error\",\n    \"message\": \"SSH key with the same fingerprint already exists\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"public_key\"\n        }\n      ]\n    }\n  }\n}\n```\n\n**resource_limit_exceeded**\n\n```json\n{\n  \"error\": {\n    \"code\": \"resource_limit_exceeded\",\n    \"message\": \"project limit exceeded\",\n    \"details\": {\n      \"limits\": [\n        {\n          \"name\": \"project_limit\"\n        }\n      ]\n    }\n  }\n}\n```\n\n**deprecated_api_endpoint**\n\n```json\n{\n  \"error\": {\n    \"code\": \"deprecated_api_endpoint\",\n    \"message\": \"API functionality was removed\",\n    \"details\": {\n      \"announcement\": \"https://docs.hetzner.cloud/changelog#2023-07-20-foo-endpoint-is-deprecated\"\n    }\n  }\n}\n```\n\n## Actions\n\nActions represent asynchronous tasks within the API, targeting one or more resources. Triggering changes in the API may return a `running` action.\n\nAn action should be waited upon, until it reaches either the `success` or `error` state. Avoid polling the action's state too frequently to reduce the risk of exhausting your API requests and hitting the [rate limit](#description/rate-limiting).\n\nIf an action fails, it will contain details about the underlying error.\n\nOnce the asynchronous tasks have completed and the targeted resources are in a consistent state, the action is marked as succeeded.\n\nIn some cases, you may trigger multiple changes at once, and only wait for the returned actions at a later stage.\n\n## Labels\n\nLabels are `key/value` pairs that can be attached to all resources.\n\nValid label keys have two segments: an optional prefix and name, separated by a slash (`/`). The name segment is required and must be a string of 63 characters or less, beginning and ending with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between. The prefix is optional. If specified, the prefix must be a DNS subdomain: a series of DNS labels separated by dots (`.`), not longer than 253 characters in total, followed by a slash (`/`).\n\nValid label values must be a string of 63 characters or less and must be empty or begin and end with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between.\n\nThe `hetzner.cloud/` prefix is reserved and cannot be used.\n\n**Example Labels**\n\n```json\n{\n  \"labels\": {\n    \"environment\": \"development\",\n    \"service\": \"backend\",\n    \"example.com/my\": \"label\",\n    \"just-a-key\": \"\"\n  }\n}\n```\n\n## Label Selector\n\nFor resources with labels, you can filter resources by their labels using the label selector query language.\n\n| Expression           | Meaning                                              |\n| -------------------- | ---------------------------------------------------- |\n| `k==v` / `k=v`       | Value of key `k` does equal value `v`                |\n| `k!=v`               | Value of key `k` does not equal value `v`            |\n| `k`                  | Key `k` is present                                   |\n| `!k`                 | Key `k` is not present                               |\n| `k in (v1,v2,v3)`    | Value of key `k` is `v1`, `v2`, or `v3`              |\n| `k notin (v1,v2,v3)` | Value of key `k` is neither `v1`, nor `v2`, nor `v3` |\n| `k1==v,!k2`          | Value of key `k1` is `v` and key `k2` is not present |\n\n### Examples\n\n- Returns all resources that have a `env=production` label and that don't have a `type=database` label:\n\n  `env=production,type!=database`\n\n- Returns all resources that have a `env=testing` or `env=staging` label:\n\n  `env in (testing,staging)`\n\n- Returns all resources that don't have a `type` label:\n\n  `!type`\n\n## Pagination\n\nResponses which return multiple items support pagination. If they do support pagination, it can be controlled with following query string parameters:\n\n- A `page` parameter specifies the page to fetch. The number of the first page is 1. For invalid values, page 1 is fetched.\n- A `per_page` parameter specifies the number of items returned per page. The default value is 25 and the maximum is 50, unless otherwise specified in the documentation. For invalid values, the default is used.\n\nResponses contain a `Link` header with pagination information. This header is deprecated and will be removed in the future as [announced in the changelog](https://docs.hetzner.cloud/changelog#2026-10-12-link-header-deprecation).\n\nAdditionally, if the response body is JSON and the root object is an object, that object has a `pagination` object inside the `meta` object with pagination information:\n\n**Example Pagination**\n\n```json\n{\n    \"servers\": [...],\n    \"meta\": {\n        \"pagination\": {\n            \"page\": 2,\n            \"per_page\": 25,\n            \"previous_page\": 1,\n            \"next_page\": 3,\n            \"last_page\": 4,\n            \"total_entries\": 100\n        }\n    }\n}\n```\n\nThe keys `previous_page`, `next_page`, `last_page`, and `total_entries` may be `null` when on the first page, last page, or when the total number of entries is unknown.\n\n**Example Pagination Link header**\n\n```http\nLink: <https://api.hetzner.cloud/v1/actions?page=2&per_page=5>; rel=\"prev\",\n      <https://api.hetzner.cloud/v1/actions?page=4&per_page=5>; rel=\"next\",\n      <https://api.hetzner.cloud/v1/actions?page=6&per_page=5>; rel=\"last\"\n```\n\nLine breaks have been added for display purposes only and responses may only contain some of the above `rel` values.\n\n## Rate Limiting\n\nAll requests, whether they are authenticated or not, are subject to rate limiting. If you have reached your limit, your requests will be handled with a `429 Too Many Requests` error. Burst requests are allowed. Responses contain several headers which provide information about your current rate limit status.\n\n- The `RateLimit-Limit` header contains the total number of requests you can perform per hour.\n- The `RateLimit-Remaining` header contains the number of requests remaining in the current rate limit time frame.\n- The `RateLimit-Reset` header contains a UNIX timestamp of the point in time when your rate limit will have recovered, and you will have the full number of requests available again.\n\nThe default limit is 3600 requests per hour and per Project. The number of remaining requests increases gradually. For example, when your limit is 3600 requests per hour, the number of remaining requests will increase by 1 every second.\n\n## Server Metadata\n\nYour Server can discover metadata about itself by doing a HTTP request to specific URLs. The following data is available:\n\n| Data              | Format | Contents                                                     |\n| ----------------- | ------ | ------------------------------------------------------------ |\n| hostname          | text   | Name of the Server as set in the api                         |\n| instance-id       | number | ID of the server                                             |\n| public-ipv4       | text   | Primary public IPv4 address                                  |\n| private-networks  | yaml   | Details about the private networks the Server is attached to |\n| availability-zone | text   | Name of the availability zone that Server runs in            |\n| region            | text   | Network zone, e.g. eu-central                                |\n\n**Example: Summary**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata\n```\n\n```yaml\navailability-zone: hel1-dc2\nhostname: my-server\ninstance-id: 42\npublic-ipv4: 1.2.3.4\nregion: eu-central\n```\n\n**Example: Hostname**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/hostname\nmy-server\n```\n\n**Example: Instance ID**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/instance-id\n42\n```\n\n**Example: Public IPv4**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/public-ipv4\n1.2.3.4\n```\n\n**Example: Private Networks**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/private-networks\n```\n\n```yaml\n- ip: 10.0.0.2\n  alias_ips: [10.0.0.3, 10.0.0.4]\n  interface_num: 1\n  mac_address: 86:00:00:2a:7d:e0\n  network_id: 1234\n  network_name: nw-test1\n  network: 10.0.0.0/8\n  subnet: 10.0.0.0/24\n  gateway: 10.0.0.1\n- ip: 192.168.0.2\n  alias_ips: []\n  interface_num: 2\n  mac_address: 86:00:00:2a:7d:e1\n  network_id: 4321\n  network_name: nw-test2\n  network: 192.168.0.0/16\n  subnet: 192.168.0.0/24\n  gateway: 192.168.0.1\n```\n\n**Example: Availability Zone**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/availability-zone\nhel1-dc2\n```\n\n**Example: Region**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/region\neu-central\n```\n\n## Sorting\n\nSome responses which return multiple items support sorting. If they do support sorting the documentation states which fields can be used for sorting. You specify sorting with the `sort` query string parameter. You can sort by multiple fields. You can set the sort direction by appending `:asc` or `:desc` to the field name. By default, ascending sorting is used.\n\n**Example: Sorting**\n\n```\nhttps://api.hetzner.cloud/v1/actions?sort=status\nhttps://api.hetzner.cloud/v1/actions?sort=status:asc\nhttps://api.hetzner.cloud/v1/actions?sort=status:desc\nhttps://api.hetzner.cloud/v1/actions?sort=status:asc&sort=command:desc\n```\n\nSorting parameters are applied in the order they are provided.\nInvalid sorting parameters (e.g. providing contrary sorting orders like `sort=status:asc&sort=status:desc`) are ignored.\n\n## Deprecation Notices\n\nYou can find all announced deprecations in our [Changelog](/changelog).\n"
+  "description": "# Overview\n\nThis is the official documentation for the Hetzner Cloud API.\n\n## Introduction\n\nThe Hetzner Cloud API operates over HTTPS and uses JSON as its data format. The API is a RESTful API and utilizes HTTP methods and HTTP status codes to specify requests and responses.\n\nAs an alternative to working directly with our API you may also consider to use:\n\n- Our CLI program [hcloud](https://github.com/hetznercloud/cli)\n- Our [library for Go](https://github.com/hetznercloud/hcloud-go)\n- Our [library for Python](https://github.com/hetznercloud/hcloud-python)\n\nYou can find even more libraries, tools and integrations on our [Awesome List on GitHub](https://github.com/hetznercloud/awesome-hcloud).\n\n## Getting Started\n\nTo get started using the API you first need an API token. Sign in into the [Hetzner Console](https://console.hetzner.com/) choose a Project, go to `Security` → `API Tokens`, and generate a new token. Make sure to copy the token because it won’t be shown to you again. A token is bound to a Project, to interact with the API of another Project you have to create a new token inside the Project. Let’s say your new token is `LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj`.\n\nYou’re now ready to do your first request against the API. To get a list of all Servers in your Project, issue the example request on the right side using [curl](https://curl.se/).\n\nMake sure to replace the token in the example command with the token you have just created. Since your Project probably does not contain any Servers yet, the example response will look like the response on the right side. We will almost always provide a resource root like `servers` inside the example response. A response can also contain a `meta` object with information like [Pagination](#description/pagination).\n\n**Example Request**\n\n```shell\ncurl -H \"Authorization: Bearer LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj\" \\\n  https://api.hetzner.cloud/v1/servers\n```\n\n**Example Response**\n\n```json\n{\n  \"servers\": [],\n  \"meta\": {\n    \"pagination\": {\n      \"page\": 1,\n      \"per_page\": 25,\n      \"previous_page\": null,\n      \"next_page\": null,\n      \"last_page\": 1,\n      \"total_entries\": 0\n    }\n  }\n}\n```\n\n## Authentication\n\nAll requests to the Hetzner Cloud API must be authenticated via a API token. Include your secret API token in every request you send to the API with the `Authorization` HTTP header.\n\nTo create a new API token for your Project, switch into the [Hetzner Console](https://console.hetzner.com/) choose a Project, go to `Security` → `API Tokens`, and generate a new token.\n\n**Example Authorization header**\n\n```http\nAuthorization: Bearer LRK9DAWQ1ZAEFSrCNEEzLCUwhYX1U3g7wMg4dTlkkDC96fyDuyJ39nVbVjCKSDfj\n```\n\n## Query Parameters\n\nThe API makes use of query parameters to sort and filter responses. The parameter names and values must be URI encoded according to [RFC2396](https://datatracker.ietf.org/doc/html/rfc2396). Query parameters of type `array` can be used multiple times:\n\n**Example query parameters for pagination**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?page=1&page_size=12\n```\n\n**Example use of multiple values for a parameter**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?type=uploaded&type=managed\n```\n\n**Example use of an encoded parameter**\n\n```\nhttps://api.hetzner.cloud/v1/certificates?label_selector=key%3Dvalue\n```\n\n## Errors\n\nErrors are indicated by HTTP status codes. Further, the response of the request which generated the error contains an error code, an error message, and, optionally, error details. The schema of the error details object depends on the error code.\n\nThe error response contains the following keys:\n\n| Keys      | Meaning                                                               |\n| --------- | --------------------------------------------------------------------- |\n| `code`    | Short string indicating the type of error (machine-parsable)          |\n| `message` | Textual description on what has gone wrong                            |\n| `details` | An object providing for details on the error (schema depends on code) |\n\n**Example response**\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"invalid input in field 'broken_field': is too long\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"broken_field\",\n          \"messages\": [\"is too long\"]\n        }\n      ]\n    }\n  }\n}\n```\n\n### Error Codes\n\n| Status | Code | Description |\n| --- | --- | --- |\n| `400` | `json_error` | Invalid JSON input in your request. |\n| `401` | `unauthorized` | Request was made with an invalid or unknown token. |\n| `403` | `forbidden` | Insufficient permissions for this request. |\n| `403` | `maintenance` | Cannot perform operation due to maintenance. |\n| `403` | `resource_limit_exceeded` | Error when exceeding the maximum quantity of a resource for an account. |\n| `404` | `not_found` | Entity not found. |\n| `405` | `method_not_allowed` | The request method is not allowed |\n| `409` | `uniqueness_error` | One or more of the objects fields must be unique. |\n| `409` | `conflict` | The resource has changed during the request, please retry. |\n| `410` | `deprecated_api_endpoint` | The API endpoint functionality was removed. |\n| `412` | `resource_unavailable` | The requested resource is currently unavailable (e.g. not available for order). |\n| `422` | `invalid_input` | Error while parsing or processing the input. |\n| `422` | `service_error` | Error within a service. |\n| `422` | `unsupported_error` | The corresponding resource does not support the Action. |\n| `423` | `locked` | The item you are trying to access is locked (there is already an Action running). |\n| `423` | `protected` | The Action you are trying to start is protected for this resource. |\n| `429` | `rate_limit_exceeded` | Error when sending too many requests. |\n| `500` | `server_error` | Error within the API backend. |\n| `502` | `bad_gateway` | The request could not be answered by the API backend, please retry. |\n| `503` | `unavailable` | A service or product is currently not available. |\n| `504` | `timeout` | The request could not be answered in time, please retry. |\n\n**invalid_input**\n\n```json\n{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"invalid input in field 'broken_field': is too long\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"broken_field\",\n          \"messages\": [\"is too long\"]\n        }\n      ]\n    }\n  }\n}\n```\n\n**uniqueness_error**\n\n```json\n{\n  \"error\": {\n    \"code\": \"uniqueness_error\",\n    \"message\": \"SSH key with the same fingerprint already exists\",\n    \"details\": {\n      \"fields\": [\n        {\n          \"name\": \"public_key\"\n        }\n      ]\n    }\n  }\n}\n```\n\n**resource_limit_exceeded**\n\n```json\n{\n  \"error\": {\n    \"code\": \"resource_limit_exceeded\",\n    \"message\": \"project limit exceeded\",\n    \"details\": {\n      \"limits\": [\n        {\n          \"name\": \"project_limit\"\n        }\n      ]\n    }\n  }\n}\n```\n\n**deprecated_api_endpoint**\n\n```json\n{\n  \"error\": {\n    \"code\": \"deprecated_api_endpoint\",\n    \"message\": \"API functionality was removed\",\n    \"details\": {\n      \"announcement\": \"https://docs.hetzner.cloud/changelog#2023-07-20-foo-endpoint-is-deprecated\"\n    }\n  }\n}\n```\n\n## Actions\n\nActions represent asynchronous tasks within the API, targeting one or more resources. Triggering changes in the API may return a `running` action.\n\nAn action should be waited upon, until it reaches either the `success` or `error` state. Avoid polling the action's state too frequently to reduce the risk of exhausting your API requests and hitting the [rate limit](#description/rate-limiting).\n\nIf an action fails, it will contain details about the underlying error.\n\nOnce the asynchronous tasks have completed and the targeted resources are in a consistent state, the action is marked as succeeded.\n\nIn some cases, you may trigger multiple changes at once, and only wait for the returned actions at a later stage.\n\n## Labels\n\nLabels are `key/value` pairs that can be attached to all resources.\n\nValid label keys have two segments: an optional prefix and name, separated by a slash (`/`). The name segment is required and must be a string of 63 characters or less, beginning and ending with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between. The prefix is optional. If specified, the prefix must be a DNS subdomain: a series of DNS labels separated by dots (`.`), not longer than 253 characters in total, followed by a slash (`/`).\n\nValid label values must be a string of 63 characters or less and must be empty or begin and end with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`), and alphanumerics between.\n\nLabel keys and values are case sensitive.\n\nThe `hetzner.cloud/` prefix is reserved and cannot be used.\n\n**Example Labels**\n\n```json\n{\n  \"labels\": {\n    \"environment\": \"development\",\n    \"service\": \"backend\",\n    \"example.com/my\": \"label\",\n    \"just-a-key\": \"\"\n  }\n}\n```\n\n## Label Selector\n\nFor resources with labels, you can filter resources by their labels using the label selector query language.\n\n| Expression           | Meaning                                                                     |\n| -------------------- | --------------------------------------------------------------------------- |\n| `k==v` / `k=v`       | Value of key `k` does equal value `v`                                       |\n| `k!=v`               | Key `k` is present and value of key `k` does not equal value `v`            |\n| `k`                  | Key `k` is present                                                          |\n| `!k`                 | Key `k` is not present                                                      |\n| `k in (v1,v2,v3)`    | Value of key `k` is `v1`, `v2`, or `v3`                                     |\n| `k notin (v1,v2,v3)` | Key `k` is present and value of key `k` is neither `v1`, nor `v2`, nor `v3` |\n| `k1==v,!k2`          | Value of key `k1` is `v` and key `k2` is not present                        |\n\n### Examples\n\nThe following table shows which labels each label selector matches:\n\n| Label Selector         | Labels                         | Matches                                 |\n| ---------------------- | ------------------------------ | --------------------------------------- |\n| `env`                  | `{\"env\": \"\"}`                  | ✅                                      |\n| `!env`                 | `{\"team\": \"a\"}`                | ✅                                      |\n| `env=prod`             | `{\"env\": \"prod\"}`              | ✅                                      |\n| `env!=prod`            | `{\"env\": \"dev\"}`               | ✅                                      |\n| `env!=prod`            | `{\"team\": \"a\"}`                | ❌ (key must be present for `!=`)       |\n| `env in (prod,dev)`    | `{\"env\": \"dev\"}`               | ✅                                      |\n| `env notin (prod,dev)` | `{\"env\": \"test\"}`              | ✅                                      |\n| `env notin (prod,dev)` | `{\"team\": \"a\"}`                | ❌ (key must be present for `notin`)    |\n| `env=prod,team=a`      | `{\"env\": \"prod\", \"team\": \"b\"}` | ❌ (all requirements must match)        |\n| `env=Prod`             | `{\"env\": \"prod\"}`              | ❌ (keys and values are case sensitive) |\n| `example.com/env=prod` | `{\"env\": \"prod\"}`              | ❌ (the prefix is part of the key)      |\n\n## Pagination\n\nResponses which return multiple items support pagination. If they do support pagination, it can be controlled with following query string parameters:\n\n- A `page` parameter specifies the page to fetch. The number of the first page is 1. For invalid values, page 1 is fetched.\n- A `per_page` parameter specifies the number of items returned per page. The default value is 25 and the maximum is 50, unless otherwise specified in the documentation. For invalid values, the default is used.\n\nResponses contain a `Link` header with pagination information. This header is deprecated and will be removed in the future as [announced in the changelog](https://docs.hetzner.cloud/changelog#2026-10-12-link-header-deprecation).\n\nAdditionally, if the response body is JSON and the root object is an object, that object has a `pagination` object inside the `meta` object with pagination information:\n\n**Example Pagination**\n\n```json\n{\n    \"servers\": [...],\n    \"meta\": {\n        \"pagination\": {\n            \"page\": 2,\n            \"per_page\": 25,\n            \"previous_page\": 1,\n            \"next_page\": 3,\n            \"last_page\": 4,\n            \"total_entries\": 100\n        }\n    }\n}\n```\n\nThe keys `previous_page`, `next_page`, `last_page`, and `total_entries` may be `null` when on the first page, last page, or when the total number of entries is unknown.\n\n**Example Pagination Link header**\n\n```http\nLink: <https://api.hetzner.cloud/v1/actions?page=2&per_page=5>; rel=\"prev\",\n      <https://api.hetzner.cloud/v1/actions?page=4&per_page=5>; rel=\"next\",\n      <https://api.hetzner.cloud/v1/actions?page=6&per_page=5>; rel=\"last\"\n```\n\nLine breaks have been added for display purposes only and responses may only contain some of the above `rel` values.\n\n## Rate Limiting\n\nAll requests, whether they are authenticated or not, are subject to rate limiting. If you have reached your limit, your requests will be handled with a `429 Too Many Requests` error. Burst requests are allowed. Responses contain several headers which provide information about your current rate limit status.\n\n- The `RateLimit-Limit` header contains the total number of requests you can perform per hour.\n- The `RateLimit-Remaining` header contains the number of requests remaining in the current rate limit time frame.\n- The `RateLimit-Reset` header contains a UNIX timestamp of the point in time when your rate limit will have recovered, and you will have the full number of requests available again.\n\nThe default limit is 3600 requests per hour and per Project. The number of remaining requests increases gradually. For example, when your limit is 3600 requests per hour, the number of remaining requests will increase by 1 every second.\n\n## Server Metadata\n\nYour Server can discover metadata about itself by doing a HTTP request to specific URLs. The following data is available:\n\n| Data              | Format | Contents                                                     |\n| ----------------- | ------ | ------------------------------------------------------------ |\n| hostname          | text   | Name of the Server as set in the api                         |\n| instance-id       | number | ID of the server                                             |\n| public-ipv4       | text   | Primary public IPv4 address                                  |\n| private-networks  | yaml   | Details about the private networks the Server is attached to |\n| availability-zone | text   | Name of the availability zone that Server runs in            |\n| region            | text   | Network zone, e.g. eu-central                                |\n\n**Example: Summary**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata\n```\n\n```yaml\navailability-zone: hel1-dc2\nhostname: my-server\ninstance-id: 42\npublic-ipv4: 1.2.3.4\nregion: eu-central\n```\n\n**Example: Hostname**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/hostname\nmy-server\n```\n\n**Example: Instance ID**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/instance-id\n42\n```\n\n**Example: Public IPv4**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/public-ipv4\n1.2.3.4\n```\n\n**Example: Private Networks**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/private-networks\n```\n\n```yaml\n- ip: 10.0.0.2\n  alias_ips: [10.0.0.3, 10.0.0.4]\n  interface_num: 1\n  mac_address: 86:00:00:2a:7d:e0\n  network_id: 1234\n  network_name: nw-test1\n  network: 10.0.0.0/8\n  subnet: 10.0.0.0/24\n  gateway: 10.0.0.1\n- ip: 192.168.0.2\n  alias_ips: []\n  interface_num: 2\n  mac_address: 86:00:00:2a:7d:e1\n  network_id: 4321\n  network_name: nw-test2\n  network: 192.168.0.0/16\n  subnet: 192.168.0.0/24\n  gateway: 192.168.0.1\n```\n\n**Example: Availability Zone**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/availability-zone\nhel1-dc2\n```\n\n**Example: Region**\n\n```shell\n$ curl http://169.254.169.254/hetzner/v1/metadata/region\neu-central\n```\n\n## Sorting\n\nSome responses which return multiple items support sorting. If they do support sorting the documentation states which fields can be used for sorting. You specify sorting with the `sort` query string parameter. You can sort by multiple fields. You can set the sort direction by appending `:asc` or `:desc` to the field name. By default, ascending sorting is used.\n\n**Example: Sorting**\n\n```\nhttps://api.hetzner.cloud/v1/actions?sort=status\nhttps://api.hetzner.cloud/v1/actions?sort=status:asc\nhttps://api.hetzner.cloud/v1/actions?sort=status:desc\nhttps://api.hetzner.cloud/v1/actions?sort=status:asc&sort=command:desc\n```\n\nSorting parameters are applied in the order they are provided.\nInvalid sorting parameters (e.g. providing contrary sorting orders like `sort=status:asc&sort=status:desc`) are ignored.\n\n## Deprecation Notices\n\nYou can find all announced deprecations in our [Changelog](/changelog).\n"
  },
  "servers": [
   {
@@ -286,7 +286,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -332,7 +332,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -542,7 +542,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -588,7 +588,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -1064,7 +1064,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -1110,7 +1110,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -1661,7 +1661,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -1707,7 +1707,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -2099,7 +2099,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -2145,7 +2145,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -2360,7 +2360,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -2406,7 +2406,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -2718,7 +2718,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -2764,7 +2764,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3109,7 +3109,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3155,7 +3155,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3252,7 +3252,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3298,7 +3298,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3708,7 +3708,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -3754,7 +3754,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -3982,7 +3982,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4028,7 +4028,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -4287,7 +4287,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4333,7 +4333,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -4710,7 +4710,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -4756,7 +4756,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -5019,7 +5019,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -5065,7 +5065,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -5522,7 +5522,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -5568,7 +5568,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6222,7 +6222,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6268,7 +6268,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6645,7 +6645,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6691,7 +6691,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -6906,7 +6906,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -6952,7 +6952,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7270,7 +7270,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7316,7 +7316,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7670,7 +7670,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7716,7 +7716,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -7813,7 +7813,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -7859,7 +7859,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -8269,7 +8269,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -8315,7 +8315,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -8634,7 +8634,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -8680,7 +8680,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9016,7 +9016,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9062,7 +9062,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9438,7 +9438,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9484,7 +9484,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9743,7 +9743,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -9789,7 +9789,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -9869,6 +9869,16 @@
       "schema": {
        "type": "string"
       }
+     },
+     {
+      "description": "Filter results by IP address.",
+      "name": "ip",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "example": "127.0.0.1"
      },
      {
       "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"[Sorting](#description/sorting)\".\n",
@@ -10204,7 +10214,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -10250,7 +10260,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -10782,7 +10792,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -10828,7 +10838,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11205,7 +11215,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11251,7 +11261,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11466,7 +11476,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11512,7 +11522,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -11808,7 +11818,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -11854,7 +11864,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -12232,7 +12242,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -12278,7 +12288,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -12375,7 +12385,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -12421,7 +12431,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -12835,7 +12845,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -12881,7 +12891,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -13139,7 +13149,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -13185,7 +13195,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -13461,7 +13471,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -13507,7 +13517,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -13774,7 +13784,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -13820,7 +13830,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -14069,7 +14079,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -14115,7 +14125,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -14378,7 +14388,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -14424,7 +14434,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -14942,7 +14952,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -14988,7 +14998,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -15365,7 +15375,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -15411,7 +15421,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -15626,7 +15636,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -15672,7 +15682,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -15990,7 +16000,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -16036,7 +16046,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -16427,7 +16437,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -16473,7 +16483,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -16570,7 +16580,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -16616,7 +16626,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -17026,7 +17036,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -17072,7 +17082,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -17317,7 +17327,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -17363,7 +17373,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -17622,7 +17632,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -17668,7 +17678,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -17789,6 +17799,26 @@
        "minimum": 1,
        "maximum": 50,
        "example": 25
+      }
+     },
+     {
+      "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"[Sorting](#description/sorting)\".\n",
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "id",
+         "id:asc",
+         "id:desc",
+         "name",
+         "name:asc",
+         "name:desc"
+        ]
+       }
       }
      }
     ],
@@ -17971,7 +18001,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -18017,7 +18047,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -18211,7 +18241,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -18257,7 +18287,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -18337,6 +18367,38 @@
      "Load Balancer Types"
     ],
     "parameters": [
+     {
+      "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"[Sorting](#description/sorting)\".\n",
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "id",
+         "id:asc",
+         "id:desc",
+         "name",
+         "name:asc",
+         "name:desc",
+         "max_connections",
+         "max_connections:asc",
+         "max_connections:desc",
+         "max_services",
+         "max_services:asc",
+         "max_services:desc",
+         "max_targets",
+         "max_targets:asc",
+         "max_targets:desc",
+         "max_assigned_certificates",
+         "max_assigned_certificates:asc",
+         "max_assigned_certificates:desc"
+        ]
+       }
+      }
+     },
      {
       "description": "Filter resources by their name.\n\nThe response will only contain the resources\nmatching exactly the specified name.\n",
       "name": "name",
@@ -18645,7 +18707,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -18691,7 +18753,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -18977,7 +19039,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -19023,7 +19085,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -19697,7 +19759,7 @@
                          "example": "{\"status\": \"ok\"}"
                         },
                         "status_codes": {
-                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                          "type": "array",
                          "items": {
                           "type": "string"
@@ -19854,7 +19916,7 @@
                          "example": "{\"status\": \"ok\"}"
                         },
                         "status_codes": {
-                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                          "type": "array",
                          "items": {
                           "type": "string"
@@ -20057,7 +20119,7 @@
                          "example": "{\"status\": \"ok\"}"
                         },
                         "status_codes": {
-                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                         "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                          "type": "array",
                          "items": {
                           "type": "string"
@@ -20720,7 +20782,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -20766,7 +20828,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -20988,7 +21050,7 @@
                      "example": "{\"status\": \"ok\"}"
                     },
                     "status_codes": {
-                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                      "type": "array",
                      "items": {
                       "type": "string"
@@ -21145,7 +21207,7 @@
                      "example": "{\"status\": \"ok\"}"
                     },
                     "status_codes": {
-                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                      "type": "array",
                      "items": {
                       "type": "string"
@@ -21348,7 +21410,7 @@
                      "example": "{\"status\": \"ok\"}"
                     },
                     "status_codes": {
-                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                     "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                      "type": "array",
                      "items": {
                       "type": "string"
@@ -22170,7 +22232,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -22327,7 +22389,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -22530,7 +22592,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -23390,7 +23452,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -23436,7 +23498,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -23813,7 +23875,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -23859,7 +23921,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -24074,7 +24136,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -24120,7 +24182,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -24733,7 +24795,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -24890,7 +24952,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -25093,7 +25155,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -25678,7 +25740,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -25724,7 +25786,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -26372,7 +26434,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -26529,7 +26591,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -26732,7 +26794,7 @@
                         "example": "{\"status\": \"ok\"}"
                        },
                        "status_codes": {
-                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+                        "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
                         "type": "array",
                         "items": {
                          "type": "string"
@@ -27471,7 +27533,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -27517,7 +27579,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -27734,7 +27796,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -27780,7 +27842,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -28190,7 +28252,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -28236,7 +28298,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -28676,7 +28738,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -28722,7 +28784,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -29062,7 +29124,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -29108,7 +29170,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -29384,7 +29446,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -29430,7 +29492,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -29703,7 +29765,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -29749,7 +29811,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -30025,7 +30087,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -30071,7 +30133,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -30333,7 +30395,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -30379,7 +30441,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -30645,7 +30707,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -30691,7 +30753,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -30956,7 +31018,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -31002,7 +31064,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -31272,7 +31334,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -31318,7 +31380,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -31567,7 +31629,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -31613,7 +31675,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -31862,7 +31924,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -31908,7 +31970,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -32233,7 +32295,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -32279,7 +32341,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -32824,7 +32886,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -32870,7 +32932,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -33129,7 +33191,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -33175,7 +33237,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -33387,7 +33449,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -33433,7 +33495,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -33730,7 +33792,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -33776,7 +33838,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -33950,7 +34012,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -33996,7 +34058,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -34414,7 +34476,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -34460,7 +34522,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -34838,7 +34900,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -34884,7 +34946,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -35261,7 +35323,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -35307,7 +35369,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -35522,7 +35584,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -35568,7 +35630,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -35844,7 +35906,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -35890,7 +35952,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -36244,7 +36306,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -36290,7 +36352,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -36387,7 +36449,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -36433,7 +36495,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -36843,7 +36905,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -36889,7 +36951,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -37145,7 +37207,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -37191,7 +37253,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -37484,7 +37546,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -37530,7 +37592,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -37797,7 +37859,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -37843,7 +37905,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -38107,7 +38169,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -38153,7 +38215,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -38426,7 +38488,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -38472,7 +38534,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -38739,7 +38801,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -38785,7 +38847,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -39044,7 +39106,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -39090,7 +39152,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -39489,7 +39551,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -39535,7 +39597,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -39585,6 +39647,23 @@
     "security": [
      {
       "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\tmembers, err := client.Network.AllMembers(ctx, &hcloud.Network{ID: 123})\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.networks import Network\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\nmembers = client.networks.get_member_all(Network(id=123))"
+     },
+     {
+      "lang": "Shell",
+      "label": "CLI",
+      "source": "hcloud network list-members $NETWORK"
      }
     ]
    }
@@ -39876,7 +39955,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -39922,7 +40001,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -40257,7 +40336,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -40303,7 +40382,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -40498,7 +40577,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -40544,7 +40623,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -40767,7 +40846,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -40813,7 +40892,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -40910,7 +40989,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -40956,7 +41035,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -41571,7 +41650,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -41617,7 +41696,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -42059,7 +42138,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -42105,7 +42184,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -42656,7 +42735,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -42702,7 +42781,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -43079,7 +43158,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -43125,7 +43204,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -43340,7 +43419,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -43386,7 +43465,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -43755,7 +43834,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -43801,7 +43880,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -44019,7 +44098,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -44065,7 +44144,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -44359,7 +44438,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -44405,7 +44484,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -44753,7 +44832,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -44799,7 +44878,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -44896,7 +44975,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -44942,7 +45021,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -45223,7 +45302,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -45269,7 +45348,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -45545,7 +45624,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -45591,7 +45670,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -45858,7 +45937,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -45904,7 +45983,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -46153,7 +46232,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -46199,7 +46278,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -46313,6 +46392,26 @@
        "minimum": 1,
        "maximum": 50,
        "example": 25
+      }
+     },
+     {
+      "description": "Sort resources by field and direction. May be used multiple times.\n\nFor more information, see \"[Sorting](#description/sorting)\".\n",
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "id",
+         "id:asc",
+         "id:desc",
+         "name",
+         "name:asc",
+         "name:desc"
+        ]
+       }
       }
      }
     ],
@@ -46678,7 +46777,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -46724,7 +46823,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -47101,7 +47200,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -47147,7 +47246,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -48465,7 +48564,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -48511,7 +48610,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -50230,7 +50329,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -50276,7 +50375,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -50653,7 +50752,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -50699,7 +50798,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -50914,7 +51013,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -50960,7 +51059,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -52104,7 +52203,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -52150,7 +52249,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -53327,7 +53426,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -53373,7 +53472,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -53587,7 +53686,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -53633,7 +53732,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -54043,7 +54142,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -54089,7 +54188,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -54339,7 +54438,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -54385,7 +54484,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -54650,7 +54749,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -54696,7 +54795,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -54987,7 +55086,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -55033,7 +55132,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -55314,7 +55413,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -55360,7 +55459,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -55636,7 +55735,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -55682,7 +55781,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -55949,7 +56048,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -55995,7 +56094,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -56266,7 +56365,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -56312,7 +56411,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -56834,7 +56933,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -56880,7 +56979,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -57151,7 +57250,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -57197,7 +57296,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -57442,7 +57541,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -57488,7 +57587,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -57733,7 +57832,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -57779,7 +57878,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -58024,7 +58123,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -58070,7 +58169,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -58315,7 +58414,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -58361,7 +58460,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -58639,7 +58738,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -58685,7 +58784,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -58930,7 +59029,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -58976,7 +59075,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -59221,7 +59320,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -59267,7 +59366,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -59512,7 +59611,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -59558,7 +59657,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -59833,7 +59932,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -59879,7 +59978,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -60124,7 +60223,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -60170,7 +60269,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -60427,7 +60526,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -60473,7 +60572,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -60718,7 +60817,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -60764,7 +60863,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -61011,7 +61110,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -61057,7 +61156,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -61302,7 +61401,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -61348,7 +61447,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -61607,7 +61706,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -61653,7 +61752,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -61864,7 +61963,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -61910,7 +62009,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -62215,7 +62314,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -62261,7 +62360,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -62446,7 +62545,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -62492,7 +62591,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -62657,7 +62756,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -62703,7 +62802,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -62911,7 +63010,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -62957,7 +63056,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -63054,7 +63153,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -63100,7 +63199,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -63553,7 +63652,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -63599,7 +63698,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -64282,7 +64381,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -64328,7 +64427,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -64705,7 +64804,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -64751,7 +64850,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -64966,7 +65065,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -65012,7 +65111,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -65308,7 +65407,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -65354,7 +65453,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -65719,7 +65818,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -65765,7 +65864,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -65862,7 +65961,7 @@
      "204": {
       "description": "Request succeeded."
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -65908,7 +66007,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -66322,7 +66421,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -66368,7 +66467,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -66651,7 +66750,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -66697,7 +66796,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -66963,7 +67062,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -67009,7 +67108,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -67254,7 +67353,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -67300,7 +67399,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -67565,7 +67664,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -67611,7 +67710,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -67870,7 +67969,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -67916,7 +68015,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -68634,7 +68733,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -68680,7 +68779,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -69658,7 +69757,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -69704,7 +69803,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -70316,7 +70415,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -70362,7 +70461,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -71004,7 +71103,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -71050,7 +71149,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -71285,7 +71384,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -71331,7 +71430,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -71444,7 +71543,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -71490,7 +71589,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -71867,7 +71966,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -71913,7 +72012,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -72128,7 +72227,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -72174,7 +72273,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -72539,7 +72638,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -72585,7 +72684,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -72820,7 +72919,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -72866,7 +72965,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -73151,7 +73250,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -73197,7 +73296,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -73453,7 +73552,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -73499,7 +73598,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -73761,7 +73860,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -73807,7 +73906,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -74066,7 +74165,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -74112,7 +74211,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -74519,7 +74618,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -74565,7 +74664,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -75032,7 +75131,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -75078,7 +75177,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -75343,7 +75442,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -75389,7 +75488,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -75704,7 +75803,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -75750,7 +75849,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -76023,7 +76122,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -76069,7 +76168,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -76367,7 +76466,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -76413,7 +76512,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -76715,7 +76814,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -76761,7 +76860,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -77080,7 +77179,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -77126,7 +77225,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -77455,7 +77554,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -77501,7 +77600,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -77820,7 +77919,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -77866,7 +77965,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -78186,7 +78285,7 @@
        }
       }
      },
-     "4xx": {
+     "4XX": {
       "description": "Request failed with a user error.",
       "content": {
        "application/json": {
@@ -78232,7 +78331,7 @@
        }
       }
      },
-     "5xx": {
+     "5XX": {
       "description": "Request failed with a server error.",
       "content": {
        "application/json": {
@@ -78282,6 +78381,18 @@
     "security": [
      {
       "APIToken": []
+     }
+    ],
+    "x-codeSamples": [
+     {
+      "lang": "Go",
+      "label": "Go",
+      "source": "package examples\n\nimport (\n\t\"context\"\n\t\"os\"\n\n\t\"github.com/hetznercloud/hcloud-go/v2/hcloud\"\n)\n\nfunc main() {\n\ttoken := os.Getenv(\"HCLOUD_TOKEN\")\n\n\tclient := hcloud.NewClient(hcloud.WithToken(token))\n\tctx := context.TODO()\n\n\taction, _, err := client.Zone.UpdateRRSetRecords(ctx, &hcloud.ZoneRRSet{\n\t\tZone: &hcloud.Zone{Name: \"example.com\"},\n\t\tName: \"www\",\n\t\tType: hcloud.ZoneRRSetTypeA,\n\t}, hcloud.ZoneRRSetUpdateRecordsOpts{\n\t\tRecords: []hcloud.ZoneRRSetRecord{\n\t\t\t{\n\t\t\t\tValue:   \"198.51.100.1\",\n\t\t\t\tComment: \"My web server at Hetzner Cloud.\",\n\t\t\t},\n\t\t},\n\t})\n\n\terr = client.Action.WaitFor(ctx, action)\n}"
+     },
+     {
+      "lang": "Python",
+      "label": "Python",
+      "source": "from __future__ import annotations\n\nfrom os import environ\n\nfrom hcloud import Client\nfrom hcloud.zones import Zone, ZoneRecord, ZoneRRSet\n\ntoken = environ[\"HCLOUD_TOKEN\"]\nclient = Client(token=token)\n\naction = client.zones.update_rrset_records(\n    rrset=ZoneRRSet(\n        zone=Zone(name=\"example.com\"),\n        name=\"www\",\n        type=\"A\",\n    ),\n    records=[\n        ZoneRecord(value=\"198.51.100.1\", comment=\"My web server at Hetzner Cloud.\")\n    ],\n)\n\naction.wait_until_finished()"
      }
     ]
    }
@@ -78392,7 +78503,7 @@
             "example": "{\"status\": \"ok\"}"
            },
            "status_codes": {
-            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
             "type": "array",
             "items": {
              "type": "string"
@@ -78549,7 +78660,7 @@
             "example": "{\"status\": \"ok\"}"
            },
            "status_codes": {
-            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
             "type": "array",
             "items": {
              "type": "string"
@@ -78752,7 +78863,7 @@
             "example": "{\"status\": \"ok\"}"
            },
            "status_codes": {
-            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.",
+            "description": "List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.",
             "type": "array",
             "items": {
              "type": "string"

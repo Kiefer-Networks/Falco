@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/certificates_actions_get200_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/certificates_actions_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_actions_get4_xx_body_model.dart'
     as _i10;
-import 'package:hetzner_cloud_api/src/model/certificates_actions_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/certificates_actions_get5_xx_body_model.dart'
     as _i11;
 import 'package:hetzner_cloud_api/src/model/certificates_actions_parameters_array_model.dart'
     as _i6;
@@ -180,7 +180,7 @@ final class ListCertificatesActions
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.CertificatesActionsGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i10.CertificatesActionsGet4XxBodyModel.fromJson(_$json);
         return _i2.ListCertificatesActionsResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -194,7 +194,7 @@ final class ListCertificatesActions
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i11.CertificatesActionsGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i11.CertificatesActionsGet5XxBodyModel.fromJson(_$json);
         return _i2.ListCertificatesActionsResponse5XX(body: _$body);
       default:
         final _$content =

@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_enable_public_interface_post201_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_enable_public_interface_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_enable_public_interface_post4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_enable_public_interface_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_enable_public_interface_post5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/enable_load_balancer_public_interface_response.dart'
@@ -89,7 +89,7 @@ final class EnableLoadBalancerPublicInterface
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i7.LoadBalancersIdActionsEnablePublicInterfacePost4xxBodyModel.fromJson(
+            _i7.LoadBalancersIdActionsEnablePublicInterfacePost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.EnableLoadBalancerPublicInterfaceResponse4XX(body: _$body);
@@ -106,7 +106,7 @@ final class EnableLoadBalancerPublicInterface
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i8.LoadBalancersIdActionsEnablePublicInterfacePost5xxBodyModel.fromJson(
+            _i8.LoadBalancersIdActionsEnablePublicInterfacePost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.EnableLoadBalancerPublicInterfaceResponse5XX(body: _$body);

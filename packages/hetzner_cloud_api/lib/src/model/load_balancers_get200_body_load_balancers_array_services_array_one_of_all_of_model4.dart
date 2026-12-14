@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_model3.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_protocol_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_protocol_model3.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -42,7 +42,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4
     );
     return LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4(
       protocol:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel.fromJson(
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel3.fromJson(
             _$map[r'protocol'],
           ),
       listenPort: _$map[r'listen_port'].decodeJsonInt(
@@ -71,7 +71,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4
   }
 
   /// Protocol of the Load Balancer.
-  final _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel
+  final _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel3
   protocol;
 
   /// Port the Load Balancer listens on.
@@ -113,7 +113,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4
 
   LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4
   Function({
-    _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel?
+    _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel3?
     protocol,
     _i3.int? listenPort,
     _i3.int? destinationPort,
@@ -123,7 +123,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel4
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel?
+      _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfProtocolModel3?
       protocol,
       _i3.int? listenPort,
       _i3.int? destinationPort,

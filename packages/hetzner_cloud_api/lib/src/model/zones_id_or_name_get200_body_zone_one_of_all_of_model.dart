@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_model4.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_model3.dart'
     as _i4;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_model5.dart'
     as _i5;
@@ -16,7 +16,7 @@ import 'package:tonik_util/tonik_util.dart' as _i1;
 class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
     implements _i1.ParameterEncodable, _i1.UriEncodable {
   const ZonesIdOrNameGet200BodyZoneOneOfAllOfModel({
-    required this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4,
+    required this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3,
     required this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel5,
   });
 
@@ -26,8 +26,8 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
     _i3.bool isHeader = false,
   }) {
     return ZonesIdOrNameGet200BodyZoneOneOfAllOfModel(
-      zonesIdOrNameGet200BodyZoneOneOfAllOfModel4:
-          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4.fromSimple(
+      zonesIdOrNameGet200BodyZoneOneOfAllOfModel3:
+          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.fromSimple(
             value,
             explode: explode,
             isHeader: isHeader,
@@ -46,8 +46,8 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
     required _i3.bool explode,
   }) {
     return ZonesIdOrNameGet200BodyZoneOneOfAllOfModel(
-      zonesIdOrNameGet200BodyZoneOneOfAllOfModel4:
-          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4.fromForm(
+      zonesIdOrNameGet200BodyZoneOneOfAllOfModel3:
+          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.fromForm(
             value,
             explode: explode,
           ),
@@ -63,15 +63,15 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
     _i3.Object? json,
   ) {
     return ZonesIdOrNameGet200BodyZoneOneOfAllOfModel(
-      zonesIdOrNameGet200BodyZoneOneOfAllOfModel4:
-          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4.fromJson(json),
+      zonesIdOrNameGet200BodyZoneOneOfAllOfModel3:
+          _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.fromJson(json),
       zonesIdOrNameGet200BodyZoneOneOfAllOfModel5:
           _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel5.fromJson(json),
     );
   }
 
-  final _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4
-  zonesIdOrNameGet200BodyZoneOneOfAllOfModel4;
+  final _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
+  zonesIdOrNameGet200BodyZoneOneOfAllOfModel3;
 
   final _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel5
   zonesIdOrNameGet200BodyZoneOneOfAllOfModel5;
@@ -81,18 +81,18 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
   @_i3.override
   _i3.Object? toJson() {
     final _$map = <_i3.String, _i3.Object?>{};
-    final _$zonesIdOrNameGet200BodyZoneOneOfAllOfModel4Json = this
-        .zonesIdOrNameGet200BodyZoneOneOfAllOfModel4
+    final _$zonesIdOrNameGet200BodyZoneOneOfAllOfModel3Json = this
+        .zonesIdOrNameGet200BodyZoneOneOfAllOfModel3
         .toJson();
-    if (_$zonesIdOrNameGet200BodyZoneOneOfAllOfModel4Json
+    if (_$zonesIdOrNameGet200BodyZoneOneOfAllOfModel3Json
         is! _i3.Map<_i3.String, _i3.Object?>) {
       throw _i1.EncodingException(
-        'Expected zonesIdOrNameGet200BodyZoneOneOfAllOfModel4.toJson() to return Map<String, Object?>, got ${_$zonesIdOrNameGet200BodyZoneOneOfAllOfModel4Json.runtimeType}',
+        'Expected zonesIdOrNameGet200BodyZoneOneOfAllOfModel3.toJson() to return Map<String, Object?>, got ${_$zonesIdOrNameGet200BodyZoneOneOfAllOfModel3Json.runtimeType}',
       );
     }
     _i1.mergeJsonObject(
       _$map,
-      _$zonesIdOrNameGet200BodyZoneOneOfAllOfModel4Json,
+      _$zonesIdOrNameGet200BodyZoneOneOfAllOfModel3Json,
     );
     final _$zonesIdOrNameGet200BodyZoneOneOfAllOfModel5Json = this
         .zonesIdOrNameGet200BodyZoneOneOfAllOfModel5
@@ -115,7 +115,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
   }) {
     final _$mergedProperties = <_i3.String, _i1.PropertyValue>{};
     _$mergedProperties.addAll(
-      this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4.parameterProperties(
+      this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3.parameterProperties(
         allowEmpty: allowEmpty,
       ),
     );
@@ -234,8 +234,8 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
   _i3.bool operator ==(_i3.Object other) {
     if (_i3.identical(this, other)) return true;
     return other is ZonesIdOrNameGet200BodyZoneOneOfAllOfModel &&
-        other.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4 ==
-            this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4 &&
+        other.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3 ==
+            this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3 &&
         other.zonesIdOrNameGet200BodyZoneOneOfAllOfModel5 ==
             this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel5;
   }
@@ -243,27 +243,27 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel
   @_i3.override
   _i3.int get hashCode {
     return _i3.Object.hashAll([
-      this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4,
+      this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3,
       this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel5,
     ]);
   }
 
   ZonesIdOrNameGet200BodyZoneOneOfAllOfModel Function({
-    _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4?
-    zonesIdOrNameGet200BodyZoneOneOfAllOfModel4,
+    _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3?
+    zonesIdOrNameGet200BodyZoneOneOfAllOfModel3,
     _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel5?
     zonesIdOrNameGet200BodyZoneOneOfAllOfModel5,
   })
   get copyWith {
     return ({
-      _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel4?
-      zonesIdOrNameGet200BodyZoneOneOfAllOfModel4,
+      _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3?
+      zonesIdOrNameGet200BodyZoneOneOfAllOfModel3,
       _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfModel5?
       zonesIdOrNameGet200BodyZoneOneOfAllOfModel5,
     }) => ZonesIdOrNameGet200BodyZoneOneOfAllOfModel(
-      zonesIdOrNameGet200BodyZoneOneOfAllOfModel4:
-          zonesIdOrNameGet200BodyZoneOneOfAllOfModel4 ??
-          this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel4,
+      zonesIdOrNameGet200BodyZoneOneOfAllOfModel3:
+          zonesIdOrNameGet200BodyZoneOneOfAllOfModel3 ??
+          this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel3,
       zonesIdOrNameGet200BodyZoneOneOfAllOfModel5:
           zonesIdOrNameGet200BodyZoneOneOfAllOfModel5 ??
           this.zonesIdOrNameGet200BodyZoneOneOfAllOfModel5,

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_delete5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class DeleteZoneRrsetResponse201 extends DeleteZoneRrsetResponse {
 class DeleteZoneRrsetResponse4XX extends DeleteZoneRrsetResponse {
   const DeleteZoneRrsetResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeDelete4xxBodyModel body;
+  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeDelete4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class DeleteZoneRrsetResponse4XX extends DeleteZoneRrsetResponse {
 class DeleteZoneRrsetResponse5XX extends DeleteZoneRrsetResponse {
   const DeleteZoneRrsetResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeDelete5xxBodyModel body;
+  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeDelete5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
