@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_assign_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_assign_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_assign_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_assign_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_assign_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class AssignPrimaryIpResponse201 extends AssignPrimaryIpResponse {
 class AssignPrimaryIpResponse4XX extends AssignPrimaryIpResponse {
   const AssignPrimaryIpResponse4XX({required this.body});
 
-  final _i4.PrimaryIpsIdActionsAssignPost4xxBodyModel body;
+  final _i4.PrimaryIpsIdActionsAssignPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class AssignPrimaryIpResponse4XX extends AssignPrimaryIpResponse {
 class AssignPrimaryIpResponse5XX extends AssignPrimaryIpResponse {
   const AssignPrimaryIpResponse5XX({required this.body});
 
-  final _i5.PrimaryIpsIdActionsAssignPost5xxBodyModel body;
+  final _i5.PrimaryIpsIdActionsAssignPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_health_check_model2.dart'
     as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_protocol_model2.dart'
     as _i4;
@@ -55,7 +55,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
         context: r'LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5.proxyprotocol',
       ),
       healthCheck:
-          _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel.fromJson(
+          _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel2.fromJson(
             _$map[r'health_check'],
           ),
     );
@@ -99,7 +99,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
   final _i3.bool proxyprotocol;
 
   /// Service health check.
-  final _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel
+  final _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel2
   healthCheck;
 
   @_i3.override
@@ -118,7 +118,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
     _i3.int? listenPort,
     _i3.int? destinationPort,
     _i3.bool? proxyprotocol,
-    _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel?
+    _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel2?
     healthCheck,
   })
   get copyWith {
@@ -128,7 +128,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
       _i3.int? listenPort,
       _i3.int? destinationPort,
       _i3.bool? proxyprotocol,
-      _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel?
+      _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfHealthCheckModel2?
       healthCheck,
     }) =>
         LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5(

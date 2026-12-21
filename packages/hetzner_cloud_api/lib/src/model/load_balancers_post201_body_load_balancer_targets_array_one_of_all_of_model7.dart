@@ -6,7 +6,7 @@ import 'dart:convert' as _i8;
 import 'dart:core' as _i3;
 
 import 'package:collection/collection.dart' as _i7;
-import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_health_status_array_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_health_status_array_model2.dart'
     as _i6;
 import 'package:hetzner_cloud_api/src/model/load_balancers_post201_body_load_balancer_targets_array_one_of_all_of_ip_model.dart'
     as _i5;
@@ -57,7 +57,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfModel7
           )
           .map(
             _i6
-                .LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel
+                .LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2
                 .fromJson,
           )
           .toList(),
@@ -86,7 +86,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfModel7
 
   /// List of health statuses of the services on this target. Only present for target types "server" and "ip".
   final _i3.List<
-    _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel
+    _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2
   >
   healthStatus;
 
@@ -102,7 +102,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfModel7
     $type,
     _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfIpModel? ip,
     _i3.List<
-      _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel
+      _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2
     >?
     healthStatus,
   })
@@ -112,7 +112,7 @@ class LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfModel7
       _i3.Object? $type = _sentinel,
       _i5.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfIpModel? ip,
       _i3.List<
-        _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel
+        _i6.LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfHealthStatusArrayModel2
       >?
       healthStatus,
     }) => LoadBalancersPost201BodyLoadBalancerTargetsArrayOneOfAllOfModel7(

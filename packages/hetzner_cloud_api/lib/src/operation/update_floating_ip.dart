@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/floating_ips_id_put200_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/floating_ips_id_put4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/floating_ips_id_put4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/floating_ips_id_put5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/floating_ips_id_put5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/floating_ips_id_put_body_body_model.dart'
     as _i6;
@@ -85,7 +85,7 @@ final class UpdateFloatingIp
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.FloatingIpsIdPut4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.FloatingIpsIdPut4XxBodyModel.fromJson(_$json);
         return _i2.UpdateFloatingIpResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -99,7 +99,7 @@ final class UpdateFloatingIp
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.FloatingIpsIdPut5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.FloatingIpsIdPut5XxBodyModel.fromJson(_$json);
         return _i2.UpdateFloatingIpResponse5XX(body: _$body);
       default:
         final _$content =

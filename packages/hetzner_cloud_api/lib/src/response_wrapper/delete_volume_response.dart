@@ -4,9 +4,9 @@
 
 import 'dart:core' as _i2;
 
-import 'package:hetzner_cloud_api/src/model/volumes_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_delete4_xx_body_model.dart'
     as _i3;
-import 'package:hetzner_cloud_api/src/model/volumes_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_delete5_xx_body_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i1;
 
@@ -32,7 +32,7 @@ class DeleteVolumeResponse204 extends DeleteVolumeResponse {
 class DeleteVolumeResponse4XX extends DeleteVolumeResponse {
   const DeleteVolumeResponse4XX({required this.body});
 
-  final _i3.VolumesIdDelete4xxBodyModel body;
+  final _i3.VolumesIdDelete4XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {
@@ -48,7 +48,7 @@ class DeleteVolumeResponse4XX extends DeleteVolumeResponse {
 class DeleteVolumeResponse5XX extends DeleteVolumeResponse {
   const DeleteVolumeResponse5XX({required this.body});
 
-  final _i4.VolumesIdDelete5xxBodyModel body;
+  final _i4.VolumesIdDelete5XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/firewalls_id_put200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/firewalls_id_put4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_id_put4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/firewalls_id_put5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_id_put5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class UpdateFirewallResponse200 extends UpdateFirewallResponse {
 class UpdateFirewallResponse4XX extends UpdateFirewallResponse {
   const UpdateFirewallResponse4XX({required this.body});
 
-  final _i4.FirewallsIdPut4xxBodyModel body;
+  final _i4.FirewallsIdPut4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class UpdateFirewallResponse4XX extends UpdateFirewallResponse {
 class UpdateFirewallResponse5XX extends UpdateFirewallResponse {
   const UpdateFirewallResponse5XX({required this.body});
 
-  final _i5.FirewallsIdPut5xxBodyModel body;
+  final _i5.FirewallsIdPut5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

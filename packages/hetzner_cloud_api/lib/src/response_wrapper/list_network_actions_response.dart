@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ListNetworkActionsResponse200 extends ListNetworkActionsResponse {
 class ListNetworkActionsResponse4XX extends ListNetworkActionsResponse {
   const ListNetworkActionsResponse4XX({required this.body});
 
-  final _i4.NetworksIdActionsGet4xxBodyModel body;
+  final _i4.NetworksIdActionsGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ListNetworkActionsResponse4XX extends ListNetworkActionsResponse {
 class ListNetworkActionsResponse5XX extends ListNetworkActionsResponse {
   const ListNetworkActionsResponse5XX({required this.body});
 
-  final _i5.NetworksIdActionsGet5xxBodyModel body;
+  final _i5.NetworksIdActionsGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

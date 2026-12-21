@@ -4,9 +4,9 @@
 
 import 'dart:core' as _i2;
 
-import 'package:hetzner_cloud_api/src/model/images_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_id_delete4_xx_body_model.dart'
     as _i3;
-import 'package:hetzner_cloud_api/src/model/images_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/images_id_delete5_xx_body_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i1;
 
@@ -32,7 +32,7 @@ class DeleteImageResponse204 extends DeleteImageResponse {
 class DeleteImageResponse4XX extends DeleteImageResponse {
   const DeleteImageResponse4XX({required this.body});
 
-  final _i3.ImagesIdDelete4xxBodyModel body;
+  final _i3.ImagesIdDelete4XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {
@@ -48,7 +48,7 @@ class DeleteImageResponse4XX extends DeleteImageResponse {
 class DeleteImageResponse5XX extends DeleteImageResponse {
   const DeleteImageResponse5XX({required this.body});
 
-  final _i4.ImagesIdDelete5xxBodyModel body;
+  final _i4.ImagesIdDelete5XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {

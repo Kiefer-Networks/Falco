@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post_body_body_model.dart'
     as _i6;
@@ -97,7 +97,7 @@ final class ChangePrimaryIpDnsPtr
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i9
-            .PrimaryIpsIdActionsChangeDnsPtrPost4xxBodyModel.fromJson(_$json);
+            .PrimaryIpsIdActionsChangeDnsPtrPost4XxBodyModel.fromJson(_$json);
         return _i2.ChangePrimaryIpDnsPtrResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -112,7 +112,7 @@ final class ChangePrimaryIpDnsPtr
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body = _i10
-            .PrimaryIpsIdActionsChangeDnsPtrPost5xxBodyModel.fromJson(_$json);
+            .PrimaryIpsIdActionsChangeDnsPtrPost5XxBodyModel.fromJson(_$json);
         return _i2.ChangePrimaryIpDnsPtrResponse5XX(body: _$body);
       default:
         final _$content =
