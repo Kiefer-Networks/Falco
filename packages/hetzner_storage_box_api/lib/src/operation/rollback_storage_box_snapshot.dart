@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_rollback_snapshot_post_body_body_model.dart'
     as _i6;
@@ -100,7 +100,7 @@ final class RollbackStorageBoxSnapshot
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i9.StorageBoxesIdActionsRollbackSnapshotPost4xxBodyModel.fromJson(
+            _i9.StorageBoxesIdActionsRollbackSnapshotPost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RollbackStorageBoxSnapshotResponse4XX(body: _$body);
@@ -117,7 +117,7 @@ final class RollbackStorageBoxSnapshot
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i10.StorageBoxesIdActionsRollbackSnapshotPost5xxBodyModel.fromJson(
+            _i10.StorageBoxesIdActionsRollbackSnapshotPost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RollbackStorageBoxSnapshotResponse5XX(body: _$body);

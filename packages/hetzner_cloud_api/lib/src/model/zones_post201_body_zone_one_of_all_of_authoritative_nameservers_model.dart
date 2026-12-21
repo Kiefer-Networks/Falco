@@ -6,7 +6,7 @@ import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
 import 'package:collection/collection.dart' as _i5;
-import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_authoritative_nameservers_delegation_status_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_authoritative_nameservers_delegation_status_model2.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -56,7 +56,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
           ),
       delegationStatus: _$values[r'delegation_status'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel.fromSimple(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2.fromSimple(
               _$values[r'delegation_status'],
               explode: explode,
             ),
@@ -82,7 +82,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
           ),
       delegationStatus: _$map[r'delegation_status'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel.fromJson(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2.fromJson(
               _$map[r'delegation_status'],
             ),
     );
@@ -117,7 +117,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
           ),
       delegationStatus: _$values[r'delegation_status'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel.fromForm(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2.fromForm(
               _$values[r'delegation_status'],
               explode: explode,
             ),
@@ -163,7 +163,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
 
   /// Status of the delegation.
   ///
-  final _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel?
+  final _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2?
   delegationStatus;
 
   @_i3.override
@@ -180,7 +180,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
     _i3.List<_i3.String>? assigned,
     _i3.List<_i3.String>? delegated,
     _i3.DateTime? delegationLastCheck,
-    _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel?
+    _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2?
     delegationStatus,
   })
   get copyWith {
@@ -199,7 +199,7 @@ class ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversModel
       delegationStatus: _i3.identical(delegationStatus, _sentinel)
           ? this.delegationStatus
           : (delegationStatus
-                as _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel?),
+                as _i4.ZonesPost201BodyZoneOneOfAllOfAuthoritativeNameserversDelegationStatusModel2?),
     );
   }
 

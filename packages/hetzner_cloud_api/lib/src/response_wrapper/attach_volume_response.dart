@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/volumes_id_actions_attach_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/volumes_id_actions_attach_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_actions_attach_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/volumes_id_actions_attach_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_actions_attach_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class AttachVolumeResponse201 extends AttachVolumeResponse {
 class AttachVolumeResponse4XX extends AttachVolumeResponse {
   const AttachVolumeResponse4XX({required this.body});
 
-  final _i4.VolumesIdActionsAttachPost4xxBodyModel body;
+  final _i4.VolumesIdActionsAttachPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class AttachVolumeResponse4XX extends AttachVolumeResponse {
 class AttachVolumeResponse5XX extends AttachVolumeResponse {
   const AttachVolumeResponse5XX({required this.body});
 
-  final _i5.VolumesIdActionsAttachPost5xxBodyModel body;
+  final _i5.VolumesIdActionsAttachPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

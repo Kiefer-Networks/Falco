@@ -6,13 +6,13 @@ import 'dart:convert' as _i10;
 import 'dart:core' as _i3;
 
 import 'package:collection/collection.dart' as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_authoritative_nameservers_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_authoritative_nameservers_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_primary_nameservers_array_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_primary_nameservers_array_model2.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_protection_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_protection_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_registrar_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_registrar_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_get200_body_zone_one_of_all_of_status_model2.dart'
     as _i6;
@@ -69,7 +69,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
           )
           ?.map(
             _i4
-                .ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel
+                .ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel2
                 .fromJson,
           )
           .toList(),
@@ -80,7 +80,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
         context: r'ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.labels',
       ),
       protection:
-          _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2.fromJson(
+          _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel.fromJson(
             _$map[r'protection'],
           ),
       ttl: _$map.containsKey(r'ttl')
@@ -95,11 +95,11 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
         context: r'ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3.record_count',
       ),
       authoritativeNameservers:
-          _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2.fromJson(
+          _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel.fromJson(
             _$map[r'authoritative_nameservers'],
           ),
       registrar:
-          _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel2.fromJson(
+          _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel.fromJson(
             _$map[r'registrar'],
           ),
     );
@@ -169,7 +169,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
   /// ]
   /// ```
   final _i3.List<
-    _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel
+    _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel2
   >?
   primaryNameservers;
 
@@ -188,7 +188,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
   final _i3.Map<_i3.String, _i3.String> labels;
 
   /// Protection configuration for the Resource.
-  final _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2 protection;
+  final _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel protection;
 
   /// Default Time To Live (TTL) of the [Zone](#tag/zones).
   ///
@@ -210,11 +210,11 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
   /// Number of resource records (RR) within the [Zone](#tag/zones).
   final _i3.int recordCount;
 
-  final _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2
+  final _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel
   authoritativeNameservers;
 
   /// Registrar of the domain.
-  final _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel2 registrar;
+  final _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel registrar;
 
   @_i3.override
   _i3.Object? toJson() => {
@@ -239,17 +239,17 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
     _i3.String? name,
     _i3.DateTime? created,
     _i3.List<
-      _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel
+      _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel2
     >?
     primaryNameservers,
     _i3.Map<_i3.String, _i3.String>? labels,
-    _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2? protection,
+    _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel? protection,
     _i3.int? ttl,
     _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2? status,
     _i3.int? recordCount,
-    _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
+    _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel?
     authoritativeNameservers,
-    _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel2? registrar,
+    _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel? registrar,
   })
   get copyWith {
     const _i3.Object _sentinel = _i3.Object();
@@ -259,13 +259,13 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
       _i3.DateTime? created,
       _i3.Object? primaryNameservers = _sentinel,
       _i3.Map<_i3.String, _i3.String>? labels,
-      _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel2? protection,
+      _i5.ZonesIdOrNameGet200BodyZoneOneOfAllOfProtectionModel? protection,
       _i3.int? ttl,
       _i6.ZonesIdOrNameGet200BodyZoneOneOfAllOfStatusModel2? status,
       _i3.int? recordCount,
-      _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel2?
+      _i7.ZonesIdOrNameGet200BodyZoneOneOfAllOfAuthoritativeNameserversModel?
       authoritativeNameservers,
-      _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel2? registrar,
+      _i8.ZonesIdOrNameGet200BodyZoneOneOfAllOfRegistrarModel? registrar,
     }) => ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -274,7 +274,7 @@ class ZonesIdOrNameGet200BodyZoneOneOfAllOfModel3
           ? this.primaryNameservers
           : (primaryNameservers
                 as _i3.List<
-                  _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel
+                  _i4.ZonesIdOrNameGet200BodyZoneOneOfAllOfPrimaryNameserversArrayModel2
                 >?),
       labels: labels ?? this.labels,
       protection: protection ?? this.protection,

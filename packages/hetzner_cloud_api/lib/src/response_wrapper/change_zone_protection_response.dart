@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_change_protection_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_change_protection_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_change_protection_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_change_protection_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_actions_change_protection_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ChangeZoneProtectionResponse201 extends ChangeZoneProtectionResponse {
 class ChangeZoneProtectionResponse4XX extends ChangeZoneProtectionResponse {
   const ChangeZoneProtectionResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameActionsChangeProtectionPost4xxBodyModel body;
+  final _i4.ZonesIdOrNameActionsChangeProtectionPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ChangeZoneProtectionResponse4XX extends ChangeZoneProtectionResponse {
 class ChangeZoneProtectionResponse5XX extends ChangeZoneProtectionResponse {
   const ChangeZoneProtectionResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameActionsChangeProtectionPost5xxBodyModel body;
+  final _i5.ZonesIdOrNameActionsChangeProtectionPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

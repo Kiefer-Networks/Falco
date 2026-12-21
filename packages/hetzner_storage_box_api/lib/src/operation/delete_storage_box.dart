@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete201_body_model.dart'
     as _i6;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_storage_box_api/src/operation/dio_operation.dart'
     as _i1;
@@ -78,7 +78,7 @@ final class DeleteStorageBox
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.StorageBoxesIdDelete4xxBodyModel.fromJson(_$json);
+        final _$body = _i7.StorageBoxesIdDelete4XxBodyModel.fromJson(_$json);
         return _i2.DeleteStorageBoxResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -92,7 +92,7 @@ final class DeleteStorageBox
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.StorageBoxesIdDelete5xxBodyModel.fromJson(_$json);
+        final _$body = _i8.StorageBoxesIdDelete5XxBodyModel.fromJson(_$json);
         return _i2.DeleteStorageBoxResponse5XX(body: _$body);
       default:
         final _$content =

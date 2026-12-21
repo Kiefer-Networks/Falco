@@ -5,7 +5,7 @@
 import 'dart:convert' as _i5;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/zones_get200_body_zones_array_one_of_all_of_primary_nameservers_array_tsig_algorithm_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_get200_body_zones_array_one_of_all_of_primary_nameservers_array_tsig_algorithm_model2.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -55,7 +55,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$values[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromSimple(
+          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromSimple(
               _$values[r'tsig_algorithm'],
               explode: explode,
             ),
@@ -83,7 +83,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$map[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromJson(
+          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromJson(
               _$map[r'tsig_algorithm'],
             ),
     );
@@ -115,7 +115,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$values[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromForm(
+          : _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromForm(
               _$values[r'tsig_algorithm'],
               explode: explode,
             ),
@@ -151,7 +151,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
   /// [Transaction signature (TSIG)](https://en.wikipedia.org/wiki/TSIG) algorithm
   /// used to generate the TSIG key.
   ///
-  final _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?
+  final _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?
   tsigAlgorithm;
 
   @_i3.override
@@ -167,7 +167,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
     _i3.String? address,
     _i3.int? port,
     _i3.String? tsigKey,
-    _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?
+    _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?
     tsigAlgorithm,
   })
   get copyWith {
@@ -186,7 +186,7 @@ class ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayModel
       tsigAlgorithm: _i3.identical(tsigAlgorithm, _sentinel)
           ? this.tsigAlgorithm
           : (tsigAlgorithm
-                as _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?),
+                as _i4.ZonesGet200BodyZonesArrayOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?),
     );
   }
 

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_delete201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_delete4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_delete5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class DeleteLoadBalancerResponse201 extends DeleteLoadBalancerResponse {
 class DeleteLoadBalancerResponse4XX extends DeleteLoadBalancerResponse {
   const DeleteLoadBalancerResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdDelete4xxBodyModel body;
+  final _i4.LoadBalancersIdDelete4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class DeleteLoadBalancerResponse4XX extends DeleteLoadBalancerResponse {
 class DeleteLoadBalancerResponse5XX extends DeleteLoadBalancerResponse {
   const DeleteLoadBalancerResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdDelete5xxBodyModel body;
+  final _i5.LoadBalancersIdDelete5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

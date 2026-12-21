@@ -5,10 +5,12 @@
 import 'dart:core' as _i4;
 
 import 'package:dio/dio.dart' as _i7;
+import 'package:hetzner_cloud_api/src/model/server_types_parameters_array_model.dart'
+    as _i8;
 import 'package:hetzner_cloud_api/src/operation/get_server_type.dart' as _i3;
 import 'package:hetzner_cloud_api/src/operation/list_server_types.dart' as _i2;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_server_type_response.dart'
-    as _i8;
+    as _i9;
 import 'package:hetzner_cloud_api/src/response_wrapper/list_server_types_response.dart'
     as _i6;
 import 'package:hetzner_cloud_api/src/server/server.dart' as _i1;
@@ -64,11 +66,13 @@ class ServerTypesApi {
     _i4.String? name,
     _i4.int page = _i2.ListServerTypes.pageDefault,
     _i4.int perPage = _i2.ListServerTypes.perPageDefault,
+    _i4.List<_i8.ServerTypesParametersArrayModel>? sort,
     _i5.TonikCancellation? cancellation,
   }) async => this._listServerTypes(
     name: name,
     page: page,
     perPage: perPage,
+    sort: sort,
     cancellation: cancellation,
   );
 
@@ -103,7 +107,7 @@ class ServerTypesApi {
   /// }
   /// ```
   _i4.Future<
-    _i5.TonikResult<_i8.GetServerTypeResponse, _i7.Response<_i4.Object?>>
+    _i5.TonikResult<_i9.GetServerTypeResponse, _i7.Response<_i4.Object?>>
   >
   getServerType({
     required _i4.int id,

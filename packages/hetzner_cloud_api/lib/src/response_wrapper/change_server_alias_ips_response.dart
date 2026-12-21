@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_change_alias_ips_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_change_alias_ips_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_change_alias_ips_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_change_alias_ips_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_change_alias_ips_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ChangeServerAliasIpsResponse201 extends ChangeServerAliasIpsResponse {
 class ChangeServerAliasIpsResponse4XX extends ChangeServerAliasIpsResponse {
   const ChangeServerAliasIpsResponse4XX({required this.body});
 
-  final _i4.ServersIdActionsChangeAliasIpsPost4xxBodyModel body;
+  final _i4.ServersIdActionsChangeAliasIpsPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ChangeServerAliasIpsResponse4XX extends ChangeServerAliasIpsResponse {
 class ChangeServerAliasIpsResponse5XX extends ChangeServerAliasIpsResponse {
   const ChangeServerAliasIpsResponse5XX({required this.body});
 
-  final _i5.ServersIdActionsChangeAliasIpsPost5xxBodyModel body;
+  final _i5.ServersIdActionsChangeAliasIpsPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

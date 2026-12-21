@@ -5,9 +5,9 @@
 import 'dart:core' as _i3;
 
 import 'package:dio/dio.dart' as _i5;
-import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete4_xx_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/placement_groups_id_delete5_xx_body_model.dart'
     as _i7;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/delete_placement_group_response.dart'
@@ -68,7 +68,7 @@ final class DeletePlacementGroup
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i6.PlacementGroupsIdDelete4xxBodyModel.fromJson(_$json);
+        final _$body = _i6.PlacementGroupsIdDelete4XxBodyModel.fromJson(_$json);
         return _i2.DeletePlacementGroupResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -82,7 +82,7 @@ final class DeletePlacementGroup
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.PlacementGroupsIdDelete5xxBodyModel.fromJson(_$json);
+        final _$body = _i7.PlacementGroupsIdDelete5XxBodyModel.fromJson(_$json);
         return _i2.DeletePlacementGroupResponse5XX(body: _$body);
       default:
         final _$content =
