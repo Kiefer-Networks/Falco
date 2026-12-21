@@ -3,4 +3,4 @@
 # Locked in Gemfile.lock, kept current by Dependabot (bundler).
 source "https://rubygems.org"
 
-gem "fastlane", "~> 2.242"
+gem "fastlane", "~> 2.243"
