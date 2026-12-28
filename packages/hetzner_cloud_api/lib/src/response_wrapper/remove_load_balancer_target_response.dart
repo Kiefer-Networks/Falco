@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_remove_target_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_remove_target_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_remove_target_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_remove_target_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_remove_target_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class RemoveLoadBalancerTargetResponse4XX
     extends RemoveLoadBalancerTargetResponse {
   const RemoveLoadBalancerTargetResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsRemoveTargetPost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsRemoveTargetPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class RemoveLoadBalancerTargetResponse5XX
     extends RemoveLoadBalancerTargetResponse {
   const RemoveLoadBalancerTargetResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsRemoveTargetPost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsRemoveTargetPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

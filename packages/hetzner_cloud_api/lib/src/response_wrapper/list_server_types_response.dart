@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/server_types_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/server_types_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/server_types_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/server_types_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/server_types_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ListServerTypesResponse200 extends ListServerTypesResponse {
 class ListServerTypesResponse4XX extends ListServerTypesResponse {
   const ListServerTypesResponse4XX({required this.body});
 
-  final _i4.ServerTypesGet4xxBodyModel body;
+  final _i4.ServerTypesGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ListServerTypesResponse4XX extends ListServerTypesResponse {
 class ListServerTypesResponse5XX extends ListServerTypesResponse {
   const ListServerTypesResponse5XX({required this.body});
 
-  final _i5.ServerTypesGet5xxBodyModel body;
+  final _i5.ServerTypesGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

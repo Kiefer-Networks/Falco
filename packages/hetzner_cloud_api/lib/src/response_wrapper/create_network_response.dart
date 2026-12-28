@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/networks_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/networks_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/networks_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class CreateNetworkResponse201 extends CreateNetworkResponse {
 class CreateNetworkResponse4XX extends CreateNetworkResponse {
   const CreateNetworkResponse4XX({required this.body});
 
-  final _i4.NetworksPost4xxBodyModel body;
+  final _i4.NetworksPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class CreateNetworkResponse4XX extends CreateNetworkResponse {
 class CreateNetworkResponse5XX extends CreateNetworkResponse {
   const CreateNetworkResponse5XX({required this.body});
 
-  final _i5.NetworksPost5xxBodyModel body;
+  final _i5.NetworksPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

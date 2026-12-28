@@ -10,9 +10,9 @@ import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_t
     as _i7;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post201_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post4_xx_body_model.dart'
     as _i10;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post5_xx_body_model.dart'
     as _i11;
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_add_records_post_body_body_model.dart'
     as _i6;
@@ -111,7 +111,7 @@ final class AddZoneRrsetRecords
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i10.ZonesIdOrNameRrsetsRrNameRrTypeActionsAddRecordsPost4xxBodyModel.fromJson(
+            _i10.ZonesIdOrNameRrsetsRrNameRrTypeActionsAddRecordsPost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.AddZoneRrsetRecordsResponse4XX(body: _$body);
@@ -128,7 +128,7 @@ final class AddZoneRrsetRecords
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i11.ZonesIdOrNameRrsetsRrNameRrTypeActionsAddRecordsPost5xxBodyModel.fromJson(
+            _i11.ZonesIdOrNameRrsetsRrNameRrTypeActionsAddRecordsPost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.AddZoneRrsetRecordsResponse5XX(body: _$body);

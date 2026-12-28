@@ -5,7 +5,7 @@
 import 'dart:convert' as _i5;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_primary_nameservers_array_tsig_algorithm_model2.dart'
+import 'package:hetzner_cloud_api/src/model/zones_post201_body_zone_one_of_all_of_primary_nameservers_array_tsig_algorithm_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -54,7 +54,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$values[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromSimple(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromSimple(
               _$values[r'tsig_algorithm'],
               explode: explode,
             ),
@@ -81,7 +81,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$map[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromJson(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromJson(
               _$map[r'tsig_algorithm'],
             ),
     );
@@ -112,7 +112,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
       ),
       tsigAlgorithm: _$values[r'tsig_algorithm'] == null
           ? null
-          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2.fromForm(
+          : _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel.fromForm(
               _$values[r'tsig_algorithm'],
               explode: explode,
             ),
@@ -148,7 +148,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
   /// [Transaction signature (TSIG)](https://en.wikipedia.org/wiki/TSIG) algorithm
   /// used to generate the TSIG key.
   ///
-  final _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?
+  final _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?
   tsigAlgorithm;
 
   @_i3.override
@@ -164,7 +164,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
     _i3.String? address,
     _i3.int? port,
     _i3.String? tsigKey,
-    _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?
+    _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?
     tsigAlgorithm,
   })
   get copyWith {
@@ -183,7 +183,7 @@ class ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayModel
       tsigAlgorithm: _i3.identical(tsigAlgorithm, _sentinel)
           ? this.tsigAlgorithm
           : (tsigAlgorithm
-                as _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel2?),
+                as _i4.ZonesPost201BodyZoneOneOfAllOfPrimaryNameserversArrayTsigAlgorithmModel?),
     );
   }
 

@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/servers_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/servers_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/servers_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/servers_post_body_body_model.dart'
     as _i6;
@@ -83,7 +83,7 @@ final class CreateServer extends _i1.DioOperation<_i2.CreateServerResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.ServersPost4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.ServersPost4XxBodyModel.fromJson(_$json);
         return _i2.CreateServerResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -97,7 +97,7 @@ final class CreateServer extends _i1.DioOperation<_i2.CreateServerResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.ServersPost5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.ServersPost5XxBodyModel.fromJson(_$json);
         return _i2.CreateServerResponse5XX(body: _$body);
       default:
         final _$content =

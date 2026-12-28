@@ -104,6 +104,7 @@ class FloatingIPsApi {
   listFloatingIps({
     _i7.String? name,
     _i7.String? labelSelector,
+    _i7.String? ip,
     _i7.List<_i11.FloatingIpsParametersArrayModel>? sort,
     _i7.int page = _i2.ListFloatingIps.pageDefault,
     _i7.int perPage = _i2.ListFloatingIps.perPageDefault,
@@ -111,6 +112,7 @@ class FloatingIPsApi {
   }) async => this._listFloatingIps(
     name: name,
     labelSelector: labelSelector,
+    ip: ip,
     sort: sort,
     page: page,
     perPage: perPage,

@@ -5,9 +5,9 @@
 import 'dart:core' as _i3;
 
 import 'package:dio/dio.dart' as _i5;
-import 'package:hetzner_cloud_api/src/model/volumes_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_delete4_xx_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/volumes_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/volumes_id_delete5_xx_body_model.dart'
     as _i7;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/delete_volume_response.dart'
@@ -64,7 +64,7 @@ final class DeleteVolume extends _i1.DioOperation<_i2.DeleteVolumeResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i6.VolumesIdDelete4xxBodyModel.fromJson(_$json);
+        final _$body = _i6.VolumesIdDelete4XxBodyModel.fromJson(_$json);
         return _i2.DeleteVolumeResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -78,7 +78,7 @@ final class DeleteVolume extends _i1.DioOperation<_i2.DeleteVolumeResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.VolumesIdDelete5xxBodyModel.fromJson(_$json);
+        final _$body = _i7.VolumesIdDelete5XxBodyModel.fromJson(_$json);
         return _i2.DeleteVolumeResponse5XX(body: _$body);
       default:
         final _$content =

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_box_types_id_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_box_types_id_get4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_box_types_id_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_box_types_id_get5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_box_types_id_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class GetStorageBoxTypeResponse200 extends GetStorageBoxTypeResponse {
 class GetStorageBoxTypeResponse4XX extends GetStorageBoxTypeResponse {
   const GetStorageBoxTypeResponse4XX({required this.body});
 
-  final _i4.StorageBoxTypesIdGet4xxBodyModel body;
+  final _i4.StorageBoxTypesIdGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class GetStorageBoxTypeResponse4XX extends GetStorageBoxTypeResponse {
 class GetStorageBoxTypeResponse5XX extends GetStorageBoxTypeResponse {
   const GetStorageBoxTypeResponse5XX({required this.body});
 
-  final _i5.StorageBoxTypesIdGet5xxBodyModel body;
+  final _i5.StorageBoxTypesIdGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

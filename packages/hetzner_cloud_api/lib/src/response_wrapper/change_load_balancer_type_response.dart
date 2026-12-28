@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_type_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_type_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_type_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_type_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_change_type_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -37,7 +37,7 @@ class ChangeLoadBalancerTypeResponse201 extends ChangeLoadBalancerTypeResponse {
 class ChangeLoadBalancerTypeResponse4XX extends ChangeLoadBalancerTypeResponse {
   const ChangeLoadBalancerTypeResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsChangeTypePost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsChangeTypePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -54,7 +54,7 @@ class ChangeLoadBalancerTypeResponse4XX extends ChangeLoadBalancerTypeResponse {
 class ChangeLoadBalancerTypeResponse5XX extends ChangeLoadBalancerTypeResponse {
   const ChangeLoadBalancerTypeResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsChangeTypePost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsChangeTypePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

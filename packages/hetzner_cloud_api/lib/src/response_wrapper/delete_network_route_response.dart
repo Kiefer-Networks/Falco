@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/networks_id_actions_delete_route_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_delete_route_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_delete_route_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/networks_id_actions_delete_route_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/networks_id_actions_delete_route_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class DeleteNetworkRouteResponse201 extends DeleteNetworkRouteResponse {
 class DeleteNetworkRouteResponse4XX extends DeleteNetworkRouteResponse {
   const DeleteNetworkRouteResponse4XX({required this.body});
 
-  final _i4.NetworksIdActionsDeleteRoutePost4xxBodyModel body;
+  final _i4.NetworksIdActionsDeleteRoutePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class DeleteNetworkRouteResponse4XX extends DeleteNetworkRouteResponse {
 class DeleteNetworkRouteResponse5XX extends DeleteNetworkRouteResponse {
   const DeleteNetworkRouteResponse5XX({required this.body});
 
-  final _i5.NetworksIdActionsDeleteRoutePost5xxBodyModel body;
+  final _i5.NetworksIdActionsDeleteRoutePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

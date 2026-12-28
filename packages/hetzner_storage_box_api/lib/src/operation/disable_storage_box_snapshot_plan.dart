@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_disable_snapshot_plan_post201_body_model.dart'
     as _i6;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_disable_snapshot_plan_post4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_disable_snapshot_plan_post4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_disable_snapshot_plan_post5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_actions_disable_snapshot_plan_post5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_storage_box_api/src/operation/dio_operation.dart'
     as _i1;
@@ -90,7 +90,7 @@ final class DisableStorageBoxSnapshotPlan
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i7.StorageBoxesIdActionsDisableSnapshotPlanPost4xxBodyModel.fromJson(
+            _i7.StorageBoxesIdActionsDisableSnapshotPlanPost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.DisableStorageBoxSnapshotPlanResponse4XX(body: _$body);
@@ -107,7 +107,7 @@ final class DisableStorageBoxSnapshotPlan
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i8.StorageBoxesIdActionsDisableSnapshotPlanPost5xxBodyModel.fromJson(
+            _i8.StorageBoxesIdActionsDisableSnapshotPlanPost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.DisableStorageBoxSnapshotPlanResponse5XX(body: _$body);

@@ -7,7 +7,7 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_health_check_model.dart'
     as _i5;
-import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_protocol_model2.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_post_body_body_services_array_one_of_all_of_protocol_model3.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i2;
 import 'package:tonik_util/tonik_util.dart' as _i1;
@@ -42,7 +42,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
     );
     return LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5(
       protocol:
-          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel2.fromJson(
+          _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel3.fromJson(
             _$map[r'protocol'],
           ),
       listenPort: _$map[r'listen_port'].decodeJsonInt(
@@ -71,7 +71,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
   }
 
   /// Protocol of the Load Balancer.
-  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel2
+  final _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel3
   protocol;
 
   /// Port the Load Balancer listens on.
@@ -112,7 +112,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
   };
 
   LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5 Function({
-    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel2?
+    _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel3?
     protocol,
     _i3.int? listenPort,
     _i3.int? destinationPort,
@@ -122,7 +122,7 @@ class LoadBalancersPostBodyBodyServicesArrayOneOfAllOfModel5
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel2?
+      _i4.LoadBalancersPostBodyBodyServicesArrayOneOfAllOfProtocolModel3?
       protocol,
       _i3.int? listenPort,
       _i3.int? destinationPort,
