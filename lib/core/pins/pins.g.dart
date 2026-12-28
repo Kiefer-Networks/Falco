@@ -36,6 +36,7 @@ const pinnedRoots = <String, List<String>>{
 const pinnedSpki = <String, List<String>>{
   'api.hetzner.cloud': [
     'C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=', // root: C = US, O = Internet Security Research Group, CN = ISRG Root X1
+    'brzvtCELCIZUo4sD/qPX0ccRtPsd3DY6RfmxpOU9oB4=', // intermediate: C = US, O = Let's Encrypt, CN = YE1
     'diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=', // root: C = US, O = Internet Security Research Group, CN = ISRG Root X2
     's/tdAOmUzd8syaTuqfgGvFcn6DzA5Cmb+Vby1ST+U3Y=', // intermediate: C = US, O = Let's Encrypt, CN = YE2
     'sCkq5UWXjg+7mKu9lMhhYF5bGLsy7VI/UNW3tccdR7w=', // intermediate: C = US, O = ISRG, CN = Root YE
@@ -44,6 +45,7 @@ const pinnedSpki = <String, List<String>>{
     'C5+lpZ7tcVwmwQIMcRtPbsQtWLABXhQzejna0wHFr8M=', // root: C = US, O = Internet Security Research Group, CN = ISRG Root X1
     'brzvtCELCIZUo4sD/qPX0ccRtPsd3DY6RfmxpOU9oB4=', // intermediate: C = US, O = Let's Encrypt, CN = YE1
     'diGVwiVYbubAI3RW4hB9xU8e/CH2GnkuvVFZE8zmgzI=', // root: C = US, O = Internet Security Research Group, CN = ISRG Root X2
+    's/tdAOmUzd8syaTuqfgGvFcn6DzA5Cmb+Vby1ST+U3Y=', // intermediate: C = US, O = Let's Encrypt, CN = YE2
     'sCkq5UWXjg+7mKu9lMhhYF5bGLsy7VI/UNW3tccdR7w=', // intermediate: C = US, O = ISRG, CN = Root YE
   ],
   'robot-ws.your-server.de': [
