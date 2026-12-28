@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_set_records_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_set_records_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_set_records_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_set_records_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/zones_id_or_name_rrsets_rr_name_rr_type_actions_set_records_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -37,7 +37,7 @@ class SetZoneRrsetRecordsResponse201 extends SetZoneRrsetRecordsResponse {
 class SetZoneRrsetRecordsResponse4XX extends SetZoneRrsetRecordsResponse {
   const SetZoneRrsetRecordsResponse4XX({required this.body});
 
-  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeActionsSetRecordsPost4xxBodyModel
+  final _i4.ZonesIdOrNameRrsetsRrNameRrTypeActionsSetRecordsPost4XxBodyModel
   body;
 
   @_i3.override
@@ -54,7 +54,7 @@ class SetZoneRrsetRecordsResponse4XX extends SetZoneRrsetRecordsResponse {
 class SetZoneRrsetRecordsResponse5XX extends SetZoneRrsetRecordsResponse {
   const SetZoneRrsetRecordsResponse5XX({required this.body});
 
-  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeActionsSetRecordsPost5xxBodyModel
+  final _i5.ZonesIdOrNameRrsetsRrNameRrTypeActionsSetRecordsPost5XxBodyModel
   body;
 
   @_i3.override

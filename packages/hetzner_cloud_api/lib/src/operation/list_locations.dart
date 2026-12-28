@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/locations_get200_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/locations_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/locations_get4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/locations_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/locations_get5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/locations_parameters_array_model.dart'
     as _i6;
@@ -153,7 +153,7 @@ final class ListLocations extends _i1.DioOperation<_i2.ListLocationsResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.LocationsGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.LocationsGet4XxBodyModel.fromJson(_$json);
         return _i2.ListLocationsResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -167,7 +167,7 @@ final class ListLocations extends _i1.DioOperation<_i2.ListLocationsResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.LocationsGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.LocationsGet5XxBodyModel.fromJson(_$json);
         return _i2.ListLocationsResponse5XX(body: _$body);
       default:
         final _$content =

@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete201_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_delete5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class DeleteStorageBoxResponse201 extends DeleteStorageBoxResponse {
 class DeleteStorageBoxResponse4XX extends DeleteStorageBoxResponse {
   const DeleteStorageBoxResponse4XX({required this.body});
 
-  final _i4.StorageBoxesIdDelete4xxBodyModel body;
+  final _i4.StorageBoxesIdDelete4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class DeleteStorageBoxResponse4XX extends DeleteStorageBoxResponse {
 class DeleteStorageBoxResponse5XX extends DeleteStorageBoxResponse {
   const DeleteStorageBoxResponse5XX({required this.body});
 
-  final _i5.StorageBoxesIdDelete5xxBodyModel body;
+  final _i5.StorageBoxesIdDelete5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

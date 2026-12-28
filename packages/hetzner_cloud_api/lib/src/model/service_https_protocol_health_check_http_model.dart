@@ -144,7 +144,7 @@ class ServiceHttpsProtocolHealthCheckHttpModel
   /// ```
   final _i3.String? response;
 
-  /// List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.
+  /// List of returned HTTP status codes in order to pass the health check. Supports the wildcards `?` for exactly one character and `*` for multiple ones.  May not contain both `? and `*`, or two `*` in a row.
   ///
   /// **Example**:
   /// ```json

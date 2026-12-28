@@ -7,9 +7,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/firewalls_actions_id_get200_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/firewalls_actions_id_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_actions_id_get4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/firewalls_actions_id_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_actions_id_get5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_firewalls_action_response.dart'
@@ -81,7 +81,7 @@ final class GetFirewallsAction
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.FirewallsActionsIdGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i7.FirewallsActionsIdGet4XxBodyModel.fromJson(_$json);
         return _i2.GetFirewallsActionResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -95,7 +95,7 @@ final class GetFirewallsAction
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.FirewallsActionsIdGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i8.FirewallsActionsIdGet5XxBodyModel.fromJson(_$json);
         return _i2.GetFirewallsActionResponse5XX(body: _$body);
       default:
         final _$content =

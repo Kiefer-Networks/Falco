@@ -5,12 +5,14 @@
 import 'dart:core' as _i4;
 
 import 'package:dio/dio.dart' as _i7;
+import 'package:hetzner_cloud_api/src/model/load_balancer_types_parameters_array_model.dart'
+    as _i8;
 import 'package:hetzner_cloud_api/src/operation/get_load_balancer_type.dart'
     as _i3;
 import 'package:hetzner_cloud_api/src/operation/list_load_balancer_types.dart'
     as _i2;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_load_balancer_type_response.dart'
-    as _i8;
+    as _i9;
 import 'package:hetzner_cloud_api/src/response_wrapper/list_load_balancer_types_response.dart'
     as _i6;
 import 'package:hetzner_cloud_api/src/server/server.dart' as _i1;
@@ -72,11 +74,13 @@ class LoadBalancerTypesApi {
     >
   >
   listLoadBalancerTypes({
+    _i4.List<_i8.LoadBalancerTypesParametersArrayModel>? sort,
     _i4.String? name,
     _i4.int page = _i2.ListLoadBalancerTypes.pageDefault,
     _i4.int perPage = _i2.ListLoadBalancerTypes.perPageDefault,
     _i5.TonikCancellation? cancellation,
   }) async => this._listLoadBalancerTypes(
+    sort: sort,
     name: name,
     page: page,
     perPage: perPage,
@@ -114,7 +118,7 @@ class LoadBalancerTypesApi {
   /// }
   /// ```
   _i4.Future<
-    _i5.TonikResult<_i8.GetLoadBalancerTypeResponse, _i7.Response<_i4.Object?>>
+    _i5.TonikResult<_i9.GetLoadBalancerTypeResponse, _i7.Response<_i4.Object?>>
   >
   getLoadBalancerType({
     required _i4.int id,

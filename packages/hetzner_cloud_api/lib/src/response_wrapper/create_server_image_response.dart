@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/servers_id_actions_create_image_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_create_image_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_create_image_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/servers_id_actions_create_image_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/servers_id_actions_create_image_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class CreateServerImageResponse201 extends CreateServerImageResponse {
 class CreateServerImageResponse4XX extends CreateServerImageResponse {
   const CreateServerImageResponse4XX({required this.body});
 
-  final _i4.ServersIdActionsCreateImagePost4xxBodyModel body;
+  final _i4.ServersIdActionsCreateImagePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class CreateServerImageResponse4XX extends CreateServerImageResponse {
 class CreateServerImageResponse5XX extends CreateServerImageResponse {
   const CreateServerImageResponse5XX({required this.body});
 
-  final _i5.ServersIdActionsCreateImagePost5xxBodyModel body;
+  final _i5.ServersIdActionsCreateImagePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

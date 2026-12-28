@@ -7,9 +7,9 @@ import 'dart:core' as _i1;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_action_id_get200_body_model.dart'
     as _i6;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_action_id_get4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_action_id_get4_xx_body_model.dart'
     as _i7;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_action_id_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_action_id_get5_xx_body_model.dart'
     as _i8;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i2;
 import 'package:hetzner_cloud_api/src/response_wrapper/get_load_balancer_action_response.dart'
@@ -92,7 +92,7 @@ final class GetLoadBalancerAction
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i1.Object?>(response.data);
         final _$body =
-            _i7.LoadBalancersIdActionsActionIdGet4xxBodyModel.fromJson(_$json);
+            _i7.LoadBalancersIdActionsActionIdGet4XxBodyModel.fromJson(_$json);
         return _i3.GetLoadBalancerActionResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -107,7 +107,7 @@ final class GetLoadBalancerAction
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i1.Object?>(response.data);
         final _$body =
-            _i8.LoadBalancersIdActionsActionIdGet5xxBodyModel.fromJson(_$json);
+            _i8.LoadBalancersIdActionsActionIdGet5XxBodyModel.fromJson(_$json);
         return _i3.GetLoadBalancerActionResponse5XX(body: _$body);
       default:
         final _$content =

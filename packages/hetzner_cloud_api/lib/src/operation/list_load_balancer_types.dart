@@ -2,16 +2,18 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:convert' as _i6;
+import 'dart:convert' as _i7;
 import 'dart:core' as _i3;
 
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancer_types_get200_body_model.dart'
-    as _i7;
-import 'package:hetzner_cloud_api/src/model/load_balancer_types_get4xx_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/load_balancer_types_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancer_types_get4_xx_body_model.dart'
     as _i9;
+import 'package:hetzner_cloud_api/src/model/load_balancer_types_get5_xx_body_model.dart'
+    as _i10;
+import 'package:hetzner_cloud_api/src/model/load_balancer_types_parameters_array_model.dart'
+    as _i6;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/list_load_balancer_types_response.dart'
     as _i2;
@@ -32,6 +34,7 @@ final class ListLoadBalancerTypes
     >
   >
   call({
+    _i3.List<_i6.LoadBalancerTypesParametersArrayModel>? sort,
     _i3.String? name,
     _i3.int page = pageDefault,
     _i3.int perPage = perPageDefault,
@@ -41,7 +44,12 @@ final class ListLoadBalancerTypes
       cancellation: cancellation,
       prepare: () => _i1.DioOperationRequest(
         path: _path(),
-        query: _queryParameters(name: name, page: page, perPage: perPage),
+        query: _queryParameters(
+          sort: sort,
+          name: name,
+          page: page,
+          perPage: perPage,
+        ),
         data: _data(),
         options: _options(),
       ),
@@ -58,18 +66,33 @@ final class ListLoadBalancerTypes
   }
 
   _i3.String? _queryParameters({
+    _i3.List<_i6.LoadBalancerTypesParametersArrayModel>? sort,
     _i3.String? name,
     _i3.int? page,
     _i3.int? perPage,
   }) {
     final _$entries = <_i4.ParameterEntry>[];
+    if (sort != null) {
+      _$entries.addAll(
+        sort
+            .map((e) => e.uriEncode(allowEmpty: false, textEncoding: _i7.utf8))
+            .toList()
+            .toForm(
+              r'sort',
+              explode: true,
+              allowEmpty: false,
+              textEncoding: _i7.utf8,
+              alreadyEncoded: true,
+            ),
+      );
+    }
     if (name != null) {
       _$entries.addAll(
         name.toForm(
           r'name',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
       );
     }
@@ -79,7 +102,7 @@ final class ListLoadBalancerTypes
           r'page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
       );
     }
@@ -89,7 +112,7 @@ final class ListLoadBalancerTypes
           r'per_page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i6.utf8,
+          textEncoding: _i7.utf8,
         ),
       );
     }
@@ -121,7 +144,7 @@ final class ListLoadBalancerTypes
     switch ((response.statusCode, _$mediaType)) {
       case (200, r'application/json'):
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i7.LoadBalancerTypesGet200BodyModel.fromJson(_$json);
+        final _$body = _i8.LoadBalancerTypesGet200BodyModel.fromJson(_$json);
         return _i2.ListLoadBalancerTypesResponse200(body: _$body);
       case (200, _):
         final _$content =
@@ -134,7 +157,7 @@ final class ListLoadBalancerTypes
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.LoadBalancerTypesGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.LoadBalancerTypesGet4XxBodyModel.fromJson(_$json);
         return _i2.ListLoadBalancerTypesResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -148,7 +171,7 @@ final class ListLoadBalancerTypes
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.LoadBalancerTypesGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.LoadBalancerTypesGet5XxBodyModel.fromJson(_$json);
         return _i2.ListLoadBalancerTypesResponse5XX(body: _$body);
       default:
         final _$content =

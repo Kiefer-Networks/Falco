@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_disable_public_interface_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_disable_public_interface_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_disable_public_interface_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_disable_public_interface_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_disable_public_interface_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class DisableLoadBalancerPublicInterfaceResponse4XX
     extends DisableLoadBalancerPublicInterfaceResponse {
   const DisableLoadBalancerPublicInterfaceResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsDisablePublicInterfacePost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsDisablePublicInterfacePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class DisableLoadBalancerPublicInterfaceResponse5XX
     extends DisableLoadBalancerPublicInterfaceResponse {
   const DisableLoadBalancerPublicInterfaceResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsDisablePublicInterfacePost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsDisablePublicInterfacePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

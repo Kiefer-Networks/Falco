@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_delete_service_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_delete_service_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_delete_service_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_delete_service_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_delete_service_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class DeleteLoadBalancerServiceResponse4XX
     extends DeleteLoadBalancerServiceResponse {
   const DeleteLoadBalancerServiceResponse4XX({required this.body});
 
-  final _i4.LoadBalancersIdActionsDeleteServicePost4xxBodyModel body;
+  final _i4.LoadBalancersIdActionsDeleteServicePost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class DeleteLoadBalancerServiceResponse5XX
     extends DeleteLoadBalancerServiceResponse {
   const DeleteLoadBalancerServiceResponse5XX({required this.body});
 
-  final _i5.LoadBalancersIdActionsDeleteServicePost5xxBodyModel body;
+  final _i5.LoadBalancersIdActionsDeleteServicePost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

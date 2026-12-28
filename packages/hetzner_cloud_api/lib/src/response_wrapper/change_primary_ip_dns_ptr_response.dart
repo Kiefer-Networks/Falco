@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post201_body_model.dart'
     as _i2;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_actions_change_dns_ptr_post5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class ChangePrimaryIpDnsPtrResponse201 extends ChangePrimaryIpDnsPtrResponse {
 class ChangePrimaryIpDnsPtrResponse4XX extends ChangePrimaryIpDnsPtrResponse {
   const ChangePrimaryIpDnsPtrResponse4XX({required this.body});
 
-  final _i4.PrimaryIpsIdActionsChangeDnsPtrPost4xxBodyModel body;
+  final _i4.PrimaryIpsIdActionsChangeDnsPtrPost4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class ChangePrimaryIpDnsPtrResponse4XX extends ChangePrimaryIpDnsPtrResponse {
 class ChangePrimaryIpDnsPtrResponse5XX extends ChangePrimaryIpDnsPtrResponse {
   const ChangePrimaryIpDnsPtrResponse5XX({required this.body});
 
-  final _i5.PrimaryIpsIdActionsChangeDnsPtrPost5xxBodyModel body;
+  final _i5.PrimaryIpsIdActionsChangeDnsPtrPost5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

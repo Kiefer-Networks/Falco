@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_snapshots_snapshot_id_get200_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_snapshots_snapshot_id_get4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_snapshots_snapshot_id_get4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_snapshots_snapshot_id_get5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_snapshots_snapshot_id_get5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -36,7 +36,7 @@ class GetStorageBoxSnapshotResponse200 extends GetStorageBoxSnapshotResponse {
 class GetStorageBoxSnapshotResponse4XX extends GetStorageBoxSnapshotResponse {
   const GetStorageBoxSnapshotResponse4XX({required this.body});
 
-  final _i4.StorageBoxesIdSnapshotsSnapshotIdGet4xxBodyModel body;
+  final _i4.StorageBoxesIdSnapshotsSnapshotIdGet4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -52,7 +52,7 @@ class GetStorageBoxSnapshotResponse4XX extends GetStorageBoxSnapshotResponse {
 class GetStorageBoxSnapshotResponse5XX extends GetStorageBoxSnapshotResponse {
   const GetStorageBoxSnapshotResponse5XX({required this.body});
 
-  final _i5.StorageBoxesIdSnapshotsSnapshotIdGet5xxBodyModel body;
+  final _i5.StorageBoxesIdSnapshotsSnapshotIdGet5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

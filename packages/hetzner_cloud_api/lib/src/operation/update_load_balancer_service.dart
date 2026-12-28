@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_actions_update_service_post_body_body_all_of_model.dart'
     as _i6;
@@ -99,7 +99,7 @@ final class UpdateLoadBalancerService
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i9.LoadBalancersIdActionsUpdateServicePost4xxBodyModel.fromJson(
+            _i9.LoadBalancersIdActionsUpdateServicePost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.UpdateLoadBalancerServiceResponse4XX(body: _$body);
@@ -116,7 +116,7 @@ final class UpdateLoadBalancerService
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i10.LoadBalancersIdActionsUpdateServicePost5xxBodyModel.fromJson(
+            _i10.LoadBalancersIdActionsUpdateServicePost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.UpdateLoadBalancerServiceResponse5XX(body: _$body);

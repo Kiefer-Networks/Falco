@@ -4,9 +4,9 @@
 
 import 'dart:core' as _i2;
 
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_delete4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_delete4_xx_body_model.dart'
     as _i3;
-import 'package:hetzner_cloud_api/src/model/primary_ips_id_delete5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/primary_ips_id_delete5_xx_body_model.dart'
     as _i4;
 import 'package:meta/meta.dart' as _i1;
 
@@ -32,7 +32,7 @@ class DeletePrimaryIpResponse204 extends DeletePrimaryIpResponse {
 class DeletePrimaryIpResponse4XX extends DeletePrimaryIpResponse {
   const DeletePrimaryIpResponse4XX({required this.body});
 
-  final _i3.PrimaryIpsIdDelete4xxBodyModel body;
+  final _i3.PrimaryIpsIdDelete4XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {
@@ -48,7 +48,7 @@ class DeletePrimaryIpResponse4XX extends DeletePrimaryIpResponse {
 class DeletePrimaryIpResponse5XX extends DeletePrimaryIpResponse {
   const DeletePrimaryIpResponse5XX({required this.body});
 
-  final _i4.PrimaryIpsIdDelete5xxBodyModel body;
+  final _i4.PrimaryIpsIdDelete5XxBodyModel body;
 
   @_i2.override
   _i2.bool operator ==(_i2.Object other) {

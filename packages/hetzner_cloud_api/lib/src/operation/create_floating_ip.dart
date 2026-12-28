@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/floating_ips_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/floating_ips_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/floating_ips_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/floating_ips_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/floating_ips_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/floating_ips_post_body_body_model.dart'
     as _i6;
@@ -84,7 +84,7 @@ final class CreateFloatingIp
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.FloatingIpsPost4xxBodyModel.fromJson(_$json);
+        final _$body = _i9.FloatingIpsPost4XxBodyModel.fromJson(_$json);
         return _i2.CreateFloatingIpResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -98,7 +98,7 @@ final class CreateFloatingIp
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.FloatingIpsPost5xxBodyModel.fromJson(_$json);
+        final _$body = _i10.FloatingIpsPost5XxBodyModel.fromJson(_$json);
         return _i2.CreateFloatingIpResponse5XX(body: _$body);
       default:
         final _$content =

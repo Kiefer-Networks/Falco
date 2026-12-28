@@ -6,9 +6,9 @@ import 'dart:core' as _i3;
 
 import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_delete201_body_model.dart'
     as _i2;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_delete4xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_delete4_xx_body_model.dart'
     as _i4;
-import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_delete5xx_body_model.dart'
+import 'package:hetzner_storage_box_api/src/model/storage_boxes_id_subaccounts_subaccount_id_delete5_xx_body_model.dart'
     as _i5;
 import 'package:meta/meta.dart' as _i1;
 
@@ -39,7 +39,7 @@ class DeleteStorageBoxSubaccountResponse4XX
     extends DeleteStorageBoxSubaccountResponse {
   const DeleteStorageBoxSubaccountResponse4XX({required this.body});
 
-  final _i4.StorageBoxesIdSubaccountsSubaccountIdDelete4xxBodyModel body;
+  final _i4.StorageBoxesIdSubaccountsSubaccountIdDelete4XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {
@@ -57,7 +57,7 @@ class DeleteStorageBoxSubaccountResponse5XX
     extends DeleteStorageBoxSubaccountResponse {
   const DeleteStorageBoxSubaccountResponse5XX({required this.body});
 
-  final _i5.StorageBoxesIdSubaccountsSubaccountIdDelete5xxBodyModel body;
+  final _i5.StorageBoxesIdSubaccountsSubaccountIdDelete5XxBodyModel body;
 
   @_i3.override
   _i3.bool operator ==(_i3.Object other) {

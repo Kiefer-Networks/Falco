@@ -2,14 +2,17 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:convert' as _i7;
+import 'dart:convert' as _i8;
 import 'dart:core' as _i3;
 
 import 'package:dio/dio.dart' as _i5;
-import 'package:hetzner_cloud_api/src/model/isos_get200_body_model.dart' as _i8;
-import 'package:hetzner_cloud_api/src/model/isos_get4xx_body_model.dart' as _i9;
-import 'package:hetzner_cloud_api/src/model/isos_get5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/isos_get200_body_model.dart' as _i9;
+import 'package:hetzner_cloud_api/src/model/isos_get4_xx_body_model.dart'
     as _i10;
+import 'package:hetzner_cloud_api/src/model/isos_get5_xx_body_model.dart'
+    as _i11;
+import 'package:hetzner_cloud_api/src/model/isos_parameters_array_model.dart'
+    as _i7;
 import 'package:hetzner_cloud_api/src/model/isos_parameters_model.dart' as _i6;
 import 'package:hetzner_cloud_api/src/operation/dio_operation.dart' as _i1;
 import 'package:hetzner_cloud_api/src/response_wrapper/list_isos_response.dart'
@@ -30,6 +33,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
     _i3.bool? includeArchitectureWildcard,
     _i3.int page = pageDefault,
     _i3.int perPage = perPageDefault,
+    _i3.List<_i7.IsosParametersArrayModel>? sort,
     _i4.TonikCancellation? cancellation,
   }) {
     return this.execute(
@@ -42,6 +46,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           includeArchitectureWildcard: includeArchitectureWildcard,
           page: page,
           perPage: perPage,
+          sort: sort,
         ),
         data: _data(),
         options: _options(),
@@ -64,6 +69,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
     _i3.bool? includeArchitectureWildcard,
     _i3.int? page,
     _i3.int? perPage,
+    _i3.List<_i7.IsosParametersArrayModel>? sort,
   }) {
     final _$entries = <_i4.ParameterEntry>[];
     if (name != null) {
@@ -72,7 +78,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           r'name',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i7.utf8,
+          textEncoding: _i8.utf8,
         ),
       );
     }
@@ -82,7 +88,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           r'architecture',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i7.utf8,
+          textEncoding: _i8.utf8,
         ),
       );
     }
@@ -92,7 +98,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           r'include_architecture_wildcard',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i7.utf8,
+          textEncoding: _i8.utf8,
         ),
       );
     }
@@ -102,7 +108,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           r'page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i7.utf8,
+          textEncoding: _i8.utf8,
         ),
       );
     }
@@ -112,8 +118,22 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
           r'per_page',
           explode: true,
           allowEmpty: false,
-          textEncoding: _i7.utf8,
+          textEncoding: _i8.utf8,
         ),
+      );
+    }
+    if (sort != null) {
+      _$entries.addAll(
+        sort
+            .map((e) => e.uriEncode(allowEmpty: false, textEncoding: _i8.utf8))
+            .toList()
+            .toForm(
+              r'sort',
+              explode: true,
+              allowEmpty: false,
+              textEncoding: _i8.utf8,
+              alreadyEncoded: true,
+            ),
       );
     }
     if (_$entries.isEmpty) {
@@ -144,7 +164,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
     switch ((response.statusCode, _$mediaType)) {
       case (200, r'application/json'):
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i8.IsosGet200BodyModel.fromJson(_$json);
+        final _$body = _i9.IsosGet200BodyModel.fromJson(_$json);
         return _i2.ListIsosResponse200(body: _$body);
       case (200, _):
         final _$content =
@@ -157,7 +177,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
       case (var status, r'application/json')
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i9.IsosGet4xxBodyModel.fromJson(_$json);
+        final _$body = _i10.IsosGet4XxBodyModel.fromJson(_$json);
         return _i2.ListIsosResponse4XX(body: _$body);
       case (var status, _)
           when status != null && status >= 400 && status <= 499:
@@ -171,7 +191,7 @@ final class ListIsos extends _i1.DioOperation<_i2.ListIsosResponse> {
       case (var status, r'application/json')
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
-        final _$body = _i10.IsosGet5xxBodyModel.fromJson(_$json);
+        final _$body = _i11.IsosGet5XxBodyModel.fromJson(_$json);
         return _i2.ListIsosResponse5XX(body: _$body);
       default:
         final _$content =

@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_model5.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_model6.dart'
     as _i4;
 import 'package:hetzner_cloud_api/src/model/load_balancers_get200_body_load_balancers_array_services_array_one_of_all_of_model9.dart'
     as _i5;
@@ -16,7 +16,7 @@ import 'package:tonik_util/tonik_util.dart' as _i1;
 class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     implements _i1.ParameterEncodable, _i1.UriEncodable {
   const LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3({
-    required this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5,
+    required this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6,
     required this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9,
   });
 
@@ -26,8 +26,8 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     _i3.bool isHeader = false,
   }) {
     return LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3(
-      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5.fromSimple(
+      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6.fromSimple(
             value,
             explode: explode,
             isHeader: isHeader,
@@ -46,8 +46,8 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     required _i3.bool explode,
   }) {
     return LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3(
-      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5.fromForm(
+      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6.fromForm(
             value,
             explode: explode,
           ),
@@ -63,8 +63,8 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     _i3.Object? json,
   ) {
     return LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3(
-      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5:
-          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5.fromJson(
+      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6:
+          _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6.fromJson(
             json,
           ),
       loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9:
@@ -74,8 +74,8 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     );
   }
 
-  final _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
-  loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5;
+  final _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6
+  loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6;
 
   final _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9
   loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9;
@@ -85,18 +85,18 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.Object? toJson() {
     final _$map = <_i3.String, _i3.Object?>{};
-    final _$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5Json =
-        this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
+    final _$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6Json =
+        this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6
             .toJson();
-    if (_$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5Json
+    if (_$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6Json
         is! _i3.Map<_i3.String, _i3.Object?>) {
       throw _i1.EncodingException(
-        'Expected loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5.toJson() to return Map<String, Object?>, got ${_$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5Json.runtimeType}',
+        'Expected loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6.toJson() to return Map<String, Object?>, got ${_$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6Json.runtimeType}',
       );
     }
     _i1.mergeJsonObject(
       _$map,
-      _$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5Json,
+      _$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6Json,
     );
     final _$loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9Json =
         this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9
@@ -119,7 +119,7 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
   }) {
     final _$mergedProperties = <_i3.String, _i1.PropertyValue>{};
     _$mergedProperties.addAll(
-      this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5
+      this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6
           .parameterProperties(allowEmpty: allowEmpty),
     );
     _$mergedProperties.addAll(
@@ -237,8 +237,8 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
     if (_i3.identical(this, other)) return true;
     return other
             is LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3 &&
-        other.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5 ==
-            this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5 &&
+        other.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6 ==
+            this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6 &&
         other.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9 ==
             this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9;
   }
@@ -246,28 +246,28 @@ class LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
   @_i3.override
   _i3.int get hashCode {
     return _i3.Object.hashAll([
-      this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5,
+      this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6,
       this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9,
     ]);
   }
 
   LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3
   Function({
-    _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5?
-    loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5,
+    _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6?
+    loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6,
     _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9?
     loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9,
   })
   get copyWith {
     return ({
-      _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5?
-      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5,
+      _i4.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6?
+      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6,
       _i5.LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9?
       loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9,
     }) => LoadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel3(
-      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5:
-          loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5 ??
-          this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel5,
+      loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6:
+          loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6 ??
+          this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel6,
       loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9:
           loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9 ??
           this.loadBalancersGet200BodyLoadBalancersArrayServicesArrayOneOfAllOfModel9,

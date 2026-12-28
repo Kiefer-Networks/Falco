@@ -5,7 +5,7 @@
 import 'dart:convert' as _i6;
 import 'dart:core' as _i3;
 
-import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_model.dart'
+import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_health_check_model3.dart'
     as _i5;
 import 'package:hetzner_cloud_api/src/model/load_balancers_id_put200_body_load_balancer_services_array_one_of_all_of_protocol_model.dart'
     as _i4;
@@ -56,7 +56,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5
         context: r'LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5.proxyprotocol',
       ),
       healthCheck:
-          _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel.fromJson(
+          _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3.fromJson(
             _$map[r'health_check'],
           ),
     );
@@ -100,7 +100,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5
   final _i3.bool proxyprotocol;
 
   /// Service health check.
-  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel
+  final _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3
   healthCheck;
 
   @_i3.override
@@ -118,7 +118,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5
     _i3.int? listenPort,
     _i3.int? destinationPort,
     _i3.bool? proxyprotocol,
-    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel?
+    _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3?
     healthCheck,
   })
   get copyWith {
@@ -128,7 +128,7 @@ class LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5
       _i3.int? listenPort,
       _i3.int? destinationPort,
       _i3.bool? proxyprotocol,
-      _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel?
+      _i5.LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfHealthCheckModel3?
       healthCheck,
     }) => LoadBalancersIdPut200BodyLoadBalancerServicesArrayOneOfAllOfModel5(
       protocol: protocol ?? this.protocol,

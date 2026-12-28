@@ -8,9 +8,9 @@ import 'dart:core' as _i3;
 import 'package:dio/dio.dart' as _i5;
 import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post201_body_model.dart'
     as _i8;
-import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post4xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post4_xx_body_model.dart'
     as _i9;
-import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post5xx_body_model.dart'
+import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post5_xx_body_model.dart'
     as _i10;
 import 'package:hetzner_cloud_api/src/model/firewalls_id_actions_remove_from_resources_post_body_body_model.dart'
     as _i6;
@@ -99,7 +99,7 @@ final class RemoveFirewallFromResources
           when status != null && status >= 400 && status <= 499:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i9.FirewallsIdActionsRemoveFromResourcesPost4xxBodyModel.fromJson(
+            _i9.FirewallsIdActionsRemoveFromResourcesPost4XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RemoveFirewallFromResourcesResponse4XX(body: _$body);
@@ -116,7 +116,7 @@ final class RemoveFirewallFromResources
           when status != null && status >= 500 && status <= 599:
         final _$json = _i4.decodeResponseJson<_i3.Object?>(response.data);
         final _$body =
-            _i10.FirewallsIdActionsRemoveFromResourcesPost5xxBodyModel.fromJson(
+            _i10.FirewallsIdActionsRemoveFromResourcesPost5XxBodyModel.fromJson(
               _$json,
             );
         return _i2.RemoveFirewallFromResourcesResponse5XX(body: _$body);
